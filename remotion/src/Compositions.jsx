@@ -63,7 +63,7 @@ function WordRoll({ words, rowH = 92, fontSize = 64, fps }) {
   );
 }
 
-export const ToolchainTitle = ({ title = 'CRYPLUV', rollWords = ['NEVER BLINKS', 'NEVER RUSHES', 'NEVER LOSES CONTROL'] }) => {
+export const ToolchainTitle = ({ title = 'CRYPLUV', rollWords = ['NEVER BLINKS', 'NEVER RUSHES', 'NEVER LOSES CONTROL'], subtitle = 'PROFESSIONAL TOOLCHAIN TEST' }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // spotlight pool: travels in stations, locks at f30 with a 6% pulse
@@ -85,7 +85,7 @@ export const ToolchainTitle = ({ title = 'CRYPLUV', rollWords = ['NEVER BLINKS',
         </div>
         <WordRoll words={rollWords} fps={fps} />
         <div style={{ opacity: subA, marginTop: 26, fontFamily: FONT, fontSize: 34, color: '#bfe9ff', letterSpacing: 6 }}>
-          PROFESSIONAL TOOLCHAIN TEST
+          {subtitle}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -109,7 +109,7 @@ function DigitColumn({ digit, delay, frame, rowH = 130, fontSize = 104 }) {
   );
 }
 
-function LiveChart({ frame }) {
+function LiveChart({ frame, label = 'PORTFOLIO' }) {
   const W = 880, H = 300, padL = 150, padB = 34, padT = 16;
   const pts = [0.14, 0.26, 0.22, 0.4, 0.36, 0.55, 0.68, 0.8, 0.92, 1.0];
   const maxY = frame < 62 ? 100 : 200; // axis rescale shock mid-shot
@@ -132,13 +132,13 @@ function LiveChart({ frame }) {
         </text>
       ))}
       <text x={W - 16} y={padT + 6} textAnchor="end" fill={frame >= 62 ? GOLD : '#9fb6d8'} fontSize="28" fontFamily="Arial" fontWeight="700">
-        {maxY === 200 ? 'AXIS ×2' : 'PORTFOLIO'}
+        {maxY === 200 ? 'AXIS ×2' : label}
       </text>
     </svg>
   );
 }
 
-export const ToolchainStats = ({ amount = 48250 }) => {
+export const ToolchainStats = ({ amount = 48250, prefix = '$', caption = 'FICTIONAL WINNINGS', chartLabel = 'PORTFOLIO', flag = 'ANOMALY 87%' }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const digits = String(amount).padStart(5, '0').split('').map(Number);
@@ -154,18 +154,18 @@ export const ToolchainStats = ({ amount = 48250 }) => {
       {corner({ right: 36, bottom: 36, borderRight: '5px solid', borderBottom: '5px solid' })}
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 44 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-          <div style={{ fontFamily: FONT, fontSize: 110, color: GOLD, lineHeight: '130px' }}>$</div>
+          <div style={{ fontFamily: FONT, fontSize: 110, color: GOLD, lineHeight: '130px' }}>{prefix}</div>
           {digits.map((d, i) => <DigitColumn key={i} digit={d} delay={i * 4} frame={frame} />)}
-          <div style={{ fontFamily: FONT, fontSize: 34, color: '#bfe9ff', marginLeft: 18 }}>FICTIONAL WINNINGS</div>
+          <div style={{ fontFamily: FONT, fontSize: 34, color: '#bfe9ff', marginLeft: 18 }}>{caption}</div>
         </div>
-        <LiveChart frame={frame} />
+        <LiveChart frame={frame} label={chartLabel} />
         <div style={{ fontFamily: 'Arial', fontWeight: 700, fontSize: 32, color: '#9fb6d8', letterSpacing: 3 }}>
           FEED {feed} · SIG {96 + (frame % 4)}%
         </div>
         <div style={{
           transform: `scale(${pop})`, opacity: seg(frame, 74, 82), background: '#3a0f0c', border: `4px solid ${RED}`,
           borderRadius: 18, padding: '18px 34px', fontFamily: FONT, fontSize: 44, color: '#ffb3ab',
-        }}>ANOMALY 87%</div>
+        }}>{flag}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );

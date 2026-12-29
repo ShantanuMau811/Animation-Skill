@@ -1,0 +1,307 @@
+{
+ "project": "projects/rewind_ten_seconds",
+ "audio_length": 63.783,
+ "shots": 31,
+ "sentences": 30,
+ "cues": 43,
+ "problems": [
+  {
+   "shot": 9,
+   "sev": "Minor",
+   "type": "SHOT_DRIFT",
+   "detail": "shot starts -0.36s vs its first spoken word"
+  },
+  {
+   "shot": 24,
+   "sev": "Minor",
+   "type": "SHOT_DRIFT",
+   "detail": "shot starts +0.42s vs its first spoken word"
+  },
+  {
+   "shot": null,
+   "sev": "Info",
+   "type": "CUE_CROSSES_CUT",
+   "detail": "29 caption cue(s) span a shot boundary (usually fine; check readability)"
+  }
+ ],
+ "rows": [
+  {
+   "shot": 1,
+   "t": 0.0,
+   "vo": "What if you could rewind your life by ten seconds?",
+   "sentence_start": 0.17,
+   "drift": -0.17,
+   "sfx": []
+  },
+  {
+   "shot": 2,
+   "t": 2.89,
+   "vo": "You drop your phone.",
+   "sentence_start": 2.88,
+   "drift": 0.01,
+   "sfx": [
+    "glass-break@0.62"
+   ]
+  },
+  {
+   "shot": 3,
+   "t": 4.22,
+   "vo": "Rewind.",
+   "sentence_start": 4.21,
+   "drift": 0.01,
+   "sfx": [
+    "rewind-whoosh@0.00"
+   ]
+  },
+  {
+   "shot": 4,
+   "t": 5.18,
+   "vo": "Back in your hand.",
+   "sentence_start": 5.16,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 5,
+   "t": 6.91,
+   "vo": "You spill coffee on your favourite shirt.",
+   "sentence_start": 6.9,
+   "drift": 0.01,
+   "sfx": [
+    "pour@1.05"
+   ]
+  },
+  {
+   "shot": 6,
+   "t": 9.34,
+   "vo": "Rewind.",
+   "sentence_start": 9.33,
+   "drift": 0.01,
+   "sfx": [
+    "rewind-whoosh@0.00"
+   ]
+  },
+  {
+   "shot": 7,
+   "t": 10.43,
+   "vo": "Clean again.",
+   "sentence_start": 10.42,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "t": 11.36,
+   "vo": "You say the wrong thing to someone you love.",
+   "sentence_start": 11.35,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "t": 13.88,
+   "vo": "Rewind.",
+   "sentence_start": 14.24,
+   "drift": -0.36,
+   "sfx": [
+    "rewind-whoosh@0.00"
+   ]
+  },
+  {
+   "shot": 10,
+   "t": 15.25,
+   "vo": "Better words.",
+   "sentence_start": 15.24,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 11,
+   "t": 16.36,
+   "vo": "At first, it feels like a superpower.",
+   "sentence_start": 16.34,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 12,
+   "t": 19.13,
+   "vo": "Every mistake erased.",
+   "sentence_start": 19.12,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "t": 20.82,
+   "vo": "Every awkward moment replayed until perfect.",
+   "sentence_start": 20.81,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 14,
+   "t": 24.29,
+   "vo": "But one morning, the rewind stops working.",
+   "sentence_start": 24.28,
+   "drift": 0.01,
+   "sfx": [
+    "bed-clock@0.00"
+   ]
+  },
+  {
+   "shot": 15,
+   "t": 27.76,
+   "vo": "Cold coffee.",
+   "sentence_start": 27.74,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 16,
+   "t": 29.3,
+   "vo": "Cracked phone.",
+   "sentence_start": 29.29,
+   "drift": 0.01,
+   "sfx": [
+    "glass-break@0.10"
+   ]
+  },
+  {
+   "shot": 17,
+   "t": 30.88,
+   "vo": "Wrong words.",
+   "sentence_start": 30.86,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 18,
+   "t": 32.26,
+   "vo": "Now he has to live with all of it.",
+   "sentence_start": 32.24,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 19,
+   "t": 34.42,
+   "vo": "The careless joke.",
+   "sentence_start": 34.4,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 20,
+   "t": 35.65,
+   "vo": "The long silence after.",
+   "sentence_start": 35.64,
+   "drift": 0.01,
+   "sfx": [
+    "bed-clock@0.00"
+   ]
+  },
+  {
+   "shot": 21,
+   "t": 37.35,
+   "vo": "He tries to rewind the whole day, again and again.",
+   "sentence_start": 37.33,
+   "drift": 0.02,
+   "sfx": [
+    "rewind-whoosh@0.10",
+    "rewind-whoosh@2.05"
+   ]
+  },
+  {
+   "shot": 22,
+   "t": 41.23,
+   "vo": "But some seconds refuse to go back.",
+   "sentence_start": 41.22,
+   "drift": 0.01,
+   "sfx": [
+    "bed-clock@0.00"
+   ]
+  },
+  {
+   "shot": 23,
+   "t": 43.21,
+   "vo": "That evening, his grandmother",
+   "sentence_start": 43.2,
+   "drift": 0.01,
+   "sfx": [
+    "bed-fire@0.00",
+    "laugh-woman@0.90"
+   ]
+  },
+  {
+   "shot": 24,
+   "t": 46.6,
+   "vo": "laughs at his worst joke ever.",
+   "sentence_start": 46.18,
+   "drift": 0.42,
+   "sfx": []
+  },
+  {
+   "shot": 25,
+   "t": 50.2,
+   "vo": "He laughs, too.",
+   "sentence_start": 50.19,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 26,
+   "t": 51.37,
+   "vo": "Not because it is perfect.",
+   "sentence_start": 51.36,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 27,
+   "t": 53.17,
+   "vo": "Because it is real.",
+   "sentence_start": 53.15,
+   "drift": 0.02,
+   "sfx": [
+    "life-chime@0.15"
+   ]
+  },
+  {
+   "shot": 28,
+   "t": 54.6,
+   "vo": "Maybe ten seconds is not a superpower at all.",
+   "sentence_start": 54.58,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 29,
+   "t": 57.48,
+   "vo": "Maybe it is a reminder.",
+   "sentence_start": 57.47,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 30,
+   "t": 59.26,
+   "vo": "Some moments are not mistakes.",
+   "sentence_start": 59.26,
+   "drift": 0.0,
+   "sfx": [
+    "bed-fire@0.00"
+   ]
+  },
+  {
+   "shot": 31,
+   "t": 61.26,
+   "vo": "They are life arriving exactly as it is.",
+   "sentence_start": 61.25,
+   "drift": 0.01,
+   "sfx": [
+    "bed-birds@0.00"
+   ]
+  }
+ ]
+}

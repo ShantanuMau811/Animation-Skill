@@ -192,3 +192,12 @@ The post-encode packet-count check called `ffprobe` by name; with only the
 imageio-ffmpeg wheel present it raised FileNotFoundError after final.mp4 was
 already written, skipping DONE/QC. Fixed via media_ffmpeg.find_ffprobe() with an
 ffmpeg-probe fallback (qc.py routed through the same discovery). Re-run: QC PASS.
+
+## TOOL-008 - timeline.py only parses double-quoted vo text (0 shots on sample-style stories)
+timeline.py matches shots with a regex requiring vo:"..." (double quotes);
+single-quoted vo:'...' stories (the examples/sample style) parse as 0 shots and
+the timeline gate silently checks nothing. Split shots must also partition the
+vo words (fragments), or the shot/caption word-count match fails wholesale
+(SHOT_TEXT_UNMATCHED ratio 0.00). Workaround used in projects/rewind_ten_seconds:
+double-quoted vo + per-shot word fragments; timeline then reports 0 major.
+Proper fix (accept both quote styles in timeline.py) still TODO.

@@ -1,0 +1,47 @@
+{
+ "project": "projects/rewind_ten_seconds",
+ "source": "audio-envelope alignment (audiocore: VAD + pauses + nuclei)",
+ "sync": {
+  "aligner": "audiocore-1 (VAD + pauses + envelope nuclei)",
+  "audio_duration": 63.783,
+  "pauses_found": 40,
+  "methods": {
+   "audio-env": 121,
+   "audio-linear": 12,
+   "audio-pause": 19
+  },
+  "audio_anchored_pct": 100.0,
+  "mean_conf": 0.82,
+  "low_conf_words": 0,
+  "tiers": {
+   "A_phonetic_forced_alignment": 0,
+   "B_audio_anchored_estimate": 140,
+   "C_interpolated": 12
+  }
+ },
+ "ok": true,
+ "counts": {
+  "Minor": 3
+ },
+ "n_problems": 3,
+ "problems": [
+  {
+   "cue": 8,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "29 chars/s"
+  },
+  {
+   "cue": 28,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "27 chars/s"
+  },
+  {
+   "cue": 29,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "29 chars/s"
+  }
+ ]
+}

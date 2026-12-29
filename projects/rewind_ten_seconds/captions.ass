@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Lilita One,54,&H00FFFFFF,&H004AD9FF,&H002E0B16,&H800C081C,-1,0,0,0,100,100,0,0,1,6,2,2,72,72,110,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.50,Caption,,0,0,0,,{\kf20}What {\kf17}if {\kf14}you {\kf15}could\N{\kf25}rewind {\kf12}your {\kf36}life
+Dialogue: 0,0:00:01.52,0:00:02.53,Caption,,0,0,0,,{\kf24}by {\kf10}ten {\kf54}seconds
+Dialogue: 0,0:00:02.86,0:00:03.81,Caption,,0,0,0,,{\kf23}You {\kf13}drop {\kf14}your {\kf34}phone
+Dialogue: 0,0:00:04.19,0:00:04.86,Caption,,0,0,0,,{\kf55}Rewind
+Dialogue: 0,0:00:05.14,0:00:05.97,Caption,,0,0,0,,{\kf20}Back {\kf9}in {\kf8}your {\kf34}hand
+Dialogue: 0,0:00:06.88,0:00:08.92,Caption,,0,0,0,,{\kf39}You {\kf16}spill {\kf26}coffee {\kf7}on\N{\kf14}your {\kf54}favourite {\kf36}shirt
+Dialogue: 0,0:00:09.31,0:00:10.01,Caption,,0,0,0,,{\kf58}Rewind
+Dialogue: 0,0:00:10.40,0:00:11.15,Caption,,0,0,0,,{\kf24}Clean {\kf39}again
+Dialogue: 0,0:00:11.33,0:00:12.53,Caption,,0,0,0,,{\kf30}You {\kf11}say {\kf12}the {\kf12}wrong\N{\kf9}thing {\kf18}to {\kf32}someone
+Dialogue: 0,0:00:12.55,0:00:13.32,Caption,,0,0,0,,{\kf11}you {\kf54}love
+Dialogue: 0,0:00:14.22,0:00:14.88,Caption,,0,0,0,,{\kf54}Rewind
+Dialogue: 0,0:00:15.22,0:00:16.05,Caption,,0,0,0,,{\kf22}Better {\kf49}words
+Dialogue: 0,0:00:16.32,0:00:17.12,Caption,,0,0,0,,{\kf18}At {\kf17}first {\kf16}it {\kf16}feels
+Dialogue: 0,0:00:17.29,0:00:18.79,Caption,,0,0,0,,{\kf34}like {\kf15}a {\kf89}superpower
+Dialogue: 0,0:00:19.10,0:00:20.54,Caption,,0,0,0,,{\kf29}Every {\kf32}mistake {\kf71}erased
+Dialogue: 0,0:00:20.79,0:00:22.81,Caption,,0,0,0,,{\kf59}Every {\kf50}awkward {\kf33}moment\N{\kf48}replayed
+Dialogue: 0,0:00:22.90,0:00:23.93,Caption,,0,0,0,,{\kf26}until {\kf65}perfect
+Dialogue: 0,0:00:24.26,0:00:25.19,Caption,,0,0,0,,{\kf31}But {\kf50}one
+Dialogue: 0,0:00:25.49,0:00:27.06,Caption,,0,0,0,,{\kf31}morning {\kf8}the {\kf27}rewind\N{\kf24}stops {\kf55}working
+Dialogue: 0,0:00:27.72,0:00:28.67,Caption,,0,0,0,,{\kf20}Cold {\kf63}coffee
+Dialogue: 0,0:00:29.27,0:00:30.18,Caption,,0,0,0,,{\kf48}Cracked {\kf31}phone
+Dialogue: 0,0:00:30.84,0:00:31.80,Caption,,0,0,0,,{\kf25}Wrong {\kf59}words
+Dialogue: 0,0:00:32.22,0:00:33.67,Caption,,0,0,0,,{\kf14}Now {\kf5}he {\kf42}has {\kf36}to\N{\kf24}live {\kf14}with {\kf14}all
+Dialogue: 0,0:00:33.69,0:00:34.36,Caption,,0,0,0,,{\kf22}of {\kf39}it
+Dialogue: 0,0:00:34.38,0:00:35.20,Caption,,0,0,0,,{\kf13}The {\kf34}careless {\kf23}joke
+Dialogue: 0,0:00:35.62,0:00:36.97,Caption,,0,0,0,,{\kf21}The {\kf14}long {\kf25}silence\N{\kf63}after
+Dialogue: 0,0:00:37.31,0:00:38.68,Caption,,0,0,0,,{\kf25}He {\kf9}tries {\kf13}to {\kf31}rewind\N{\kf47}the
+Dialogue: 0,0:00:39.05,0:00:40.88,Caption,,0,0,0,,{\kf60}whole {\kf16}day {\kf28}again {\kf10}and\N{\kf56}again
+Dialogue: 0,0:00:41.20,0:00:41.83,Caption,,0,0,0,,{\kf12}But {\kf10}some {\kf29}seconds
+Dialogue: 0,0:00:42.00,0:00:42.63,Caption,,0,0,0,,{\kf27}refuse {\kf8}to {\kf8}go {\kf8}back
+Dialogue: 0,0:00:43.18,0:00:45.42,Caption,,0,0,0,,{\kf20}That {\kf79}evening {\kf25}his\N{\kf89}grandmother
+Dialogue: 0,0:00:46.16,0:00:46.87,Caption,,0,0,0,,{\kf59}laughs
+Dialogue: 0,0:00:47.00,0:00:49.35,Caption,,0,0,0,,{\kf32}at {\kf22}his {\kf20}worst {\kf61}joke\N{\kf89}ever
+Dialogue: 0,0:00:50.17,0:00:51.07,Caption,,0,0,0,,{\kf28}He {\kf16}laughs {\kf35}too
+Dialogue: 0,0:00:51.34,0:00:52.75,Caption,,0,0,0,,{\kf26}Not {\kf24}because {\kf7}it {\kf5}is\N{\kf67}perfect
+Dialogue: 0,0:00:53.13,0:00:54.25,Caption,,0,0,0,,{\kf35}Because {\kf5}it {\kf12}is {\kf47}real
+Dialogue: 0,0:00:54.56,0:00:56.25,Caption,,0,0,0,,{\kf30}Maybe {\kf17}ten {\kf21}seconds {\kf15}is\N{\kf14}not {\kf14}a {\kf62}superpower
+Dialogue: 0,0:00:56.27,0:00:57.05,Caption,,0,0,0,,{\kf13}at {\kf53}all
+Dialogue: 0,0:00:57.45,0:00:58.80,Caption,,0,0,0,,{\kf28}Maybe {\kf7}it {\kf10}is {\kf11}a\N{\kf67}reminder
+Dialogue: 0,0:00:59.24,0:01:00.98,Caption,,0,0,0,,{\kf32}Some {\kf11}moments {\kf15}are {\kf23}not\N{\kf80}mistakes
+Dialogue: 0,0:01:01.23,0:01:01.81,Caption,,0,0,0,,{\kf27}They {\kf17}are {\kf17}life
+Dialogue: 0,0:01:01.83,0:01:02.94,Caption,,0,0,0,,{\kf38}arriving {\kf54}exactly {\kf13}as\N{\kf9}it
+Dialogue: 0,0:01:02.96,0:01:03.51,Caption,,0,0,0,,{\kf42}is

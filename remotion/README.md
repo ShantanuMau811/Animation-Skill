@@ -5,6 +5,9 @@ at low concurrency for CPU-only machines (no GPU required).
 
 - Compositions: `src/Compositions.jsx` — `ToolchainTitle` (spotlight lock + word-roll
   headline), `ToolchainStats` (digit-roll counter, live chart with axis rescale, HUD).
+  `RewindTitle`/`RewindStats` reuse the same components with rewind-themed
+  defaultProps (components accept title/rollWords/subtitle and
+  amount/prefix/caption/chartLabel/flag; Toolchain defaults are unchanged).
   Direction follows Video Shotcraft recipe cards (Apache-2.0) — see
   `../docs/reports/TOOLCHAIN_REPORT.md` for attribution and the integration map.
 - Render: `npm install` once, then e.g.

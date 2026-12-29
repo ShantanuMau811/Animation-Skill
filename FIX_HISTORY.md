@@ -164,3 +164,17 @@ Verified by re-running doctor.py checks.
 - projects/toolchain_test_crypluv: 19.5s proof film (Remotion title -> Crypluv studio
   segment w/ supplied VO excerpt + audiocore captions -> Remotion stats card), QC'd.
 - tests/toolchain_test.py: 6 offline tests. Regression: test_sync 10/10 + motion 9/9.
+
+## Full-potential showcase film - projects/rewind_ten_seconds ("Rewind 10 Seconds", 70.8s)
+- 152-word original script -> demo narration (user-picked voice) -> analyze/captions
+  (audiocore, QA 0 critical/major) -> asset manifest exit 0 -> story.js (31 shots,
+  3 storyboard QA rounds) -> timeline 0 major -> doctor preflight (1 minor:
+  intentional split-shot, --approve-warnings) -> render DONE + auto-QC PASS ->
+  Remotion RewindTitle/RewindStats bookends -> FFmpeg concat-filter assembly,
+  -16.4 LUFS, 9/9 sampled frames distinct. See project QA_REPORT.md.
+- engine/motion.js components in-story via MG.storyProp: kinetic x5, counter,
+  chart, particles; custom props: spill/stain/coldcup/crackedphone/dropphone/
+  handphone/jokebubble. Earshot opt-in: rewind-whoosh + life-chime cues.
+- remotion Compositions parameterized (subtitle / prefix / caption / chartLabel /
+  flag) with unchanged defaults; RewindTitle/RewindStats registered in Root.jsx.
+- Logged TOOL-008 (timeline.py double-quote vo parsing) with workaround.
