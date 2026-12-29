@@ -1,7 +1,7 @@
 # Storyboard — THE GAME WAS NEVER JUST A GAME
 
-Status: **APPROVED by user**. Real engine board frames generated in `storyboard/board_01.jpg` … `board_03.jpg`; engine checks all pass. Thumbnails: `thumbnail_1.jpg` … `thumbnail_3.jpg` (1080×1920). No final rendering yet — waiting for the voice-over.
-Times below are provisional from the supplied script. After the Hindi/Hinglish voice-over is analyzed, `story.js` times must be replaced with exact `voice.json` sentence times.
+Status: **RENDERED — final.mp4 complete** (1080×1920, 49.63s, 1,241 frames verified; voice-over + studio SFX, no music). Real engine board frames in `storyboard/board_01.jpg` … `board_03.jpg`; engine checks all pass. Thumbnails: `thumbnail_1.jpg` … `thumbnail_3.jpg` (1080×1920).
+Shot times were re-aligned to the user's uploaded 49.6s voice-over (`voice.json`); the table below shows the original provisional timing.
 
 Character: **crypluv (Crypluv)** — red hoodie with the hood UP over his head (custom hood prop), brown fringe, black pants, white sneakers. Matched to the supplied reference image (`character_crypluv.jfif`).
 
