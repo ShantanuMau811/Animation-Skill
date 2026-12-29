@@ -144,3 +144,28 @@ Verified by re-running doctor.py checks.
   balance counter (balcard) assumed shot-local and sat at max from frame 1;
   verified in rendered MP4 frames ($5,000 at shot start), fixed with an
   `o.from` film-time offset, re-rendered, re-verified ($515 -> $2,795 -> $5,000).
+
+## 2026-12-29 19:19 - /tmp/syncproj_n36b5h_5/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 19:19 - /tmp/syncproj_zlvu15z2/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## TOOL-003 - asset recipe emission broke story.js syntax (asset_manifest --apply)
+`asset_manifest.py --apply` first emitted recipe painters without separators between
+entries, then with a doubled leading comma; both made the studio fail to parse
+(`Unexpected identifier` / `Unexpected token ','`). Fixed: every emitted entry ends
+with `,\n` and the block-final `};` closes the last entry. Verified by
+`node --check` + a full `storyboard.py` render of the test project.
+## TOOL-004 - full-screen backdrop prop painted over the subjects
+Play.js depth-sorts props (farthest first). A full-canvas backdrop prop at z=0 saved
+behind deeper subjects (z<0) therefore painted OVER them - all generated props were
+invisible until the backdrop was moved to at:[0,-25]. Documented in references/engine.md.
+## TOOL-005 - sandbox WebGL down after Chromium re-extract
+SwiftShader libs were extracted to a subfolder; @sparticuz/chromium expects them in
+the system tmpdir next to the binary (/tmp/libEGL.so etc.) with LD_LIBRARY_PATH=/tmp/al2023/lib.
+Restoring that layout (and PATH containing /tmp so common.py finds `chromium`) fixed WebGL.

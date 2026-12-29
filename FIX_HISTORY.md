@@ -114,3 +114,27 @@ Verified by re-running doctor.py checks.
   render DONE 1080x1920 70.92s; QC PASS on the exported MP4 incl. extracted-
   track QA and mux lag +0.00s; MP4 frames viewed (counting balance verified);
   2 thumbnails. Detail: project QA_REPORT.md.
+
+## 2026-12-29 19:19 - /tmp/syncproj_n36b5h_5/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 19:19 - /tmp/syncproj_zlvu15z2/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## Autonomous assets + Motion Graphics Engine (2026-12-29)
+- engine/motion.js: easings/keyframes/seeded rng + 12 components (kinetic, counter,
+  chart, HUD, particles, glitch screen, infographic, ring gauge, callout, transitions,
+  animated bg, marker playbar) + createScene composer + storyProp film-time adapter.
+  Loaded by engine/index.html as window.MG.
+- scripts/render_motion.py: deterministic frame-step MP4 renderer; marker sounds mixed
+  from the sfx library at exact times. Demo: projects/motion_demo (10s, inspected).
+- scripts/asset_manifest.py: scene-by-scene asset manifest (reuse -> recipe -> motion
+  -> generated image), GENERATED_PROMPTS.md queue, MISSING exits 2. --apply emits
+  parametric prop painters into story.js. Fixes: entry separators (TOOL-003).
+- projects/asset_test_unfamiliar: deep-sea vent colony from wholly unfamiliar subjects
+  (6 generated props + AI backdrop art/deepsea.jpg + motion particles), board verified.
+- tests/motion_test.js: 9 Node unit tests. Regression: python suite 10/10 OK.

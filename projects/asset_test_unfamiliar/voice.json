@@ -1,0 +1,15 @@
+{
+ "length": 16.4,
+ "method": "STUB FOR ASSET-GENERATION TEST (no audio; timings are placeholders for storyboard stills)",
+ "sentences": [
+  [0.0, 1.9, "Three hundred metres down, the vent station wakes up."],
+  [2.0, 3.9, "An octopus engineer in a brass helmet checks the glass dome."],
+  [4.0, 5.9, "Jellyfish lamps drift around the submarine tram."],
+  [6.0, 7.9, "Thermal pipes carry boiling water through the colony."],
+  [8.0, 9.9, "Bubbles rise from the black smokers."],
+  [10.0, 11.9, "Pressure rising in the dome, the beacon blinks red."],
+  [12.0, 13.9, "The colony lights flicker back to life."],
+  [14.0, 16.3, "Deep below the waves, the station hums on."]
+ ],
+ "words": []
+}

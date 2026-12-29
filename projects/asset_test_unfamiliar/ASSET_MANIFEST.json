@@ -1,0 +1,193 @@
+{
+ "project": "projects/asset_test_unfamiliar",
+ "counts": {
+  "PROCEDURAL-CUSTOM": 9,
+  "GENERATED": 4,
+  "PROCEDURAL": 2
+ },
+ "applied_recipes": [],
+ "library": {
+  "custom_props": [
+   "deepbg",
+   "glassdome",
+   "jellyfish",
+   "octopus",
+   "pipeflow",
+   "submarine",
+   "ventstack"
+  ],
+  "art": [
+   "deepsea.jpg"
+  ],
+  "motion_components": [
+   "bg",
+   "kinetic",
+   "counter",
+   "chart",
+   "hud",
+   "particles",
+   "glitchScreen",
+   "infographic",
+   "ringGauge",
+   "callout",
+   "transition",
+   "screen"
+  ]
+ },
+ "scenes": [
+  {
+   "scene": 1,
+   "t0": 0.0,
+   "t1": 1.9,
+   "text": "Three hundred metres down, the vent station wakes up.",
+   "elements": [
+    {
+     "element": "hydrothermal vent stack",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `ventstack` (procedurally drawn in story.js)",
+     "method": "recipe:ventstack"
+    },
+    {
+     "element": "habitat backdrop",
+     "status": "GENERATED",
+     "detail": "AI-generated image `art/deepsea.jpg`",
+     "method": "generated:deepsea"
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "t0": 2.0,
+   "t1": 3.9,
+   "text": "An octopus engineer in a brass helmet checks the glass dome.",
+   "elements": [
+    {
+     "element": "octopus character",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `octopus` (procedurally drawn in story.js)",
+     "method": "recipe:octopus"
+    },
+    {
+     "element": "diving helmet (octopus variant)",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `octopus` (procedurally drawn in story.js)",
+     "method": "recipe:octopus"
+    },
+    {
+     "element": "glass dome habitat",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `glassdome` (procedurally drawn in story.js)",
+     "method": "recipe:glassdome"
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "t0": 4.0,
+   "t1": 5.9,
+   "text": "Jellyfish lamps drift around the submarine tram.",
+   "elements": [
+    {
+     "element": "jellyfish lamps",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `jellyfish` (procedurally drawn in story.js)",
+     "method": "recipe:jellyfish"
+    },
+    {
+     "element": "submarine tram",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `submarine` (procedurally drawn in story.js)",
+     "method": "recipe:submarine"
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "t0": 6.0,
+   "t1": 7.9,
+   "text": "Thermal pipes carry boiling water through the colony.",
+   "elements": [
+    {
+     "element": "thermal pipe with flow + gauge",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `pipeflow` (procedurally drawn in story.js)",
+     "method": "recipe:pipeflow"
+    },
+    {
+     "element": "habitat backdrop",
+     "status": "GENERATED",
+     "detail": "AI-generated image `art/deepsea.jpg`",
+     "method": "generated:deepsea"
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "t0": 8.0,
+   "t1": 9.9,
+   "text": "Bubbles rise from the black smokers.",
+   "elements": [
+    {
+     "element": "hydrothermal vent stack",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `ventstack` (procedurally drawn in story.js)",
+     "method": "recipe:ventstack"
+    },
+    {
+     "element": "rising bubbles",
+     "status": "PROCEDURAL",
+     "detail": "motion.js component `particles` (engine/motion.js)",
+     "method": "mg:particles"
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "t0": 10.0,
+   "t1": 11.9,
+   "text": "Pressure rising in the dome, the beacon blinks red.",
+   "elements": [
+    {
+     "element": "glass dome habitat",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `glassdome` (procedurally drawn in story.js)",
+     "method": "recipe:glassdome"
+    },
+    {
+     "element": "pressure HUD readouts",
+     "status": "PROCEDURAL",
+     "detail": "motion.js component `hud` (engine/motion.js)",
+     "method": "mg:hud"
+    }
+   ]
+  },
+  {
+   "scene": 7,
+   "t0": 12.0,
+   "t1": 13.9,
+   "text": "The colony lights flicker back to life.",
+   "elements": [
+    {
+     "element": "habitat backdrop",
+     "status": "GENERATED",
+     "detail": "AI-generated image `art/deepsea.jpg`",
+     "method": "generated:deepsea"
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "t0": 14.0,
+   "t1": 16.3,
+   "text": "Deep below the waves, the station hums on.",
+   "elements": [
+    {
+     "element": "habitat backdrop",
+     "status": "GENERATED",
+     "detail": "AI-generated image `art/deepsea.jpg`",
+     "method": "generated:deepsea"
+    }
+   ]
+  }
+ ]
+}

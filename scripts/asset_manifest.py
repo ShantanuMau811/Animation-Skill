@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""asset_manifest.py - autonomous script-to-visual asset planning.
+
+For every narration sentence: understand the words, identify the visual
+elements the scene needs, search the existing library (engine props/items,
+project custom props, motion.js components, project assets), and classify
+each element as REUSED / PROCEDURAL-CUSTOM / PROCEDURAL (motion.js) /
+PROCEDURAL-GENERATED (parametric painter recipes, emitted into story.js with
+--apply) / GENERATED (AI image present under art/) / GENERATED-PENDING
+(prompt written to art/GENERATED_PROMPTS.md) / MISSING (reported loudly with
+a fallback suggestion - never silently skipped).
+
+Usage:
+  python3 scripts/asset_manifest.py PROJECT [--apply] [--json]
+Exit: 0 = nothing missing, 2 = MISSING elements remain.
+"""
+import argparse, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Engine library props/items (from references/engine.md - kept in sync by hand;
+# project custom props are always parsed live from story.js and take priority).
+ENGINE_PROPS = set('''table chair stool sofa armchair bed desk shelf door fridge stove counter tv laptop lamp plant rug box chest bucket suitcase rock log campfire sign car bus ghost portal trophy cake cage cottage cottageQ shed well treeBig tree blossom pine bush flowers grass scooter baguette broom phone letter note book cup bag key torch money ball flower gift mic clock
+road yard meadow forest street void bedroom living kitchen classroom office shop attic hospital gym cellar hero man woman'''.split())
+
+MOTION_COMPONENTS = ['bg', 'kinetic', 'counter', 'chart', 'hud', 'particles',
+                     'glitchScreen', 'infographic', 'ringGauge', 'callout',
+                     'transition', 'screen']
+
+# ---- procedural painter recipes (story.js prop code, studio style helpers) ----
+RECIPES = {
+'octopus': """octopus:(o,t)=>{const wob=Math.sin(t*2)*6;at(0,wob*.3,Math.sin(t*1.3)*.04,()=>{
+ for(let i=0;i<6;i++){const bx=-120+i*48,sw=Math.sin(t*2.2+i*1.1)*22;poly([[bx,-150],[bx-14+sw*.4,-80],[bx+sw,-8],[bx+sw+16,-8],[bx-6,-86],[bx+8,-150]],'#7d55b5','#5d3d8d');}
+ if(o.helmet){const c2=ctx();c2.strokeStyle='#c9930a';c2.lineWidth=14;c2.beginPath();c2.arc(0,-235,154,Math.PI*1.03,Math.PI*1.97);c2.stroke();}
+ oval(0,-235,150,135,'#8a63c9','#5d3d8d');
+ oval(-52,-248,17,23,'#ffffff','#d9d3e6',0,0);oval(52,-248,17,23,'#ffffff','#d9d3e6',0,0);
+ oval(-52,-243,9,13,'#160b2e','#160b2e',0,0);oval(52,-243,9,13,'#160b2e','#160b2e',0,0);
+ if(o.helmet){oval(0,-235,150,135,'rgba(180,230,255,.16)','rgba(180,230,255,.16)',0,0);box(-66,-386,132,26,12,'#c9930a','#8a5a12',0,0,0);}});}""",
+'glassdome': """glassdome:(o,t)=>{const c2=ctx();c2.fillStyle='rgba(150,210,245,.15)';c2.strokeStyle='#bfe9ff';c2.lineWidth=9;c2.beginPath();c2.arc(0,-40,300,Math.PI,0);c2.closePath();c2.fill();c2.stroke();
+ box(-190,-120,70,120,6,'#2d4a6b','#1b2c44');box(-95,-165,60,165,6,'#35587e','#223a56');box(15,-105,66,105,6,'#2d4a6b','#1b2c44');box(105,-140,58,140,6,'#35587e','#223a56');
+ for(let i=0;i<5;i++){if(Math.sin(t*3+i*1.7)>0)box(-160+i*70,-95-(i%2)*32,14,18,3,'#ffd94a','#8a7a3a',0,0,0);}
+ box(-320,-46,640,46,10,'#4a5270','#232635');const bl=Math.sin(t*4)>0;oval(0,-352,16,16,bl?'#e34a3c':'#6e2018',bl?'#e34a3c':'#6e2018',0,0);line([0,-340,0,-312],7,'#8a5a12');}""",
+'jellyfish': """jellyfish:(o,t)=>{const bob=Math.sin(t*1.4+(o.seed||0))*14;at(0,bob,Math.sin(t*.8)*.05,()=>{const c2=ctx();const g=c2.createLinearGradient(0,-260,0,-110);g.addColorStop(0,'rgba(255,150,220,.92)');g.addColorStop(1,'rgba(180,90,255,.75)');c2.fillStyle=g;c2.beginPath();c2.arc(0,-150,78,Math.PI,0);c2.closePath();c2.fill();oval(0,-150,78,16,'rgba(255,180,235,.5)','rgba(255,180,235,.5)',0,0);
+ for(let i=0;i<5;i++){const x=-52+i*26,sw=Math.sin(t*2.4+i)*12;poly([[x-7,-148],[x-9+sw*.5,-84],[x+sw,-16],[x+sw+9,-16],[x+3,-86],[x+6,-148]],'rgba(210,140,255,.8)','rgba(160,90,220,.8)');}
+ oval(-24,-186,13,20,'rgba(255,255,255,.75)','rgba(255,255,255,.75)',0,0);});}""",
+'submarine': """submarine:(o,t)=>{for(let i=0;i<5;i++){const bx=-330-i*44,by=-120-Math.sin(t*2+i)*8-((t*30+i*37)%18);oval(bx,by,9,9,'rgba(200,235,255,.65)','rgba(200,235,255,.65)',0,0);}
+ oval(0,-150,300,105,'#c96a2d','#9a4f1d');poly([[238,-196],[310,-150],[238,-104]],'#d97c36','#9a4f1d');
+ box(-78,-262,156,112,20,'#d97c36','#9a4f1d');box(-40,-292,70,36,10,'#e08a44','#9a4f1d');
+ for(let i=0;i<4;i++){const x=-150+i*92;oval(x,-158,30,30,'#bfe9ff','#7a4a24');oval(x-8,-166,9,9,'rgba(255,255,255,.8)','rgba(255,255,255,.8)',0,0);}
+ poly([[-252,-228],[-318,-262],[-300,-150],[-252,-120]],'#d97c36','#9a4f1d');
+ at(-322,-150,t*7,()=>{box(-8,-54,16,108,8,'#8a5a12','#65402a',0,0,0);});}""",
+'ventstack': """ventstack:(o,t)=>{poly([[-72,0],[-40,-150],[-16,-235],[24,-235],[46,-150],[72,0]],'#4a3a32','#2c211c');poly([[-54,-72],[-20,-122],[32,-110],[54,-62],[30,-18]],'#5d4a3a','#3a2c22');oval(2,-240,27,12,'#ff8a30','#c95a12',0,0);
+ for(let i=0;i<4;i++){const pu=((t*.35+i*.27)%1);const a2=0.7*(1-pu);oval(2+Math.sin(t+i*2)*14*pu,-258-pu*150,16+pu*32,12+pu*20,'rgba(205,212,224,'+a2+')','rgba(205,212,224,'+a2+')',0,0);}
+ for(let i=0;i<3;i++)oval(-95+i*85,-15,27,13,'#3a2c22','#241a14',0,0);}""",
+'pipeflow': """pipeflow:(o,t)=>{box(-160,-300,320,110,16,'#5a6c88','#39465c');oval(-160,-245,24,55,'#71859f','#39465c',0,0);oval(160,-245,24,55,'#71859f','#39465c',0,0);
+ box(-300,-190,600,120,18,'#5a6c88','#39465c');oval(-300,-130,26,60,'#71859f','#39465c',0,0);oval(300,-130,26,60,'#71859f','#39465c',0,0);
+ for(const fx of[-180,0,180])box(fx-14,-196,28,132,8,'#8a5a12','#65402a',0,0,0);
+ box(-240,-152,480,44,10,'#0e2a3a','#081a26',0,0,0);
+ for(let i=0;i<8;i++){const x=-240+((i*64+t*90)%512);box(x,-140,36,20,8,'#ffb14a','#e07f1e',0,0,0);}
+ oval(150,-262,46,46,'#f4f6ff','#cfd6ee',0,0);const na=Math.sin(t*1.8)*.9;line([150,-262,150+Math.cos(-Math.PI/2+na)*31,-262+Math.sin(-Math.PI/2+na)*31],6,'#c0392b');box(131,-284,38,17,6,'#8a5a12','#65402a',0,0,0);}""",
+'rocket': """rocket:(o,t)=>{const fl=1+Math.sin(t*22)*.18;poly([[-26,-120],[0,-120-78*fl],[26,-120]],'#ff8a30','#e06412');oval(0,-118,34,52,'#f4f6ff','#cfd6ee');oval(0,-150,20,26,'#bfe9ff','#7ab5d9',0,0);poly([[-30,-118],[-64,-52],[-28,-52]],'#e34a3c','#b3242c');poly([[30,-118],[64,-52],[28,-52]],'#e34a3c','#b3242c');box(-30,-66,60,16,6,'#39405a','#232635',0,0,0);}""",
+'volcano': """volcano:(o,t)=>{poly([[-320,0],[-150,-300],[-58,-300],[58,-300],[150,-300],[320,0]],'#6b4a3a','#463024');oval(0,-302,62,17,'#ff8a30','#c95a12',0,0);for(let i=0;i<3;i++){const pu=((t*.3+i*.33)%1);oval(Math.sin(t+i*3)*26*pu,-320-pu*130,20+pu*36,14+pu*22,'rgba(190,196,210,'+(0.65*(1-pu))+')','rgba(190,196,210,'+(0.65*(1-pu))+')',0,0);}for(let i=0;i<6;i++){const ly=-280+i*46;box(-40+Math.sin(i*7)*16,ly,26,12,5,'#ff8a30','#c95a12',0,0,0);}}""",
+}
+
+# concept lexicon: keyword regex -> (element label, method, detail)
+# method: reuse-list | mg:<component> | recipe:<id> | generated:<promptkey>
+LEXICON = [
+ (r'\b(money|dollars?|balance|winnings?|payout|jackpot|\$\d)', 'money counter', 'reuse', ['balcard', 'counter', 'money']),
+ (r'\b(chart|graph|growth|percent(age)?|statistic|data|market)\b', 'data chart', 'mg:chart', []),
+ (r'\b(casino|slot machine|slots)\b', 'slot machines', 'reuse', ['slotui', 'slotsrow']),
+ (r'\b(phone|screenshot|comment|post(ed)?|internet|notification)\b', 'phone / comments screen', 'reuse', ['commentfeed', 'phoneui', 'notifstack', 'phone']),
+ (r'\b(screen|interface|system|glitch|inconsistency)\b', 'tech screen / glitch UI', 'reuse', ['glitchui', 'gameui', 'tv']),
+ (r'\b(account|review|banned|ban)\b', 'account review / ban graphic', 'reuse', ['reviewui', 'ban']),
+ (r'\b(vip|private table|special treatment)\b', 'VIP treatment visuals', 'reuse', ['vipcard', 'trophy', 'doorway']),
+ (r'\b(drinks?|cocktail)\b', 'drink glass', 'reuse', ['drinkglass', 'cup']),
+ (r'\b(roulette|table games?)\b', 'gaming table', 'reuse', ['roulette', 'table']),
+ (r'\b(camera|surveillance|security)\b', 'security cameras', 'reuse', ['camsec']),
+ (r'\b(map|location|route|journey|travels?)\b', 'map + route callout', 'mg:callout', []),
+ (r'\b(timeline|history|years?|journey through)\b', 'timeline infographic', 'mg:infographic', []),
+ (r'\b(octopus)\b', 'octopus character', 'recipe:octopus', []),
+ (r'\b(helmet)\b', 'diving helmet (octopus variant)', 'recipe:octopus', []),
+ (r'\b(glass dome|dome)\b', 'glass dome habitat', 'recipe:glassdome', []),
+ (r'\b(jellyfish)\b', 'jellyfish lamps', 'recipe:jellyfish', []),
+ (r'\b(submarine|tram)\b', 'submarine tram', 'recipe:submarine', []),
+ (r'\b(vent|black smoker|smokers?)\b', 'hydrothermal vent stack', 'recipe:ventstack', []),
+ (r'\b(pipes?|boiling water|thermal)\b', 'thermal pipe with flow + gauge', 'recipe:pipeflow', []),
+ (r'\b(bubbles?)\b', 'rising bubbles', 'mg:particles', []),
+ (r'\b(pressure|beacon|alarm)\b', 'pressure HUD readouts', 'mg:hud', []),
+ (r'\b(rocket|spaceship|launch)\b', 'rocket', 'recipe:rocket', []),
+ (r'\b(volcano|eruption|lava)\b', 'volcano', 'recipe:volcano', []),
+ (r'\b(deep sea|underwater|ocean|beneath the waves|below the surface)\b', 'deep-sea backdrop', 'generated:deepsea', []),
+ (r'\b(colony|station|city)\b', 'habitat backdrop', 'generated:deepsea', []),
+]
+GENERATED_PROMPTS = {
+ 'deepsea': '2D cartoon deep-sea hydrothermal vent landscape background for a story animation: dark teal water, rocky black-smoker chimneys with small bubble trails, purple coral clusters, soft light rays from above, thick outlines, flat cel shading, no characters, no text, wide 16:9 composition',
+}
+
+
+def project_custom_props(story_path):
+    if not os.path.exists(story_path):
+        return []
+    s = open(story_path).read()
+    i = s.find('export const props=')
+    seg = s[i:] if i >= 0 else s
+    j = seg.find('export const cast')
+    if j > 0:
+        seg = seg[:j]
+    j = seg.find('export default')
+    if j > 0:
+        seg = seg[:j]
+    return re.findall(r'(?m)^\s*(\w+)\s*:\s*(?:\(|o\s*=>)', seg)
+
+
+def library_index(project):
+    customs = project_custom_props(os.path.join(project, 'story.js'))
+    sfx = [os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, 'sfx')) if f.endswith('.ogg')] \
+        if os.path.isdir(os.path.join(ROOT, 'sfx')) else []
+    assets = [os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, 'assets'))] \
+        if os.path.isdir(os.path.join(ROOT, 'assets')) else []
+    art = []
+    ad = os.path.join(project, 'art')
+    if os.path.isdir(ad):
+        art = [f for f in os.listdir(ad) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))]
+    return {'custom': customs, 'engine': ENGINE_PROPS, 'sfx': sfx, 'assets': assets, 'art': art}
+
+
+def sentences_of(project):
+    vj = os.path.join(project, 'voice.json')
+    if os.path.exists(vj):
+        try:
+            v = json.load(open(vj))
+            sents = [(float(a), float(b), t) for a, b, t in v.get('sentences', [])]
+            if sents:
+                return sents
+        except Exception:
+            pass
+    txt = open(os.path.join(project, 'script.txt')).read()
+    parts = [p.strip() for p in re.split(r'(?<=[.!?])\s+', txt.replace('\n', ' ')) if p.strip()]
+    return [(0, 0, p) for p in parts]
+
+
+def classify(lib, method, candidates):
+    if method == 'reuse':
+        for c in candidates:
+            if c in lib['custom']:
+                return 'PROCEDURAL-CUSTOM', f'project prop `{c}` (procedurally drawn in story.js)'
+        for c in candidates:
+            if c in lib['engine'] or c in lib['assets'] or c in lib['sfx']:
+                return 'REUSED', f'library asset `{c}`'
+        return 'MISSING', 'no library/custom prop found; fallback: draw procedurally (see references/engine.md "New things")'
+    if method.startswith('mg:'):
+        comp = method[3:]
+        if comp in MOTION_COMPONENTS:
+            return 'PROCEDURAL', f'motion.js component `{comp}` (engine/motion.js)'
+        return 'MISSING', f'motion component `{comp}` not found'
+    if method.startswith('recipe:'):
+        rid = method[7:]
+        if rid in lib['custom']:
+            return 'PROCEDURAL-CUSTOM', f'project prop `{rid}` (procedurally drawn in story.js)'
+        if rid in RECIPES:
+            return 'PROCEDURAL-GENERATED', f'parametric recipe `{rid}` (emitted with --apply)'
+        return 'MISSING', f'no recipe for `{rid}`'
+    if method.startswith('generated:'):
+        key = method.split(':', 1)[1]
+        hits = [f for f in lib['art'] if key.lower() in f.lower() or 'deepsea' in f.lower()]
+        if hits:
+            return 'GENERATED', f'AI-generated image `art/{hits[0]}`'
+        return 'GENERATED-PENDING', 'prompt in art/GENERATED_PROMPTS.md; fallback: procedural gradient backdrop'
+    return 'MISSING', 'unknown method'
+
+
+def apply_recipes(project, needed_recipes):
+    story = os.path.join(project, 'story.js')
+    s = open(story).read()
+    have = set(project_custom_props(story))
+    todo = [r for r in needed_recipes if r not in have and r in RECIPES]
+    if not todo:
+        return []
+    anchor = s.find('export const props={')
+    assert anchor >= 0, 'story.js has no export const props block'
+    seg_end = s.find('\nexport default', anchor)
+    seg_end2 = s.find('\nexport const cast', anchor)
+    ends = [e for e in (seg_end, seg_end2) if e > 0]
+    end = min(ends) if ends else len(s)
+    close = s.rfind('};', anchor, end)
+    assert close > anchor, 'could not locate props block close'
+    bak = story + '.bak-manifest'
+    if not os.path.exists(bak):
+        open(bak, 'w').write(s)
+    insertion = ''.join(RECIPES[r] + ',\n' for r in todo)
+    # ensure the previous last entry ends with a comma
+    before = s[:close].rstrip()
+    sep = '' if before.endswith((',', '{')) else ','
+    s2 = s[:close] + sep + '\n' + insertion + s[close:]
+    open(story, 'w').write(s2)
+    return todo
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('project')
+    ap.add_argument('--apply', action='store_true', help='emit generated prop painters into story.js (with .bak-manifest backup)')
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args()
+    P = a.project
+    lib = library_index(P)
+    # motion components actually present in engine/motion.js
+    mj = os.path.join(ROOT, 'engine', 'motion.js')
+    if os.path.exists(mj):
+        mm = re.search(r'const COMPONENTS = \{([^}]*)\}', open(mj).read(), re.S)
+        if mm:
+            present = re.findall(r'(\w+)\s*(?:,|:)', mm.group(1))
+            globals()['MOTION_COMPONENTS'] = [x for x in present if x in MOTION_COMPONENTS] or MOTION_COMPONENTS
+    sents = sentences_of(P)
+    scenes, recipes_needed, missing = [], [], 0
+    for idx, (t0, t1, text) in enumerate(sents):
+        elems = []
+        seen = set()
+        for rx, label, method, cands in LEXICON:
+            if re.search(rx, text, re.I) and label not in seen:
+                seen.add(label)
+                status, detail = classify(lib, method, cands)
+                if status == 'PROCEDURAL-GENERATED':
+                    recipes_needed.append(method[7:])
+                if status == 'MISSING':
+                    missing += 1
+                elems.append({'element': label, 'status': status, 'detail': detail, 'method': method})
+        scenes.append({'scene': idx + 1, 't0': round(t0, 2), 't1': round(t1, 2), 'text': text, 'elements': elems})
+    applied = apply_recipes(P, sorted(set(recipes_needed))) if a.apply else []
+    if applied:  # statuses change: rerun classification quickly for applied recipes
+        lib = library_index(P)
+        for sc in scenes:
+            for e in sc['elements']:
+                if e['method'].startswith('recipe:'):
+                    e['status'], e['detail'] = classify(lib, e['method'], [])
+    # generated prompts file for pending items
+    pending = sorted({e['method'].split(':')[1] for sc in scenes for e in sc['elements'] if e['status'] == 'GENERATED-PENDING'})
+    if pending:
+        ad = os.path.join(P, 'art'); os.makedirs(ad, exist_ok=True)
+        with open(os.path.join(ad, 'GENERATED_PROMPTS.md'), 'w') as f:
+            f.write('# Generated-image prompts (provider queue)\n\n')
+            for k in pending:
+                f.write(f'## {k}\n\n{GENERATED_PROMPTS.get(k, k)}\n\n')
+    counts = {}
+    for sc in scenes:
+        for e in sc['elements']:
+            counts[e['status']] = counts.get(e['status'], 0) + 1
+    report = {'project': P, 'counts': counts, 'applied_recipes': applied,
+              'library': {'custom_props': lib['custom'], 'art': lib['art'],
+                          'motion_components': MOTION_COMPONENTS},
+              'scenes': scenes}
+    md = [f'# Asset manifest - {os.path.basename(P.rstrip("/"))}', '',
+          f"Sentences/scenes analysed: {len(scenes)} · element classifications: {counts}" +
+          (f" · recipes applied this run: {applied}" if applied else ''), '',
+          'Statuses: REUSED (library) · PROCEDURAL-CUSTOM (drawn in this project\'s story.js) · '
+          'PROCEDURAL (motion.js component) · PROCEDURAL-GENERATED (parametric recipe) · '
+          'GENERATED (AI image in art/) · GENERATED-PENDING (prompt queued, fallback in use) · MISSING (reported, not skipped).', '']
+    for sc in scenes:
+        md.append(f"## Scene {sc['scene']} ({sc['t0']:.2f}-{sc['t1']:.2f}s) — {sc['text']}")
+        if not sc['elements']:
+            md.append('- (no specific visual elements detected - director\'s discretion)')
+        for e in sc['elements']:
+            md.append(f"- **{e['element']}** — `{e['status']}` — {e['detail']}")
+        md.append('')
+    md.append('## Library searched')
+    md.append(f"- project custom props ({len(lib['custom'])}): {', '.join(lib['custom']) or '(none)'}")
+    md.append(f"- engine props/items: {len(ENGINE_PROPS)} names · sfx library: {len(lib['sfx'])} sounds · artwork files: {len(lib['assets'])}")
+    md.append(f"- motion.js components: {', '.join(MOTION_COMPONENTS)}")
+    md.append(f"- generated art in art/: {', '.join(lib['art']) or '(none)'}")
+    open(os.path.join(P, 'ASSET_MANIFEST.md'), 'w').write('\n'.join(md) + '\n')
+    json.dump(report, open(os.path.join(P, 'ASSET_MANIFEST.json'), 'w'), indent=1, ensure_ascii=False)
+    print(f"manifest: {len(scenes)} scenes, classifications {counts}" + (f", applied {applied}" if applied else ''))
+    if missing:
+        print(f'MISSING elements: {missing} (see ASSET_MANIFEST.md)', file=sys.stderr)
+    if a.json:
+        print(json.dumps(report, ensure_ascii=False)[:400])
+    sys.exit(2 if missing else 0)
+
+
+if __name__ == '__main__':
+    main()

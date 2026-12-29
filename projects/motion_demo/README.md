@@ -1,0 +1,1 @@
+Motion Graphics demo + autonomous asset generation. Re-render: python3 scripts/render_motion.py projects/motion_demo/demo.html projects/motion_demo/motion_demo.mp4 (needs Chromium + ffmpeg; see scripts/render_motion.py). demo_frames_check.jpg = inspected frames from the MP4.
