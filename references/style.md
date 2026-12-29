@@ -27,6 +27,9 @@ Patterns that keep working:
 - Mostly still or a slow push. Fast moves only on a joke or a shock. Shake for impacts, at most half a second.
 - Keep screen direction: someone walking right keeps walking right until we see them turn.
 - 16:9: put the face on a third, leave space where they look. 9:16: one or two people per shot, faces in the upper half, stack things in depth instead of side by side.
+- The hero is a visitor, not the wallpaper: on screen in under half the shots. Between their appearances, show the world the words describe: a place (wide), a thing (insert), a screen (drawn phone, laptop or game UI), or a metaphor a child can read at a glance (factory = system, slot machine = luck, doorway of light = choice). If a shot works under any narration, it works under none: cut it.
+- Screens and games are played over-the-shoulder (`size:'ots'`), never as a floating phone beside a talking head.
+- Endings land on one strong held image (the hero stepping into the light, the door, the revealed thing): slow push, then fade. No hard cut to black mid-gesture.
 
 ## Acting
 - The resting face is half-lidded and unimpressed (`flat`, `smirk`). That is the joke of the series: calm face, absurd event. Save the big round eyes (`shock`, `puppy`, `scared`) for real peaks.

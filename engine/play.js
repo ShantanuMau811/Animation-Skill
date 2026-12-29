@@ -6,6 +6,10 @@ const gl=document.createElement('canvas'),rd=new T.WebGLRenderer({canvas:gl,anti
 const ff=new FontFace('Lilita One','url(/vendor/LilitaOne.woff2)');document.fonts.add(await ff.load());
 await Promise.all((await(await fetch('/assets.json')).json()).map(n=>new Promise(r=>{const i=new Image;i.onload=()=>{IMG[n.replace('.webp','')]=i;r();};i.src='/assets/'+n;})));
 let env=[];try{env=(await(await fetch('/project/voice.json')).json()).env||[];}catch(e){}
+let CAPD=null;try{CAPD=await(await fetch('/project/captions.json')).json()}catch(e){}
+const CAPCFG={on:false,size:.046,marginBottom:.05,color:'#ffffff',kwColor:'#ffd94a',hiColor:'#ffd94a',pill:true,...(CAPD?.style||{}),...(story.captions||{})};
+if(q.get('captions')!=null)CAPCFG.on=q.get('captions')!='0';
+const CAPON=CAPCFG.on&&CAPD&&CAPD.cues&&CAPD.cues.length>0;let THUMB=false;
 const S=story.shots.map((s,i,a)=>({...s,i,end:s.end??(a[i+1]?.t??story.length)}));
 // ---------- sets are built once and cached (keeps the last 4)
 const sc=new T.Scene();sc.fog=new T.Fog('#cfe6ee',90,480);sc.add(new T.HemisphereLight('#fff','#a8b8a0',2.1));const sun=new T.DirectionalLight('#fff2d6',1.9);sun.position.set(-4,8,5);sc.add(sun);
@@ -17,7 +21,7 @@ const lerp=K.lerp,clamp=K.clamp,ease=K.ease;
 const EZ={io:ease,lin:t=>clamp(t),out:t=>1-(1-clamp(t))**3,in:t=>clamp(t)**2.4,back:t=>{t=clamp(t);const s=1.6;return 1+(s+1)*(t-1)**3+s*(t-1)**2;}};
 function pathAt(p,u){if(!p.path)return{x:p.at?.[0]||0,z:p.at?.[1]||0,y:p.y||0,dist:0,vx:0,vz:0};const P=p.path;let d=0,i=0;for(;i<P.length-1&&u>=P[i+1][0];i++)d+=Math.hypot(P[i+1][1]-P[i][1],P[i+1][2]-P[i][2]);const a=P[i],b=P[i+1];if(!b||u<=a[0])return{x:a[1],z:a[2],y:a[3]??p.y??0,dist:d,vx:0,vz:0};const k0=(u-a[0])/(b[0]-a[0]),k=(EZ[p.ease]||EZ.lin)(k0),L=Math.hypot(b[1]-a[1],b[2]-a[2]),dt=b[0]-a[0];return{x:lerp(a[1],b[1],k),z:lerp(a[2],b[2],k),y:lerp(a[3]??p.y??0,b[3]??p.y??0,k),dist:d+L*k,vx:(b[1]-a[1])/dt,vz:(b[2]-a[2])/dt};}
 // ---------- camera: {on:id|[x,y,z], size, h, span, yaw, pitch, dx, dy, fov, follow, shake, roll, to:{...}, ease}
-const SIZE={wide:[4.3,1.35],full:[2.5,.92],medium:[1.42,1.16],close:[.98,1.27],ecu:[.56,1.33]};
+const SIZE={wide:[4.3,1.35],full:[2.5,.92],medium:[1.42,1.16],close:[.98,1.27],ecu:[.56,1.33],ots:[1.85,1.3]};
 function camSpec(s,o,u){const a=(s.actors||[]).find(x=>x.id==o.on),z=SIZE[o.size||'full']||SIZE.full;let k=1,p={x:0,z:0,y:0};if(a){const ch=K.CAST[a.char||a.id]||{};k=ch.scale||1;p=pathAt(a,o.follow?u:(o.at??0));if(a.scale)k*=a.scale;}else if(Array.isArray(o.on))p={x:o.on[0],y:o.on[1],z:o.on[2]};let h=o.h??z[0];if(A<1&&o.h==null)h*=o.size=='wide'?1.5:1.3;if(o.span)h=Math.max(h,o.span/A);
  const sit=a&&a.sit?-.1:0,y=Array.isArray(o.on)&&o.size==null?p.y:p.y+z[1]*k+sit;return{x:p.x+(o.dx||0),y:y+(o.dy||0),z:p.z,h,yaw:o.yaw||0,pitch:o.pitch??(o.size=='wide'?7:2),fov:o.fov||30,roll:o.roll||0};}
 function setCam(s,u,L){const o=s.cam||{},a=camSpec(s,o,u);let q=a;if(o.to){const b=camSpec(s,{...o,...o.to},u),k=(EZ[o.ease]||ease)((u-(o.from||0))/((o.dur||L-(o.from||0))));q={};for(const n in a)q[n]=lerp(a[n],b[n],k);}else if(o.push){const k=u/L;q={...a,h:a.h*(1-o.push*k)};}
@@ -55,7 +59,31 @@ function shot(s,t){const u=Math.max(0,t-s.t),L=s.end-s.t,st=getSet(s);c.setTrans
  for(const f of[].concat(s.fx||[]))FX[f.name||f]?.(u,t,f,L);
  if(s.draw)s.draw(c,{t,u,L,W,H,K,PROPS,txt,scr,ease,lerp});
  const g=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.62,W/2,H/2,Math.max(W,H)*.66);g.addColorStop(0,'rgba(20,10,50,0)');g.addColorStop(1,'rgba(20,10,50,.24)');c.fillStyle=g;c.fillRect(0,0,W,H);
- if(s.in=='fade'||s.out=='fade'){const k=Math.max(s.in=='fade'?1-u/.4:0,s.out=='fade'?1-(L-u)/.4:0);if(k>0){c.fillStyle=`rgba(18,10,40,${clamp(k)})`;c.fillRect(0,0,W,H);}}if(s.in=='flash'&&u<.16){c.fillStyle=`rgba(255,255,255,${1-u/.16})`;c.fillRect(0,0,W,H);}}
+ if(s.in=='fade'||s.out=='fade'){const k=Math.max(s.in=='fade'?1-u/.4:0,s.out=='fade'?1-(L-u)/.4:0);if(k>0){c.fillStyle=`rgba(18,10,40,${clamp(k)})`;c.fillRect(0,0,W,H);}}if(s.in=='flash'&&u<.16){c.fillStyle=`rgba(255,255,255,${1-u/.16})`;c.fillRect(0,0,W,H);}drawCine(t);}
+
+function drawCine(t){
+ const fb=story.filmBars||0;
+ if(fb&&!THUMB){c.fillStyle='#000';c.fillRect(0,0,W,H*fb);c.fillRect(0,H*(1-fb),W,H*fb);}
+ if(!CAPON||THUMB)return;
+ let cue=null;for(const q2 of CAPD.cues){if(t>=q2.t0&&t<q2.t1){cue=q2;break;}}
+ if(!cue)return;
+ const size=(CAPCFG.size||.046)*W,lh=size*1.22,mb=(CAPCFG.marginBottom||.05)*H+(fb?H*fb:0),lines=cue.lines;
+ c.font=`${size}px "Lilita One"`;c.textBaseline='alphabetic';c.lineJoin='round';
+ const lw=lines.map(L2=>L2.reduce((a,w)=>a+c.measureText(w.w).width,0)+size*.42*(L2.length-1));
+ const bw=Math.max(...lw)+size*.9,bh=lines.length*lh+size*.55,bx=(W-bw)/2,by=H-mb-bh;
+ if(CAPCFG.pill!==false){c.fillStyle=CAPCFG.pillColor||'rgba(12,8,28,.55)';c.beginPath();c.roundRect(bx,by,bw,bh,size*.3);c.fill();}
+ lines.forEach((L2,li)=>{
+  let x=(W-lw[li])/2;const y=by+size*.55+li*lh+size*.82;
+  for(const w of L2){
+   const cur=t>=w.t0&&t<w.t1,wd=c.measureText(w.w).width;
+   c.save();c.translate(x+wd/2,y-(cur?size*.05:0));c.translate(-wd/2,0);
+   c.font=`${size}px "Lilita One"`;c.strokeStyle=CAPCFG.outline||'#160b2e';c.lineWidth=size*.17;
+   c.strokeText(w.w,0,0);c.fillStyle=cur?(CAPCFG.hiColor||'#ffd94a'):w.kw?(CAPCFG.kwColor||'#ffd94a'):(CAPCFG.color||'#fff');c.fillText(w.w,0,0);
+   if(cur){const uw=c.measureText(w.w).width;c.fillStyle=CAPCFG.hiColor||'#ffd94a';c.fillRect(0,size*.14,uw,size*.09);}
+   c.restore();x+=wd+size*.42;
+  }
+ });
+}
 const rn=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const FX={rain(u,t){c.strokeStyle='rgba(205,225,255,.55)';c.lineWidth=3;c.lineCap='round';for(let i=0;i<150;i++){const y=((rn(i)+t*(1.7+rn(i+9)*.6))%1.15)*H*1.1-60,x=rn(i+50)*W*1.2-y*.12;c.beginPath();c.moveTo(x,y);c.lineTo(x-7,y+48);c.stroke();}},
  snow(u,t){c.fillStyle='rgba(255,255,255,.92)';for(let i=0;i<130;i++){const y=((rn(i)+t*(.1+rn(i+9)*.1))%1.1)*H*1.05-30,x=(rn(i+50)*W+Math.sin(t*1.3+i)*40);c.beginPath();c.arc(x,y,3+rn(i+4)*7,0,7);c.fill();}},
@@ -69,7 +97,7 @@ const FX={rain(u,t){c.strokeStyle='rgba(205,225,255,.55)';c.lineWidth=3;c.lineCa
 const enc=(q=.94)=>out.toDataURL('image/jpeg',q);
 window.frame=(t,q)=>{frame(t);return enc(q);};window.shotStill=(i,k=.55)=>{const s=S[i];shot(s,s.t+(s.end-s.t)*(s.still??k));return enc(.9);};
 window.meta=()=>({n:S.length,fps:FPS,W,H,length:story.length,shots:S.map(s=>[s.t,s.end,s.vo||'',[].concat(s.sfx||[]).map(x=>x.name||x)]),thumbs:(story.thumbs||[]).length});
-window.thumb=i=>{const h=story.thumbs[i];shot({t:0,end:1,i,...h},h.at??.5);const g=h.text;if(g){const Ls=[].concat(g),sz=h.size||(A>1?210:190),x=(h.tx??(A>1?.29:.5))*W,y=(h.ty??(A>1?.5:.2))*H;Ls.forEach((s,j)=>{c.save();c.translate(x,y+(j-(Ls.length-1)/2)*sz*1.02);c.rotate((h.trot??-3)*D);c.font=`${sz}px "Lilita One"`;const w=c.measureText(s).width,mx=(h.tw??(A>1?.54:.92))*W;if(w>mx)c.scale(mx/w,mx/w);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=K.INK;c.lineWidth=sz*.2;c.strokeText(s,0,sz*.05);c.fillStyle=(h.colors||['#fff','#ffd94a'])[j%2];c.fillText(s,0,0);c.restore();});}return enc(.95);};
+window.thumb=i=>{const h=story.thumbs[i];THUMB=true;shot({t:0,end:1,i,...h},h.at??.5);const g=h.text;if(g){const Ls=[].concat(g),sz=h.size||(A>1?210:190),x=(h.tx??(A>1?.29:.5))*W,y=(h.ty??(A>1?.5:.2))*H;Ls.forEach((s,j)=>{c.save();c.translate(x,y+(j-(Ls.length-1)/2)*sz*1.02);c.rotate((h.trot??-3)*D);c.font=`${sz}px "Lilita One"`;const w=c.measureText(s).width,mx=(h.tw??(A>1?.54:.92))*W;if(w>mx)c.scale(mx/w,mx/w);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=K.INK;c.lineWidth=sz*.2;c.strokeText(s,0,sz*.05);c.fillStyle=(h.colors||['#fff','#ffd94a'])[j%2];c.fillText(s,0,0);c.restore();});}THUMB=false;return enc(.95);};
 window.check=()=>{const p=[];S.forEach((s,i)=>{const L=s.end-s.t;if(L<.6)p.push(`shot ${i+1}: only ${L.toFixed(2)}s`);if(L>5.5)p.push(`shot ${i+1}: ${L.toFixed(1)}s without a cut - split it or give it a strong move`);if(i&&Math.abs(S[i-1].end-s.t)>.001)p.push(`gap/overlap before shot ${i+1}`);const a=S[i-1];if(a&&JSON.stringify(a.set)==JSON.stringify(s.set)&&(a.cam?.on+'')==(s.cam?.on+'')&&a.cam?.size==s.cam?.size&&(a.cam?.yaw||0)==(s.cam?.yaw||0))p.push(`shot ${i}->${i+1}: same framing twice (jump cut)`);try{shot(s,s.t+.02);shot(s,s.t+L*.5);shot(s,s.end-.04);}catch(e){p.push(`shot ${i+1}: ERROR ${e.message}`);}});if(S[0].t!=0)p.push('first shot must start at 0');return p;};
 // ---------- sound plan: what the shots ask for, plus automatic footsteps and room tone
 const FLOOR=s=>{const st=getSet(s),n=st.o.name,w=st.o.season=='winter';if(st.floor||st.o.floor)return st.floor||st.o.floor;return n=='void'?null:n=='room'?(['shop','hospital','office','cellar'].includes(st.o.room)?'stone':'wood'):w&&n!='street'&&n!='road'?'snow':['meadow','forest'].includes(n)?'grass':'stone';};

@@ -13,7 +13,8 @@ def font(s,b=False):
     for f in('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),):
         if os.path.exists(f): return ImageFont.truetype(f,s)
     return ImageFont.load_default(s)
-with studio(proj) as g:
+cq='captions=0' if '--no-captions' in sys.argv else ('captions=1' if '--captions' in sys.argv else '')
+with studio(proj,query=cq) as g:
     m=g.evaluate('meta()');bad=g.evaluate('check()')+problems(proj,g.evaluate('sfxPlan()'))
     n=m['n'];print(f"{n} shots, {m['length']:.1f}s, average {m['length']/n:.2f}s per shot");print('\n'.join('  ! '+b for b in bad) or '  all checks passed')
     if '--check' in sys.argv: sys.exit(1 if any('ERROR' in b or 'no sound' in b for b in bad) else 0)

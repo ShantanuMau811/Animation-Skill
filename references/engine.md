@@ -4,7 +4,7 @@ Look at the catalogue images while you write. A complete working film is in `exa
 ```js
 import{oval,box,line,poly,at,cel,hand,PAL}from'/engine/rig.js'   // only if you draw new things
 export const cast={}, props={}, sets={}, poses={}, faces={}, holds={}     // all optional
-export default{ title:'...', aspect:'16:9' /* or '9:16' */, fps:25, length:/* voice.json length */, season:'summer',
+export default{ title:'...', aspect:'16:9' /* or '9:16' */, fps:25, length:/* voice.json length */, season:'summer', filmBars:.055 /* cinematic bars, fraction of height; 0 = off */, captions:{on:true} /* or false */,
  shots:[ {t:0, vo:'words spoken in this shot', set:'yard', cam:{...}, actors:[...], props:[...], fx:[...]}, ... ],
  thumbs:[ ... ] }
 ```

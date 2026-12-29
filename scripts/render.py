@@ -4,19 +4,20 @@ Renders shot by shot into PROJECT/shots/ and joins PROJECT/final.mp4 with the un
 prints PARTIAL just run the same command again. A shot is rendered again only when its entry in story.js changed (or with --redo)."""
 import argparse,base64,hashlib,json,os,subprocess,sys,time
 from common import studio,ff
-ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--minutes',type=float,default=7.5);ap.add_argument('--preview',action='store_true');ap.add_argument('--music');ap.add_argument('--no-sfx',action='store_true');ap.add_argument('--sfx-level',type=float,default=1.0);ap.add_argument('--redo',default='');ap.add_argument('--workers',type=int,default=max(1,min(4,os.cpu_count() or 1)));ap.add_argument('--part',default='',help=argparse.SUPPRESS)
+ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--minutes',type=float,default=7.5);ap.add_argument('--preview',action='store_true');ap.add_argument('--music');ap.add_argument('--captions',action='store_true',default=None);ap.add_argument('--no-captions',dest='captions',action='store_false');ap.add_argument('--no-sfx',action='store_true');ap.add_argument('--sfx-level',type=float,default=1.0);ap.add_argument('--redo',default='');ap.add_argument('--workers',type=int,default=max(1,min(4,os.cpu_count() or 1)));ap.add_argument('--part',default='',help=argparse.SUPPRESS)
 a=ap.parse_args();P=a.project;T0=time.time();D=f'{P}/shots'+('_preview' if a.preview else '');os.makedirs(D,exist_ok=True)
 redo=set()
 for p in filter(None,a.redo.split(',')):
     x,_,y=p.partition('-');redo|=set(range(int(x),int(y or x)+1))
 if not a.part and a.workers>1: # each worker takes every n-th shot; this process then only joins
-    ps=[subprocess.Popen([sys.executable,os.path.abspath(__file__),P,'--minutes',str(a.minutes),'--redo',a.redo,'--part',f'{k}/{a.workers}',*(['--preview'] if a.preview else [])]) for k in range(a.workers)]
+    ps=[subprocess.Popen([sys.executable,os.path.abspath(__file__),P,'--minutes',str(a.minutes),'--redo',a.redo,'--part',f'{k}/{a.workers}',*(['--preview'] if a.preview else []),*([] if a.captions is None else (['--captions'] if a.captions else ['--no-captions']))]) for k in range(a.workers)]
     if any([p.wait() for p in ps]): raise SystemExit('a render worker failed - see the message above')
     redo=set()
 k0,kn=(int(x) for x in (a.part or '0/1').split('/'))
 eng=''.join(hashlib.md5(open(os.path.join(r,f),'rb').read()).hexdigest() for r in[os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'engine')] for f in sorted(os.listdir(r)))
 files=[];done=0;missing=[]
-with studio(P) as g:
+cq='' if a.captions is None else ('captions=1' if a.captions else 'captions=0')
+with studio(P,query=cq) as g:
     m=g.evaluate('meta()');fps=m['fps'];n=m['n'];tot=round(m['length']*fps)
     keys=g.evaluate("(async()=>{const s=await import('/project/story.js');const f=(k,v)=>k=='sfx'||k=='sfxAuto'?undefined:typeof v=='function'?v.toString():v;const x=JSON.stringify([s.props,s.sets,s.poses,s.holds,s.faces,s.cast,s.default.aspect,s.default.fps,s.default.season],f)||'';return s.default.shots.map((q,i,a)=>JSON.stringify([q,a[i+1]?.t],f)+x)})()")
     bad=[b for b in g.evaluate('check()') if 'ERROR' in b or 'gap' in b or 'start at 0' in b]

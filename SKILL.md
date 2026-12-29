@@ -98,7 +98,8 @@ Ask which title and thumbnail they like, and offer a changed version. Also offer
 ## Rules that keep the look
 - Characters, sets and props come from this engine. Do not swap in stock pictures, emoji or another art style. If a story needs something new, draw it with the helpers (see `references/engine.md`, "New things").
 - Hold no shot longer than about 4 seconds without a new pose, face, camera move or cut.
-- No captions, pills, labels, counters or info cards on screen. A sign, a letter or a screen inside the scene may carry a few words.
+- **Captions are burned in** (steps 5-6): the narration transcribed in its own language, bold white on a dark pill, keywords in yellow, the current word underlined, at most two lines, inside the safe margins, never over a face or the thing being shown. Style and on/off live in `story.captions` (see `references/engine.md`). No other pills, labels, counters or info cards on screen; a sign, letter or screen inside the scene may carry a few words.
+- The hero appears in under half the shots (step 6). A film of one talking head is a slideshow, however good the lines are.
 - One idea per shot. Show it, do not decorate it.
 - The main characters may talk on camera when the narrator quotes them (`talk:true`); otherwise mouths stay closed.
 
