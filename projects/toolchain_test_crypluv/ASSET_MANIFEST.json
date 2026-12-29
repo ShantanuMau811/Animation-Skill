@@ -1,0 +1,130 @@
+{
+ "project": "projects/toolchain_test_crypluv",
+ "counts": {
+  "PROCEDURAL-CUSTOM": 6
+ },
+ "applied_recipes": [],
+ "library": {
+  "custom_props": [
+   "casinobg",
+   "hood",
+   "hoodback",
+   "paperfig",
+   "conveyor",
+   "tear",
+   "phoneui",
+   "factory",
+   "slotui",
+   "bigbutton",
+   "doorway",
+   "dice",
+   "blueprint",
+   "gameui",
+   "colourbars",
+   "waveform",
+   "notifstack",
+   "boardformulas",
+   "noteswall",
+   "rulebook",
+   "chandelier",
+   "roulette",
+   "chipstacks",
+   "balcard",
+   "glitchui",
+   "reviewui",
+   "vipcard",
+   "camsec",
+   "commentfeed",
+   "endcard",
+   "drinkglass",
+   "rope",
+   "ban"
+  ],
+  "art": [
+   "casino_bg.jpg"
+  ],
+  "motion_components": [
+   "bg",
+   "kinetic",
+   "counter",
+   "chart",
+   "hud",
+   "particles",
+   "glitchScreen",
+   "infographic",
+   "ringGauge",
+   "callout",
+   "transition",
+   "screen"
+  ]
+ },
+ "scenes": [
+  {
+   "scene": 1,
+   "t0": 0.0,
+   "t1": 2.73,
+   "text": "Ek casino ne ek bande ko VIP treatment diya.",
+   "elements": [
+    {
+     "element": "slot machines",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `slotui` (procedurally drawn in story.js)",
+     "method": "reuse"
+    },
+    {
+     "element": "VIP treatment visuals",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `vipcard` (procedurally drawn in story.js)",
+     "method": "reuse"
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "t0": 3.29,
+   "t1": 5.88,
+   "text": "Phir usi bande ko casino se ban kar diya.",
+   "elements": [
+    {
+     "element": "slot machines",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `slotui` (procedurally drawn in story.js)",
+     "method": "reuse"
+    },
+    {
+     "element": "account review / ban graphic",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `reviewui` (procedurally drawn in story.js)",
+     "method": "reuse"
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "t0": 6.46,
+   "t1": 7.83,
+   "text": "Naam tha Crypluv.",
+   "elements": []
+  },
+  {
+   "scene": 4,
+   "t0": 8.66,
+   "t1": 12.11,
+   "text": "Pehli baar jab woh casino gaya, uske paas sirf two hundred dollars the.",
+   "elements": [
+    {
+     "element": "money counter",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `balcard` (procedurally drawn in story.js)",
+     "method": "reuse"
+    },
+    {
+     "element": "slot machines",
+     "status": "PROCEDURAL-CUSTOM",
+     "detail": "project prop `slotui` (procedurally drawn in story.js)",
+     "method": "reuse"
+    }
+   ]
+  }
+ ]
+}

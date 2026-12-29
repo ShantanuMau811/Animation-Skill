@@ -1,0 +1,19 @@
+{
+  "name": "animation-skill-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remotion motion-graphics module for Animation-Skill (frame-accurate compositions, low-concurrency CPU rendering).",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:preview": "node render.mjs --scale 0.5 --crf 23",
+    "render:final": "node render.mjs --scale 1 --crf 18"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.552"
+  }
+}

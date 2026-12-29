@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Lilita One,54,&H00FFFFFF,&H004AD9FF,&H002E0B16,&H800C081C,-1,0,0,0,100,100,0,0,1,6,2,2,72,72,110,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:01.63,Caption,,0,0,0,,{\kf17}Ek {\kf45}casino {\kf14}ne {\kf15}ek\N{\kf32}bande {\kf13}ko {\kf29}VIP
+Dialogue: 0,0:00:01.65,0:00:02.84,Caption,,0,0,0,,{\kf52}treatment {\kf55}diya
+Dialogue: 0,0:00:03.26,0:00:04.43,Caption,,0,0,0,,{\kf28}Phir {\kf27}usi {\kf24}bande {\kf25}ko
+Dialogue: 0,0:00:04.55,0:00:05.99,Caption,,0,0,0,,{\kf39}casino {\kf12}se {\kf16}ban {\kf16}kar\N{\kf49}diya
+Dialogue: 0,0:00:06.43,0:00:07.20,Caption,,0,0,0,,{\kf37}Naam {\kf29}tha
+Dialogue: 0,0:00:07.38,0:00:07.95,Caption,,0,0,0,,{\kf45}{\1c&H004AD9FF&}Crypluv{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:08.62,0:00:10.26,Caption,,0,0,0,,{\kf25}Pehli {\kf9}baar {\kf10}jab {\kf12}woh\N{\kf56}casino {\kf40}gaya
+Dialogue: 0,0:00:10.46,0:00:12.24,Caption,,0,0,0,,{\kf26}uske {\kf7}paas {\kf13}sirf {\kf33}two\N{\kf37}hundred {\kf14}dollars {\kf35}the

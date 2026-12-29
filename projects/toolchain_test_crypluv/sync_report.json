@@ -1,0 +1,25 @@
+{
+ "project": "projects/toolchain_test_crypluv",
+ "source": "audio-envelope alignment (audiocore: VAD + pauses + nuclei)",
+ "sync": {
+  "aligner": "audiocore-1 (VAD + pauses + envelope nuclei)",
+  "audio_duration": 12.5,
+  "pauses_found": 7,
+  "methods": {
+   "audio-env": 26,
+   "audio-pause": 8
+  },
+  "audio_anchored_pct": 100.0,
+  "mean_conf": 0.84,
+  "low_conf_words": 0,
+  "tiers": {
+   "A_phonetic_forced_alignment": 0,
+   "B_audio_anchored_estimate": 34,
+   "C_interpolated": 0
+  }
+ },
+ "ok": true,
+ "counts": {},
+ "n_problems": 0,
+ "problems": []
+}

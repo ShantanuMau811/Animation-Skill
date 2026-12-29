@@ -9,6 +9,7 @@ Writes PROJECT/qc_report.md. Exit 1 if any Critical check fails.
 """
 import json, os, re, subprocess, sys
 from PIL import Image
+import media_ffmpeg  # toolchain: locates ffmpeg/ffprobe (system or wheel)
 
 P = sys.argv[1]
 F = f'{P}/final.mp4'
@@ -25,7 +26,7 @@ add('exists', os.path.getsize(F) > 10000, f'{F} {os.path.getsize(F)/1e6:.1f} MB'
 # --- probe (tolerant of the sandbox ffprobe shim and real ffprobe)
 info = {}
 try:
-    out = subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v',
+    out = subprocess.check_output([media_ffmpeg.find_ffprobe() or 'ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v',
                                    '-show_entries', 'stream=nb_read_packets,width,height,avg_frame_rate',
                                    '-show_entries', 'format=duration', '-of', 'json', F], text=True, timeout=60)
     d = json.loads(out)
@@ -35,7 +36,7 @@ try:
 except Exception:
     info = {}
 try:
-    err = subprocess.run(['ffmpeg', '-i', F], capture_output=True, text=True, timeout=60).stderr
+    err = subprocess.run([media_ffmpeg.find_ffmpeg() or 'ffmpeg', '-i', F], capture_output=True, text=True, timeout=60).stderr
     m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', err)
     if m and not info.get('dur'):
         info['dur'] = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))

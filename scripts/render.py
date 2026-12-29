@@ -4,6 +4,7 @@ Renders shot by shot into PROJECT/shots/ and joins PROJECT/final.mp4 with the un
 prints PARTIAL just run the same command again. A shot is rendered again only when its entry in story.js changed (or with --redo)."""
 import argparse,base64,hashlib,json,os,subprocess,sys,time
 from common import studio,ff
+import media_ffmpeg  # toolchain: binary discovery + ffprobe fallback
 ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--minutes',type=float,default=7.5);ap.add_argument('--preview',action='store_true');ap.add_argument('--music');ap.add_argument('--captions',action='store_true',default=None);ap.add_argument('--no-captions',dest='captions',action='store_false');ap.add_argument('--no-sfx',action='store_true');ap.add_argument('--sfx-level',type=float,default=1.0);ap.add_argument('--redo',default='');ap.add_argument('--workers',type=int,default=max(1,min(4,os.cpu_count() or 1)));ap.add_argument('--part',default='',help=argparse.SUPPRESS);ap.add_argument('--approve-warnings',action='store_true',help='render despite doctor Major findings');ap.add_argument('--skip-preflight',action='store_true',help='skip the doctor preflight check')
 a=ap.parse_args();P=a.project;T0=time.time();D=f'{P}/shots'+('_preview' if a.preview else '');os.makedirs(D,exist_ok=True)
 redo=set()
@@ -63,8 +64,14 @@ if os.path.exists(V):
     fl.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first[a]" if len(mix)==2 and not a.music else f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.97:level=false[a]" if len(mix)>1 else '[v]anull[a]')
     ff(*inp,'-filter_complex',';'.join(fl),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','256k','-t',L,'-movflags','+faststart',out)
 else: ff(*inp,'-c','copy','-movflags','+faststart',out)
-pr=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets,width,height','-of','json',out]))['streams'][0]
-ok=int(pr['nb_read_packets'])==tot;print(f"{'DONE' if ok else 'FRAME COUNT WRONG'} {out}  {pr['width']}x{pr['height']}  {L:.2f}s  {os.path.getsize(out)/1e6:.0f} MB")
+_fp=media_ffmpeg.find_ffprobe()
+if _fp:
+    pr=json.loads(subprocess.check_output([_fp,'-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets,width,height','-of','json',out]))['streams'][0]
+    ok=int(pr['nb_read_packets'])==tot;_wh=f"{pr['width']}x{pr['height']}"
+else: # no ffprobe (e.g. imageio-ffmpeg wheel): verify via ffmpeg probe instead of crashing after a good encode
+    _pi=media_ffmpeg.probe(out);_vs=[s for s in _pi['streams'] if s['codec_type']=='video']
+    ok=abs(round(_pi['duration']*fps)-tot)<=fps;_wh=f"{_vs[0].get('width')}x{_vs[0].get('height')}" if _vs else '?'
+print(f"{'DONE' if ok else 'FRAME COUNT WRONG'} {out}  {_wh}  {L:.2f}s  {os.path.getsize(out)/1e6:.0f} MB")
 if not a.preview:
     _q=subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'qc.py'),P])
     if _q.returncode: raise SystemExit('QC FAILED on the exported video - see qc_report.md (file written but flagged)')

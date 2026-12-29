@@ -26,9 +26,11 @@ inner=[p for p in P if p[0]>start+.05 and p[1]<end-.02]
 txt=open(f'{proj}/script.txt',encoding='utf-8').read()
 txt=re.sub(r'(?m)^\s*#.*$','',txt);sents=[s.strip() for s in re.split(r'(?<=[.!?…])["”’)]*\s+|\n+',txt) if s.strip()]
 words=None
+_wm=os.environ.get('ANIMATION_WHISPER_MODEL','small') # toolchain: 'off' = skip model entirely; 'tiny'/'base' for low-spec CPUs (default 'small' unchanged); scripts/whisper_tools.py is the explicit adapter
 try: # real word times when a local speech model is available
-    from faster_whisper import WhisperModel
-    segs,_=WhisperModel('small',compute_type='int8').transcribe(f'{proj}/.v16.wav',word_timestamps=True);words=[[q.start,q.end,q.word.strip()] for s in segs for q in s.words]
+    if _wm!='off':
+        from faster_whisper import WhisperModel
+        segs,_=WhisperModel(_wm,compute_type='int8').transcribe(f'{proj}/.v16.wav',word_timestamps=True);words=[[q.start,q.end,q.word.strip()] for s in segs for q in s.words]
 except Exception: pass
 norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
 def syl(s): return sum(max(1,len(re.findall(r'[aeiouy]+',t))) for t in re.findall(r"[a-z']+|\d",s.lower()))+.6*len(re.findall(r'[,;:—-]',s))+.8
