@@ -1,0 +1,269 @@
+{
+ "project": "projects/crypluv_vip_ban_story",
+ "audio_length": 70.922,
+ "shots": 28,
+ "sentences": 25,
+ "cues": 48,
+ "problems": [
+  {
+   "shot": null,
+   "sev": "Info",
+   "type": "CUE_CROSSES_CUT",
+   "detail": "27 caption cue(s) span a shot boundary (usually fine; check readability)"
+  }
+ ],
+ "rows": [
+  {
+   "shot": 1,
+   "t": 0.0,
+   "vo": "Ek casino ne ek bande ko VIP treatment diya.",
+   "sentence_start": 0.04,
+   "drift": -0.04,
+   "sfx": [
+    "door-open@0.15"
+   ]
+  },
+  {
+   "shot": 2,
+   "t": 3.29,
+   "vo": "Phir usi bande ko casino se ban kar diya.",
+   "sentence_start": 3.28,
+   "drift": 0.01,
+   "sfx": [
+    "door-slam@0.00"
+   ]
+  },
+  {
+   "shot": 3,
+   "t": 6.46,
+   "vo": "Naam tha Crypluv.",
+   "sentence_start": 6.44,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 4,
+   "t": 8.66,
+   "vo": "Pehli baar jab woh casino gaya,",
+   "sentence_start": 8.64,
+   "drift": 0.02,
+   "sfx": []
+  },
+  {
+   "shot": 5,
+   "t": 10.48,
+   "vo": "uske paas sirf two hundred dollars the.",
+   "sentence_start": 10.48,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 6,
+   "t": 12.68,
+   "vo": "Lekin woh baaki players ki tarah jackpot chase nahi kar raha",
+   "sentence_start": 12.67,
+   "drift": 0.01,
+   "sfx": [
+    "applause@0.00"
+   ]
+  },
+  {
+   "shot": 7,
+   "t": 16.4,
+   "vo": "Woh observe kar raha tha.",
+   "sentence_start": 16.39,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "t": 18.33,
+   "vo": "Usne notice kiya ki casino ke alag-alag games mein",
+   "sentence_start": 18.33,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 9,
+   "t": 22.12,
+   "vo": "kuch unusual patterns the.",
+   "sentence_start": 22.12,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 10,
+   "t": 24.01,
+   "vo": "Ek raat, usse ek unexpected system inconsistency mil gayi.",
+   "sentence_start": 23.99,
+   "drift": 0.02,
+   "sfx": [
+    "typing@0.70"
+   ]
+  },
+  {
+   "shot": 11,
+   "t": 27.99,
+   "vo": "Usne bina jaldbazi kiye, us discovery ko verify kiya.",
+   "sentence_start": 27.99,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.30"
+   ]
+  },
+  {
+   "shot": 12,
+   "t": 31.83,
+   "vo": "Aur phir, ek payout.",
+   "sentence_start": 31.82,
+   "drift": 0.01,
+   "sfx": [
+    "alarm-bell@0.10"
+   ]
+  },
+  {
+   "shot": 13,
+   "t": 32.79,
+   "vo": "Two hundred dollars se shuru hua experiment, kuch hi waqt me",
+   "sentence_start": 32.78,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 14,
+   "t": 36.79,
+   "vo": "thousands of dollars ki fictional winning story ban gaya.",
+   "sentence_start": 36.794,
+   "drift": -0.004,
+   "sfx": [
+    "applause@0.00"
+   ]
+  },
+  {
+   "shot": 15,
+   "t": 40.84,
+   "vo": "Casino ne pehle use lucky player samjha.",
+   "sentence_start": 40.83,
+   "drift": 0.01,
+   "sfx": [
+    "door-open@0.10"
+   ]
+  },
+  {
+   "shot": 16,
+   "t": 43.25,
+   "vo": "Phir VIP manager bheja.",
+   "sentence_start": 43.24,
+   "drift": 0.01,
+   "sfx": [
+    "alarm-bell@0.15"
+   ]
+  },
+  {
+   "shot": 17,
+   "t": 45.11,
+   "vo": "Free drinks.",
+   "sentence_start": 45.09,
+   "drift": 0.02,
+   "sfx": [
+    "pour@0.05"
+   ]
+  },
+  {
+   "shot": 18,
+   "t": 46.05,
+   "vo": "Private tables.",
+   "sentence_start": 46.04,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 19,
+   "t": 47.03,
+   "vo": "Special treatment.",
+   "sentence_start": 47.02,
+   "drift": 0.01,
+   "sfx": [
+    "door-open@0.10"
+   ]
+  },
+  {
+   "shot": 20,
+   "t": 48.56,
+   "vo": "Lekin ek din uska account suddenly review mein chala gaya.",
+   "sentence_start": 48.55,
+   "drift": 0.01,
+   "sfx": [
+    "alarm-beep@0.25"
+   ]
+  },
+  {
+   "shot": 21,
+   "t": 52.2,
+   "vo": "Reason?",
+   "sentence_start": 52.19,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 22,
+   "t": 53.13,
+   "vo": "Casino ko samajh aa gaya tha ki Crypluv sirf khel nahi raha ",
+   "sentence_start": 53.12,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 23,
+   "t": 57.34,
+   "vo": "Woh system ko observe kar raha tha.",
+   "sentence_start": 57.33,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 24,
+   "t": 59.77,
+   "vo": "Aur jab usne apni next discovery ka screenshot post kiya.",
+   "sentence_start": 59.77,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.15"
+   ]
+  },
+  {
+   "shot": 25,
+   "t": 63.23,
+   "vo": "Internet par ek hi sawaal tha.",
+   "sentence_start": 63.22,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 26,
+   "t": 65.31,
+   "vo": "BRO, HOW DID YOU DO THAT?",
+   "sentence_start": 65.29,
+   "drift": 0.02,
+   "sfx": [
+    "alarm-bell@0.20"
+   ]
+  },
+  {
+   "shot": 27,
+   "t": 67.97,
+   "vo": "Tum bhi is mystery ko solve karna chahte ho?",
+   "sentence_start": 67.96,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 28,
+   "t": 70.14,
+   "vo": "Comment HOW.",
+   "sentence_start": 70.13,
+   "drift": 0.01,
+   "sfx": []
+  }
+ ]
+}

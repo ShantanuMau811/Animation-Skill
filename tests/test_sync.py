@@ -289,5 +289,28 @@ class TestAudioAlignment(unittest.TestCase):
         self.assertEqual(json.load(open(capbak))['source'], 'estimated from sentence timings (syllable-uniform)')
 
 
+
+    def test_10_shot_split_verified_by_timeline(self):
+        # Deliberate mid-sentence cuts (shots != sentences) must Major-flag only
+        # when no current timeline report word-verifies the split (doctor gate).
+        d = os.path.join(self.tmp, 'p10')
+        gt, spans = build_project(d, [
+            {'text': 'Yeh hai Crypluv game design system', 'base': 0.24, 'gap': 0.06}])
+        v = json.load(open(f'{d}/voice.json'))
+        open(f'{d}/story.js', 'w').write(
+            "// test project\nexport default{ title:'t', aspect:'9:16', fps:25, length:" + str(v['length']) +
+            ", shots:[{t:0,vo:\"Yeh hai Crypluv game\"}, {t:" + str(round(spans[0][0] + 0.5, 2)) + ",vo:\"design system\"}] };\n")
+        r = run_captions(d)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        doc = os.path.join(ROOT, 'scripts', 'doctor.py')
+        def preflight():
+            return subprocess.run([sys.executable, doc, d, '--preflight'], capture_output=True, text=True, timeout=300)
+        self.assertEqual(preflight().returncode, 3, 'no timeline report yet: split must Major-flag')
+        json.dump({'shots': 2, 'sentences': 1, 'problems': []}, open(f'{d}/timeline_report.json', 'w'))
+        self.assertEqual(preflight().returncode, 0, 'timeline-verified split must not Major-flag')
+        os.remove(f'{d}/timeline_report.json')
+        self.assertEqual(preflight().returncode, 3, 'stale/absent timeline must Major-flag again')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

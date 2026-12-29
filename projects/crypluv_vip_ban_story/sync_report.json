@@ -1,0 +1,59 @@
+{
+ "project": "projects/crypluv_vip_ban_story",
+ "source": "audio-envelope alignment (audiocore: VAD + pauses + nuclei)",
+ "sync": {
+  "aligner": "audiocore-1 (VAD + pauses + envelope nuclei)",
+  "audio_duration": 70.922,
+  "pauses_found": 51,
+  "methods": {
+   "audio-env": 134,
+   "audio-pause": 49,
+   "audio-linear": 5
+  },
+  "audio_anchored_pct": 100.0,
+  "mean_conf": 0.84,
+  "low_conf_words": 1,
+  "tiers": {
+   "A_phonetic_forced_alignment": 0,
+   "B_audio_anchored_estimate": 183,
+   "C_interpolated": 5
+  }
+ },
+ "ok": true,
+ "counts": {
+  "Minor": 5
+ },
+ "n_problems": 5,
+ "problems": [
+  {
+   "cue": 9,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "33 chars/s"
+  },
+  {
+   "cue": 20,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "29 chars/s"
+  },
+  {
+   "cue": 20,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "1 uncertain word(s): phir(0.53)"
+  },
+  {
+   "cue": 24,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "28 chars/s"
+  },
+  {
+   "cue": 45,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "29 chars/s"
+  }
+ ]
+}

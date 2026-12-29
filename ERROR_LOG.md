@@ -121,3 +121,26 @@ Verified by re-running doctor.py checks.
 - Remaining Major by design: cue 23 'ke' (21.68s) conf 0.33 - VAD fraction 0.14 in its
   own window; flagged for human listen-check, not silently passed. See
   PRODUCTION_AUDIT.md (Open items).
+
+## 2026-12-29 17:35 - /tmp/syncproj_rd3kx6xl/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173554); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 17:35 - /tmp/syncproj_1o6us3_0/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173555); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## TOOL-002 - timeline cascade from a vo-stream edit (caught pre-render)
+- Detected: on crypluv_vip_ban_story, timeline.py reported 25 Major SHOT_DRIFT
+  (+2s..+4s) after a cosmetic edit shortened shot 5's `vo` label. Invariant:
+  concatenated shot `vo` texts must equal the full narration word stream -
+  dropping two words ("uske paas") cascaded the difflib alignment for every
+  later shot. Doctor correctly kept its Major while timeline had Majors.
+- Fix: restored the vo text; moved the cut onto the shot's first word (t=10.48).
+  Timeline back to 0 Major / 0 drift.
+- Also learned: prop-draw `t` is GLOBAL film time, not shot-local. The payout
+  balance counter (balcard) assumed shot-local and sat at max from frame 1;
+  verified in rendered MP4 frames ($5,000 at shot start), fixed with an
+  `o.from` film-time offset, re-rendered, re-verified ($515 -> $2,795 -> $5,000).

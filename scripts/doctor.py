@@ -98,8 +98,24 @@ if story is not None and vj is not None:
     if m and abs(float(m.group(1)) - float(vj['length'])) > 0.06:
         add('LENGTH_MISMATCH', 'Major', f"story.js length {m.group(1)} vs voice {vj['length']}", fix='fix-length')
     nshots = len(re.findall(r'\{t:[\d.]+,vo:', story))
-    if nshots != len(vj.get('sentences', [])):
-        add('SHOT_COUNT_MISMATCH', 'Major', f'{nshots} shots vs {len(vj.get("sentences", []))} sentences',
+    nsents = len(vj.get('sentences', []))
+    if nshots != nsents:
+        # Shots may legitimately split/span sentences (mid-sentence cuts are normal
+        # directing; cf. TOOL-001). timeline.py word-matches every shot against the
+        # audio - if a CURRENT timeline report (same shot/sentence counts) verifies
+        # this split with no Major problems, downgrade to Minor. Missing/stale/
+        # failing timeline keeps the Major gate.
+        sev, extra = 'Major', ''
+        trp = f'{P}/timeline_report.json'
+        if os.path.exists(trp):
+            try:
+                tr = json.load(open(trp))
+                if tr.get('shots') == nshots and tr.get('sentences') == nsents and \
+                        not any(pr.get('sev') in ('Major', 'Critical') for pr in tr.get('problems', [])):
+                    sev, extra = 'Minor', ' (timeline.py word-match verified, no Major problems)'
+            except Exception:
+                pass
+        add('SHOT_COUNT_MISMATCH', sev, f'{nshots} shots vs {nsents} sentences{extra}',
             proposal='Review with: python3 scripts/timeline.py PROJECT (fix story.js shot texts/times by hand, then storyboard.py).')
 
 # --- final.mp4 state

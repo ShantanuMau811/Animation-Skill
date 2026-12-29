@@ -90,3 +90,27 @@ Verified by re-running doctor.py checks.
   the rendered a4882e0 captions; QA 0 Critical / 1 Major (cue 23 'ke' LOW_CONFIDENCE,
   pending listen-check) / 40 Minor; doctor preflight exit 3 by design; qc PASS incl.
   extracted-track checks. Full breakdown: PRODUCTION_AUDIT.md.
+
+## 2026-12-29 17:35 - /tmp/syncproj_rd3kx6xl/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173554); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 17:35 - /tmp/syncproj_1o6us3_0/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173555); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 - doctor shot-split gate fix + crypluv_vip_ban_story production
+- `scripts/doctor.py`: SHOT_COUNT_MISMATCH (shots != sentences) downgrades
+  Major -> Minor when a CURRENT timeline_report.json (matching shot/sentence
+  counts) word-verifies the split with no Major problems; missing/stale/failing
+  timeline keeps the Major. Regression: test_10. Suite now 10/10 PASS.
+- `projects/crypluv_vip_ban_story/`: new Crypluv casino short built from the
+  user-uploaded ElevenLabs VO (70.92s, 188 words). 28 shots / 7 scenes, custom
+  props (roulette, chipstacks, balcard, glitchui, reviewui, vipcard, camsec,
+  commentfeed, endcard, drinkglass, rope, chandelier). Captions QA 0C/0M/5m
+  (Tier B 183 / C 5, mean_conf 0.84); timeline 0 Major; preflight exit 0;
+  render DONE 1080x1920 70.92s; QC PASS on the exported MP4 incl. extracted-
+  track QA and mux lag +0.00s; MP4 frames viewed (counting balance verified);
+  2 thumbnails. Detail: project QA_REPORT.md.
