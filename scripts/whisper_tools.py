@@ -15,7 +15,7 @@ Backends (lazy, nothing heavy is imported unless selected):
                   for CPU-only machines; matches analyze_voice.py's existing use.
   openai-whisper  Official OpenAI package - supported if already installed, but
                   NOT recommended here: it pulls torch (+triton on Linux x86_64),
-                  many GB, against the low-resource constraint. See TOOLCHAIN_REPORT.md.
+                  many GB, against the low-resource constraint. See docs/reports/TOOLCHAIN_REPORT.md.
   stub            JSON fixture of segments (tests/offline development).
 
 Models are NEVER downloaded unless --allow-download is given. Default model
@@ -106,7 +106,7 @@ def transcribe(audio, backend='auto', model='tiny', allow_download=False, fixtur
         return info.duration, segments
     if backend == 'openai-whisper':
         if not have['openai-whisper']:
-            raise Unavailable('openai-whisper not installed (deliberately not recommended: pulls torch/triton; see TOOLCHAIN_REPORT.md)')
+            raise Unavailable('openai-whisper not installed (deliberately not recommended: pulls torch/triton; see docs/reports/TOOLCHAIN_REPORT.md)')
         cache = os.path.expanduser(f'~/.cache/whisper/{model}.pt')
         if not allow_download and not os.path.exists(cache):
             raise Unavailable(f'openai-whisper model {model!r} not cached at {cache}; re-run with --allow-download')

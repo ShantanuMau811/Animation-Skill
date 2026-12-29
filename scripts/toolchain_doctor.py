@@ -5,7 +5,7 @@ Checks each module without importing heavy optional stacks (importlib
 find_spec / filesystem / version probes only). --live additionally pings the
 Openverse API. Exit 0 when the CORE pipeline (python deps for the existing
 studio + ffmpeg) is present; optional modules report their own status and do
-not fail the doctor. See TOOLCHAIN_REPORT.md for the integration map.
+not fail the doctor. See docs/reports/TOOLCHAIN_REPORT.md for the integration map.
 
 Usage: python3 scripts/toolchain_doctor.py [--live] [--json]
 """

@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Install Python deps
+        run: pip install -q numpy Pillow
+      - name: Python suites (sync + toolchain)
+        run: python -m unittest tests.test_sync tests.toolchain_test -v
+      - name: Motion engine tests (Node)
+        run: node tests/motion_test.js
+      - name: Toolchain doctor
+        run: python scripts/toolchain_doctor.py

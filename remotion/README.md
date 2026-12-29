@@ -6,11 +6,11 @@ at low concurrency for CPU-only machines (no GPU required).
 - Compositions: `src/Compositions.jsx` — `ToolchainTitle` (spotlight lock + word-roll
   headline), `ToolchainStats` (digit-roll counter, live chart with axis rescale, HUD).
   Direction follows Video Shotcraft recipe cards (Apache-2.0) — see
-  `../TOOLCHAIN_REPORT.md` for attribution and the integration map.
+  `../docs/reports/TOOLCHAIN_REPORT.md` for attribution and the integration map.
 - Render: `npm install` once, then e.g.
   `node render.mjs --comp ToolchainTitle --out out/title.mp4 --scale 0.5 --crf 23`
 - Set `REMOTION_CHROMIUM=/path/to/chromium` to reuse an existing Chromium instead of
   Remotion downloading Chrome Headless Shell. `ANIMATION_CONCURRENCY=1` is the default
   in `render.mjs` (preview scale 0.5; use `--scale 1` for final quality).
 - License note: Remotion has its own license (free for individuals/small teams;
-  company license for larger for-profit use). See `TOOLCHAIN_REPORT.md`.
+  company license for larger for-profit use). See `docs/reports/TOOLCHAIN_REPORT.md`.
