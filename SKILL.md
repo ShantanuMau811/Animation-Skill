@@ -96,7 +96,7 @@ Then check the result: extract a contact sheet from `final.mp4` around the cuts 
 
 **Sound effects are part of the film.** The engine lays them under the voice by itself: footsteps in time with the feet, birds, crickets, rain or wind outdoors, and everything you placed with `sfx:` in `story.js`. They dip while someone speaks and never change the voice. Changing only sounds does not redraw the picture, so the user can ask for "door sound earlier" and get it in under a minute. `--no-sfx` renders without them, `--sfx-level 0.7` makes all of them quieter.
 
-Never synthesise a sound. If the story needs one the library does not have, leave it out or ask the user for the file: anything they upload goes into `PROJECT/sfx/`, and its file name becomes its name in `story.js` (the same name as a library sound replaces that sound). For background music, use the user's own track with `--music FILE`; it ducks under the voice.
+Never synthesise a sound by default. One opt-in exception: `scripts/earshot_tools.py` may render catalogue sounds (CPU, no model) for a project that explicitly chooses them, recorded in that project's report - the recorded library stays primary. If the story needs a sound the library and Earshot do not have, leave it out or ask the user for the file: anything they upload goes into `PROJECT/sfx/`, and its file name becomes its name in `story.js` (the same name as a library sound replaces that sound). For background music, use the user's own track with `--music FILE`; it ducks under the voice.
 
 ### 8. Titles and thumbnails
 Straight after the video, offer both and deliver them:
@@ -112,6 +112,9 @@ Ask which title and thumbnail they like, and offer a changed version. Also offer
 - The hero appears in under half the shots (step 6). A film of one talking head is a slideshow, however good the lines are.
 - One idea per shot. Show it, do not decorate it.
 - The main characters may talk on camera when the narrator quotes them (`talk:true`); otherwise mouths stay closed.
+
+## Professional toolchain (optional modules)
+Remotion, FFmpeg, Whisper, Earshot, Openverse and Video Shotcraft are integrated as independent, lazily-loaded modules - see `docs/reports/TOOLCHAIN_REPORT.md` for the full map, licenses and benchmarks. Check what is present with `python3 scripts/toolchain_doctor.py`. The rules that keep low-spec machines safe: nothing heavy is imported or downloaded unless invoked (`scripts/whisper_tools.py` never fetches model weights without `--allow-download`; Earshot's listening models stay opt-in upstream); Remotion renders at concurrency 1 with preview scale 0.5 (`remotion/render.mjs`); FFmpeg presets cap threads (`scripts/media_ffmpeg.py`); narration is always user-supplied. Remotion handles motion-graphics cards, the studio handles character animation, FFmpeg assembles and verifies - proof film in `projects/toolchain_test_crypluv/`.
 
 ## Setup
 Nothing to install in most Claude sessions: Python 3 with Pillow and numpy, ffmpeg, and a Chrome/Chromium found automatically (Playwright drives it). If a script reports a missing piece, install that one package and go on. The engine library (three.js) and the font are included, so no internet is needed for drawing.

@@ -1,0 +1,7 @@
+# Core dependencies for the Animation-Skill studio pipeline.
+# Optional toolchain modules (Whisper/Earshot): requirements-toolchain.txt
+# Node dependencies (Remotion): remotion/package.json  (cd remotion && npm install)
+numpy>=1.26
+Pillow
+playwright
+imageio-ffmpeg

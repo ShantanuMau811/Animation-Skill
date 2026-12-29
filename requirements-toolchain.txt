@@ -1,0 +1,22 @@
+# Optional toolchain dependencies for Animation-Skill (see TOOLCHAIN_REPORT.md).
+# The core studio pipeline does NOT need these; install lazily, one module at a time.
+#   pip install -r requirements-toolchain.txt
+#
+# Whisper via CTranslate2 (CPU int8) - preferred on CPU-only machines.
+# Model weights are NOT installed by pip; fetch once with --allow-download
+# (scripts/whisper_tools.py) or let analyze_voice.py fetch ANIMATION_WHISPER_MODEL.
+faster-whisper
+
+# Earshot procedural SFX (CPU catalogue sounds, no audio model).
+# NOTE: the PyPI name "earshot" belongs to a different project; install from git:
+earshot @ git+https://github.com/Leonxlnx/earshot
+
+# Deliberately NOT included:
+#   openai-whisper  pulls torch (+ triton on Linux x86_64) - many GB, GPU-oriented;
+#                   scripts/whisper_tools.py still supports it if already installed.
+#   earshot[listen] pulls torch/transformers/librosa listening models - opt in
+#                   upstream only if needed: pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+#
+# Remotion (Node): cd remotion && npm install   (see remotion/README.md)
+# FFmpeg: use a system ffmpeg/ffprobe, or the imageio-ffmpeg wheel (already a
+#         dev dependency of the venv used by scripts/render_motion.py).

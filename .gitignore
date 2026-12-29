@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Node (Remotion dependencies are installed per-machine, never committed)
+node_modules/
+remotion/out/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Tool-generated backups (doctor / asset-manifest safety copies)
+*.bak-*
+*.bak-manifest
+
+# Generated intermediates inside projects (deliverables like final.mp4 stay tracked)
+projects/*/shots/
+projects/*/shots_preview/
+projects/*/voice.wav
+projects/*/sfx.wav
+projects/*/.v16.wav

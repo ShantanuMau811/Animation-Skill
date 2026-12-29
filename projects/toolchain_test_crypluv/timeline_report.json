@@ -1,0 +1,55 @@
+{
+ "project": "projects/toolchain_test_crypluv",
+ "audio_length": 12.5,
+ "shots": 4,
+ "sentences": 4,
+ "cues": 8,
+ "problems": [
+  {
+   "shot": null,
+   "sev": "Info",
+   "type": "CUE_CROSSES_CUT",
+   "detail": "3 caption cue(s) span a shot boundary (usually fine; check readability)"
+  }
+ ],
+ "rows": [
+  {
+   "shot": 1,
+   "t": 0.0,
+   "vo": "Ek casino ne ek bande ko VIP treatment diya.",
+   "sentence_start": 0.04,
+   "drift": -0.04,
+   "sfx": [
+    "door-open@0.15"
+   ]
+  },
+  {
+   "shot": 2,
+   "t": 3.29,
+   "vo": "Phir usi bande ko casino se ban kar diya.",
+   "sentence_start": 3.28,
+   "drift": 0.01,
+   "sfx": [
+    "door-slam@0.00"
+   ]
+  },
+  {
+   "shot": 3,
+   "t": 6.46,
+   "vo": "Naam tha Crypluv.",
+   "sentence_start": 6.45,
+   "drift": 0.01,
+   "sfx": []
+  },
+  {
+   "shot": 4,
+   "t": 8.66,
+   "vo": "Pehli baar jab woh casino gaya, uske paas sirf two hundred d",
+   "sentence_start": 8.64,
+   "drift": 0.02,
+   "sfx": [
+    "typing@0.20"
+   ]
+  }
+ ]
+}

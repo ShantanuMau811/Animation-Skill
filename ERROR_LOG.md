@@ -169,3 +169,26 @@ invisible until the backdrop was moved to at:[0,-25]. Documented in references/e
 SwiftShader libs were extracted to a subfolder; @sparticuz/chromium expects them in
 the system tmpdir next to the binary (/tmp/libEGL.so etc.) with LD_LIBRARY_PATH=/tmp/al2023/lib.
 Restoring that layout (and PATH containing /tmp so common.py finds `chromium`) fixed WebGL.
+
+## 2026-12-29 19:37 - /tmp/syncproj_rxyncbyf/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193716); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 19:37 - /tmp/syncproj_73slv5xq/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193717); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## TOOL-006 - concat demuxer collapsed a segment to its last frame (toolchain assembly)
+FFmpeg concat demuxer across MP4s with different timebases (Remotion compositor vs
+studio render) silently warped timestamps: the 12.5s studio segment played as its
+last frame for 12s. Content looked plausible in thumbnails - caught only by md5
+frame-mapping (identical frames at 5.5s/9.5s). Fixed in media_ffmpeg.assemble():
+concat FILTER with settb=AVTB,fps=25 normalisation per input. Lesson: always
+verify assembled timelines by sampled-frame hashing, not just duration.
+## TOOL-007 - render.py crashed after a good encode when ffprobe is absent
+The post-encode packet-count check called `ffprobe` by name; with only the
+imageio-ffmpeg wheel present it raised FileNotFoundError after final.mp4 was
+already written, skipping DONE/QC. Fixed via media_ffmpeg.find_ffprobe() with an
+ffmpeg-probe fallback (qc.py routed through the same discovery). Re-run: QC PASS.

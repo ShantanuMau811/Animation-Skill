@@ -138,3 +138,29 @@ Verified by re-running doctor.py checks.
 - projects/asset_test_unfamiliar: deep-sea vent colony from wholly unfamiliar subjects
   (6 generated props + AI backdrop art/deepsea.jpg + motion particles), board verified.
 - tests/motion_test.js: 9 Node unit tests. Regression: python suite 10/10 OK.
+
+## 2026-12-29 19:37 - /tmp/syncproj_rxyncbyf/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193716); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 19:37 - /tmp/syncproj_73slv5xq/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193717); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## Professional toolchain integration (Remotion/FFmpeg/Whisper/Earshot/Openverse/Shotcraft)
+- scripts/media_ffmpeg.py (binary discovery incl. wheel fallback, probe incl.
+  ffmpeg-i parsing, preview/final presets threads=2, concat-filter assembly,
+  loudness, contact sheets); scripts/render.py + qc.py now use it for ffprobe.
+- remotion/ module (4.0.552 pinned): ToolchainTitle/ToolchainStats compositions,
+  programmatic render.mjs (concurrency=1, existing-Chromium reuse, local ffmpeg dir).
+- scripts/whisper_tools.py: faster-whisper-first adapter, stub backend, no model
+  downloads without --allow-download; analyze_voice gained ANIMATION_WHISPER_MODEL gate.
+- scripts/earshot_tools.py: CPU catalogue `make` only (listen extra stays opt-in);
+  two generated sounds used in the toolchain test film, opt-in per project.
+- scripts/openverse.py: API client + attribution registry sidecars + license gate.
+- references/shotcraft.md: adapted Video Shotcraft direction (Apache-2.0, pinned commit).
+- projects/toolchain_test_crypluv: 19.5s proof film (Remotion title -> Crypluv studio
+  segment w/ supplied VO excerpt + audiocore captions -> Remotion stats card), QC'd.
+- tests/toolchain_test.py: 6 offline tests. Regression: test_sync 10/10 + motion 9/9.
