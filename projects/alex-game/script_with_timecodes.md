@@ -6,13 +6,13 @@ Format: 9:16 Vertical | 1080 × 1920 | 45–55 seconds
 Bas. Aaj kahani factory se bahar niklegi."
 
 [6–13 sec | INTRODUCING ALEX]
-"Yeh hai Alex. Use lagta tha woh game khelta hai.
+"Yeh hai Crypluv. Use lagta tha woh game khelta hai.
 Raat ke do baje bhi... bas ek aur round."
 
 [13–21 sec | THE NEAR MISS]
 "Phir do symbols match hue. Teesra... bas zara sa chook gaya.
 'Itna paas!'
-Lekin is baar Alex ne button nahi dabaya."
+Lekin is baar Crypluv ne button nahi dabaya."
 
 [21–29 sec | THE QUESTION]
 "Uske dimaag mein ek sawaal aaya...
@@ -20,12 +20,12 @@ Agar har baar main bas ek kadam door hota hoon, toh kya yeh sirf kismat hai?
 Ya is experience ke peeche koi design hai?"
 
 [29–38 sec | THE DISCOVERY]
-"Alex ne screen ke peeche jhaankna shuru kiya.
+"Crypluv ne screen ke peeche jhaankna shuru kiya.
 Har colour. Har sound. Har notification.
 Usne samjha — digital games sirf entertainment nahi hote. Unke peeche mathematics, psychology, technology aur business ka poora ecosystem hota hai."
 
 [38–47 sec | THE TWIST]
-"Alex game ko samajhne aaya tha.
+"Crypluv game ko samajhne aaya tha.
 Lekin jitna woh system ko samajhta gaya... utne naye sawaal saamne aate gaye.
 Game ke rules kisne banaye? Platform ka business kaise chalta hai? Aur is industry mein asli opportunities kahan hain?"
 
