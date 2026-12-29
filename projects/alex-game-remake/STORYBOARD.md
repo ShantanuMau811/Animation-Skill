@@ -9,7 +9,7 @@ Status: **RENDERED** after user approval. `final.mp4`: 1080×1920, 49.64s,
   notification stack, classroom board, ecosystem icons, sticky-note wall,
   RULES book, shop, forest + trophy. Cameras: wide, OTS, tracking, push-ins.
 - `filmBars: .055`. Captions ON: `captions.json` (192 words, 49 cues, max 2 lines)
-  from `voice.json` estimated timings (`words_est`); `captions.ass` exported alongside.
+  audio-envelope aligned from `voice.wav` via audiocore (`sync_report.json` QA: 0 critical/major); `captions.ass` + `captions.srt` exported alongside. Re-rendered 2026-12-29 with these timings.
   Preview: `captions_preview.jpg`; combined sheet: `APPROVAL_SHEET.jpg`.
 - Boards: `storyboard/board_01.jpg` … `board_04.jpg` (real frames, captions burned in).
 - Thumbnails: `thumbnail_1.jpg` … `thumbnail_3.jpg`.

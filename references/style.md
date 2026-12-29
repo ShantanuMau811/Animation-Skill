@@ -41,3 +41,6 @@ Patterns that keep working:
 
 ## Sound
 The voice leads. Effects are dry, short and a little late-comic: the joke lands on the picture, the sound confirms it. Silence before a reveal is stronger than any noise.
+
+## Captions
+Burned in, always (style keys in `references/engine.md`). Bold modern type, white on a dark rounded pill, thin dark outline, soft shadow; spoken keywords in yellow; the word being spoken underlined and lifted a touch. Two lines at most, centred low in the safe area (above the film bar in 9:16), never covering a face or the prop the shot is about. Captions transcribe the narration **in its own language**: Hinglish stays Hinglish, spelled as it sounds; do not translate or tidy it into English. Preview them on real frames (`captions.py --preview`) before rendering, and let the user veto the style. Sync is audio-first: a cue starts at its first spoken word, ends with its last word, and never sits stale across a long pause (`sync_report.json` proves it per project).
