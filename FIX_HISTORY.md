@@ -46,3 +46,47 @@ Applied fixes with verification. Newest last. (doctor.py appends its safe repair
   of a shifted cue, doctor repair of planted errors). All pass in ~1.4s.
 - `ERROR_LOG.md`, `FIX_HISTORY.md`, `TEST_REPORT.md`, `AUDIO_SYNC_REPORT.md` created
   with real run outputs.
+
+## 2026-12-29 16:57 - /tmp/syncproj_evq5r92h/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165722); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 16:57 - /tmp/syncproj_dhtkd41q/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165738); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 16:59 - /tmp/syncproj_xm6xr58f/p7
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165934); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 16:59 - /tmp/syncproj_57eq93vx/p9
+Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
+Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165935); captions regenerated from audio (captions.py)
+Verified by re-running doctor.py checks.
+
+## 2026-12-29 - Production audit: confidence, tiers, backup safety, MP4 QC
+- `scripts/audiocore.py`: per-word `conf` (method base pause .92 / env .82 /
+  linear .68; VAD-fraction penalties; syllable-rate penalty recalibrated to
+  >25 syl/s on speaker-rate evidence - CONF-001); tier stats (A phonetic FA = 0,
+  B audio-anchored = 66, C interpolated = 126 on the remake); LOW_CONFIDENCE QA
+  (Major if any word conf < 0.45); `repair_spans()` moved here verbatim from
+  captions.py (DATA-002).
+- `scripts/captions.py`: propagates conf into cues; ASR-words source relabelled
+  honestly as cross-attention estimates (Tier B), never forced alignment.
+- `scripts/doctor.py`: timestamped `story.js.bak-doctor-*` and
+  `captions.*.bak-doctor` backups before ANY --repair overwrite (test_9 asserts the
+  backup is the verbatim pre-repair original).
+- `scripts/qc.py`: caption-sync QA on the MP4's EXTRACTED audio track + mux-lag
+  cross-correlation vs voice.wav (remake: +0.00s).
+- `tests/test_sync.py`: test_8 (real-audio waveform-annotated ground truth via the
+  production path; 39 boundaries, MAE 39ms, max 124ms) + test_9 (backup safety).
+  `tests/verify_accuracy.py`: independent fast/slow accuracy - fast MAE 30ms,
+  slow MAE 112ms but only 58% within 120ms (TEST_REPORT claim corrected).
+  Suite 9/9 PASS (`tests/run_log.txt`, `tests/accuracy_log.txt`).
+- Verified on the remake: captions regenerated with ALL 192 word times identical to
+  the rendered a4882e0 captions; QA 0 Critical / 1 Major (cue 23 'ke' LOW_CONFIDENCE,
+  pending listen-check) / 40 Minor; doctor preflight exit 3 by design; qc PASS incl.
+  extracted-track checks. Full breakdown: PRODUCTION_AUDIT.md.

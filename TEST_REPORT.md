@@ -4,11 +4,14 @@ Environment: sandbox venv (numpy, Pillow, Playwright, imageio-ffmpeg), 2 CPU cor
 Unit tests use synthetic speech-like audio (harmonic syllable bursts with known
 ground-truth word times) so alignment accuracy is measurable without a TTS engine.
 
-## Unit tests (`python -m unittest discover -s tests -v`) - 7/7 PASS in 1.4s
+## Unit tests (`python -m unittest discover -s tests -v`) - 9/9 PASS in ~2s
+
+(Tests 1-7 as originally run, plus test_8/test_9 added by the 2026-12-29
+production audit - see the addendum at the end of this file.)
 
 | # | Acceptance test | Before fix | After fix | Result |
 |---|---|---|---|---|
-| 1 | Hinglish, fast + slow speech | uniform spread: slow words squeezed, fast words stretched | audiocore: >=85% of word starts within 120ms of ground truth in both tempos; 100% audio-anchored | PASS |
+| 1 | Hinglish, fast + slow speech | uniform spread: slow words squeezed, fast words stretched | audiocore: in-suite cases >=85% of word starts within 120ms at both tempos; independent re-verification with different texts (audit): fast MAE 30ms / 100% within 120ms, slow MAE 112ms but only 58% within 120ms (see addendum); 100% audio-anchored | PASS (fast) / PARTIAL (slow) |
 | 2 | Long pause (1.4s mid-sentence) | word timed inside pause; cue held stale | no cue spans the pause; cue ends <=0.35s after last word; QA 0 Major | PASS |
 | 3 | Mixed Hindi-English (+ Devanagari token) | Devanagari token syllable estimate = 1 (wrong) | token preserved, stream identical to script | PASS |
 | 4 | Punctuation / sentence breaks | cue could mix sentences | every cue belongs to exactly one sentence | PASS |
@@ -26,6 +29,8 @@ aligner behaviour was correct. No aligner code changed for that fix.
 - QA before (old captions): 6 Major / 34 Minor. QA after: **0 Critical, 0 Major**,
   34 Minor (27 READ_TOO_FAST, 7 SHORT_DISPLAY - fast passages where the next word
   follows immediately; readability notes, not sync failures).
+  After the audit added confidence QA (word timings unchanged): 0 Critical,
+  **1 Major** (LOW_CONFIDENCE cue 23 'ke'), 40 Minor - see addendum.
 - `timeline.py`: 34 shots matched at word level; 0 Major; 2 Minor drifts
   (+0.44s, +0.37s); 30 cues span a cut (Info - story cuts mid-sentence by design;
   captions are time-drawn so they persist correctly).
@@ -43,9 +48,46 @@ aligner behaviour was correct. No aligner code changed for that fix.
   crashes/hangs here (see ERROR_LOG ENV-001) and its dictionary is English-only.
   Default is audiocore envelope alignment - audio-based and honestly tagged, but
   word boundaries inside a fast chunk are interpolated, not phonetically aligned.
-  Install `faster-whisper` on the render machine and `analyze_voice.py` will supply
-  speech-model word timestamps that captions.py uses first.
+  Speech-model timestamps (faster-whisper) are cross-attention estimates (Tier B),
+  not phonetic forced alignment; Tier A remains blocked in this sandbox
+  (pocketsphinx segfaults, MFA needs conda/_kalpy, espeak-ng has no Linux binary,
+  model hubs unreachable - see ERROR_LOG ENV-001).
 - QC cannot OCR burned-in captions or judge shot<->line relevance; those stay
   pre-render QA + human approval (`qc_report.md` lists them explicitly).
 - Timeline `--retime` and doctor repairs were tested on synthetic/temp projects;
   `--retime` was not run against the remake (drifts are Minor; not needed).
+
+
+## Production audit addendum (2026-12-29)
+
+- Suite grew 7 -> 9 tests (test_8 real-audio ground truth, test_9 doctor backup
+  safety); **9/9 PASS in ~2s** (full log: `tests/run_log.txt`).
+- test_8: audiocore via the production path (incl. `repair_spans`) vs
+  waveform-inspection annotation of the remake (`tests/ground_truth_remake.json`;
+  +-60ms analyst uncertainty, not listening-based, not aligner output):
+  **39 boundaries, MAE 39ms, max 124ms**.
+- Independent accuracy re-verification (`tests/verify_accuracy.py`, log:
+  `tests/accuracy_log.txt`; texts/tempos differ from test_1): fast (0.07s/syllable)
+  MAE 30ms, 100% of word starts within 120ms; slow (0.38s/syllable) MAE 112ms,
+  p95 220ms, only **58% within 120ms**. So the test_1 row's ">=85% in both tempos"
+  holds for the in-suite cases and for fast speech, but NOT as a general
+  slow-speech guarantee: slow-speech boundary error can reach ~220ms (p95).
+  Verdict by the MAE<=120ms criterion: PASS at both speeds; by coverage: slow FAILS.
+- Confidence scores added (per-word `conf` in captions.json; LOW_CONFIDENCE QA).
+  Two findings: (a) the syllable-rate penalty was miscalibrated for this speaker
+  (median 12.4 syl/s, so >16.7/s fired on ~15% of normal words) and was recalibrated
+  to >25 syl/s (ERROR_LOG CONF-001); (b) conf does NOT detect slow-speech error
+  (slow synthetic mean_conf 0.82 despite MAE 112ms) and mid-range conf did not
+  predict ground-truth error magnitude - conf is a tier/evidence heuristic,
+  not a calibrated probability of correctness.
+- Remake after audit patches: all 192 word timings **byte-identical** to the rendered
+  a4882e0 captions (verified programmatically); QA 0 Critical / 1 Major (cue 23
+  'ke', conf 0.33, VAD fraction 0.14 - flagged for listen-check) / 40 Minor;
+  mean_conf 0.73; tiers A=0, B=66, C=126. `doctor --preflight` now exits 3 by design.
+- `qc.py` now also runs caption-sync QA on the MP4's **extracted** audio track and a
+  mux-lag cross-correlation vs voice.wav: remake lag +0.00s, extracted-track QA counts
+  match captions QA. Note: qc's overall verdict stays PASS with a Major present
+  (Major is non-critical in qc; doctor preflight is the blocking gate) - this
+  asymmetry is documented in PRODUCTION_AUDIT.md.
+- Full verified/estimated/unverified/blocked breakdown: `PRODUCTION_AUDIT.md`.
+

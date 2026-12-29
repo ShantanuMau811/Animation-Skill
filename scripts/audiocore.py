@@ -282,6 +282,45 @@ def align_sentence(am, words, a, b):
         if out[i]['t1'] <= out[i]['t0']:
             out[i]['t1'] = round(out[i]['t0'] + 0.03, 3)
     out.sort(key=lambda d: d['t0'])
+    for d in out:  # per-word confidence from local audio evidence (not a probability of correctness)
+        base = {'audio-pause': 0.92, 'audio-env': 0.82, 'audio-linear': 0.68}.get(d['m'], 0.5)
+        vf = am.vad_fraction(d['t0'], d['t1'])
+        if vf < 0.5:
+            base -= 0.35
+        elif vf < 0.75:
+            base -= 0.15
+        dps = (d['t1'] - d['t0']) / max(1, syl_count(d['w']))
+        # >25 syl/s is near-physically implausible and usually means a misplaced
+        # boundary. (Audit 2026-12-29: remake speaker median is 12.4 syl/s, p90 16.9,
+        # so the previous >16.7 syl/s penalty fired on ~15% of normal words.)
+        if dps < 0.04 or dps > 0.9:
+            base -= 0.15
+        d['conf'] = round(max(0.05, min(0.98, base)), 2)
+    return out
+
+
+def repair_spans(sents):
+    # Fix degenerate (<0.1s) sentence spans produced by the voice splitter.
+    # Such a span cannot contain its words (audit found one: 0.01s for a 6-word
+    # sentence, which placed its words inside the preceding pause). Redistribute
+    # the affected 3-sentence group syllable-proportionally between the group
+    # start and the third sentence's end. captions.py delegates here.
+    def _w(t):
+        return re.findall(r"[^\W_]+(?:'[^\W_]+)?", t, flags=re.UNICODE)
+    out = [list(s) for s in sents]
+    for i in range(len(out)):
+        a, b, s = out[i]
+        if b - a >= 0.1 or i + 2 > len(out) - 1:
+            continue
+        lo, hi = a, out[i + 2][1]
+        grp = [out[i][2], out[i + 1][2], out[i + 2][2]]
+        allw = [w for t in grp for w in _w(t)]
+        tot = sum(syl_count(w) for w in allw) or 1
+        done = 0
+        for j, t in enumerate(grp):
+            acc = sum(syl_count(w) for w in _w(t))
+            out[i + j] = [round(lo + (hi - lo) * done / tot, 2), round(lo + (hi - lo) * (done + acc) / tot, 2), t]
+            done += acc
     return out
 
 
@@ -295,7 +334,7 @@ def align_project(P, sentences, wav_path):
     for si, (a, b, text) in enumerate(sentences):
         ws = re.findall(r"[^\W_]+(?:'[^\W_]+)?", text, flags=re.UNICODE)
         for d in align_sentence(am, ws, float(a), float(b)):
-            words.append([d['t0'], d['t1'], d['w'], si, d['m']])
+            words.append([d['t0'], d['t1'], d['w'], si, d['m'], d.get('conf', 0.5)])
     prev_t0 = 0.0
     for w in words:  # global monotonic safety net (adjacent spans must never interleave)
         if w[0] < prev_t0:
@@ -306,11 +345,17 @@ def align_project(P, sentences, wav_path):
     from collections import Counter
     cnt = Counter(w[4] for w in words)
     anchored = sum(v for k, v in cnt.items() if k.startswith('audio'))
+    confs = [w[5] for w in words]
     stats = {'aligner': 'audiocore-1 (VAD + pauses + envelope nuclei)',
              'audio_duration': round(am.dur, 3),
              'pauses_found': len(am.pauses()),
              'methods': dict(cnt),
-             'audio_anchored_pct': round(100.0 * anchored / max(1, len(words)), 1)}
+             'audio_anchored_pct': round(100.0 * anchored / max(1, len(words)), 1),
+             'mean_conf': round(sum(confs) / max(1, len(confs)), 2),
+             'low_conf_words': sum(1 for c in confs if c < 0.6),
+             'tiers': {'A_phonetic_forced_alignment': 0,
+                       'B_audio_anchored_estimate': sum(1 for w in words if w[4] in ('audio-pause', 'audio-env')),
+                       'C_interpolated': sum(1 for w in words if w[4] in ('audio-linear', 'estimated'))}}
     return words, stats, am
 
 
@@ -356,6 +401,10 @@ def qa_captions(capdoc, voice, am, expected_words=None):
             chars = sum(len(w['w']) + 1 for w in ws)
             if disp > 0 and chars / disp > 26:
                 problems.append({'cue': ci, 'type': 'READ_TOO_FAST', 'sev': 'Minor', 'detail': f'{chars/disp:.0f} chars/s'})
+            low = [w for w in ws if w.get('conf', 1) < 0.6]
+            if low:
+                problems.append({'cue': ci, 'type': 'LOW_CONFIDENCE', 'sev': 'Major' if any(w.get('conf', 1) < 0.45 for w in low) else 'Minor',
+                                 'detail': f"{len(low)} uncertain word(s): " + ', '.join(f"{w['w']}({w.get('conf')})" for w in low[:3])})
         if c['t1'] > dur + 0.02:
             problems.append({'cue': ci, 'type': 'PAST_SPEECH_END', 'sev': 'Critical', 'detail': f'cue ends {c["t1"]:.2f}s, audio ends {dur:.2f}s'})
         if ci + 1 < len(cues) and c['t1'] > cues[ci + 1]['t0'] + 0.001:

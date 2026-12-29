@@ -99,6 +99,28 @@ for (t1, g1), (t2, g2) in zip(grey, grey[1:]):
         frozen.append((round(t1, 1), round(t2, 1)))
 add('no_frozen_cuts', not frozen, f'{len(frozen)} suspected frozen cut(s)' + (f' {frozen[:4]}' if frozen else ''), crit=False)
 
+# --- exported MP4 audio vs captions (extracted track: mux lag + sync QA on the real mux)
+try:
+    import audiocore
+    tmpwav = f'/tmp/qc_audio_{os.getpid()}.wav'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', F, '-ac', '1', '-ar', '16000', tmpwav], check=True, timeout=120)
+    amx = audiocore.AudioMap(tmpwav)
+    capdoc = json.load(open(f'{P}/captions.json')) if os.path.exists(f'{P}/captions.json') else {'cues': []}
+    r = audiocore.qa_captions(capdoc, vj, amx, None)
+    add('mp4_caption_sync', r['counts'].get('Critical', 0) == 0,
+        f"QA on MP4-extracted audio: {r['counts']} (SFX in the mix can add Minor notes)", crit=True)
+    if os.path.exists(f'{P}/voice.wav'):
+        amv = audiocore.AudioMap(f'{P}/voice.wav')
+        a = amx.env - amx.env.mean(); b = amv.env - amv.env.mean()
+        n = min(len(a), len(b)); a, b = a[:n], b[:n]
+        corr = np.correlate(a, b, 'full'); lags = np.arange(-n + 1, n)
+        m = np.abs(lags) <= 50
+        lag = float(lags[m][int(np.argmax(corr[m]))]) * 0.01
+        add('mux_lag', abs(lag) <= 0.08, f'MP4 audio lag vs voice.wav: {lag:+.2f}s', crit=abs(lag) > 0.15)
+    os.remove(tmpwav)
+except Exception as e:
+    add('mp4_caption_sync', False, f'extracted-audio check failed: {e}', crit=False)
+
 # --- caption sync state (pre-render QA, same captions burned in)
 sr_path = f'{P}/sync_report.json'
 if os.path.exists(sr_path):

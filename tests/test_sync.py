@@ -5,7 +5,7 @@ Synthetic speech-like audio: harmonic bursts with syllable-shaped envelopes and 
 ground-truth word times, so alignment accuracy is measurable. Run:
     python3 -m unittest discover -s tests -v
 """
-import json, os, re, shutil, subprocess, sys, tempfile, unittest, wave
+import glob, json, os, re, shutil, subprocess, sys, tempfile, unittest, wave
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))
 import numpy as np
 import audiocore
@@ -232,6 +232,61 @@ class TestAudioAlignment(unittest.TestCase):
         self.assertIn('audio-envelope', cap2['source'])
         rok = subprocess.run([sys.executable, doc, d, '--preflight'], capture_output=True, text=True, timeout=300)
         self.assertEqual(rok.returncode, 0, rok.stdout)
+
+
+
+    def test_8_matches_waveform_annotated_ground_truth(self):
+        # Real-audio check: audiocore vs hand-annotated boundaries (tests/ground_truth_remake.json,
+        # waveform-inspection annotation - see that file's provenance note).
+        here = os.path.dirname(os.path.abspath(__file__))
+        gt = json.load(open(os.path.join(here, 'ground_truth_remake.json')))
+        proj = os.path.join(ROOT, 'projects', 'alex-game-remake')
+        v = json.load(open(os.path.join(proj, 'voice.json')))
+        words, stats, am = audiocore.align_project(None, audiocore.repair_spans(v['sentences']), os.path.join(proj, 'voice.wav'))
+        errs = []
+        for sidx, spec in gt['sentences'].items():
+            got = [w for w in words if w[3] == int(sidx)]
+            self.assertEqual([g[2] for g in got], spec['words'], f'sentence {sidx} word stream')
+            for g, (a, b) in zip(got, spec['bounds']):
+                if a is not None: errs.append(abs(g[0] - a))
+                if b is not None: errs.append(abs(g[1] - b))
+        mae = sum(errs) / len(errs); mx = max(errs)
+        print(f'\nGT check: {len(errs)} boundaries, MAE {mae*1000:.0f}ms, max {mx*1000:.0f}ms')
+        self.assertLessEqual(mae, 0.15, f'MAE {mae:.3f}s too high vs annotated GT')
+        self.assertLessEqual(mx, 0.35, f'max err {mx:.3f}s too high vs annotated GT')
+        pc = [w[5] for w in words if w[4] == 'audio-pause']
+        lc = [w[5] for w in words if w[4] == 'audio-linear']
+        if pc and lc:
+            self.assertGreater(sum(pc) / len(pc), sum(lc) / len(lc), 'pause-anchored words must out-confidence interpolated ones')
+
+
+
+    def test_9_doctor_backup_safety(self):
+        # --repair must back up originals BEFORE overwriting (audit step 9):
+        # story.js.bak-doctor-<timestamp> (verbatim) + captions.json.bak-doctor
+        d = os.path.join(self.tmp, 'p9')
+        gt, spans = build_project(d, [
+            {'text': 'Yeh hai Crypluv game design', 'base': 0.24, 'gap': 0.06}])
+        shot_lines = ', '.join('{t:%.2f,vo:"%s"}' % (s[0], s[2]) for s in spans)
+        open(f'{d}/story.js', 'w').write(
+            "// test project\nexport default{ title:'t', aspect:'9:16', fps:25, length:999.0, shots:[" + shot_lines + "] };\n")
+        r = run_captions(d)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        cap = json.load(open(f'{d}/captions.json'))
+        cap['source'] = 'estimated from sentence timings (syllable-uniform)'
+        cap['cues'][0]['t0'] = round(cap['cues'][0]['t0'] + 1.0, 2)
+        cap['cues'][0]['t1'] = round(cap['cues'][0]['t1'] + 1.0, 2)
+        json.dump(cap, open(f'{d}/captions.json', 'w'), ensure_ascii=False)
+        planted = open(f'{d}/story.js').read()
+        doc = os.path.join(ROOT, 'scripts', 'doctor.py')
+        rfix = subprocess.run([sys.executable, doc, d, '--repair'], capture_output=True, text=True, timeout=300)
+        self.assertEqual(rfix.returncode, 0, rfix.stdout + rfix.stderr)
+        baks = glob.glob(f'{d}/story.js.bak-doctor-*')
+        self.assertTrue(baks, 'timestamped story.js backup missing after --repair')
+        self.assertEqual(open(baks[0]).read(), planted, 'backup must preserve the pre-repair original verbatim')
+        capbak = f'{d}/captions.json.bak-doctor'
+        self.assertTrue(os.path.exists(capbak), 'captions.json.bak-doctor missing after --repair')
+        self.assertEqual(json.load(open(capbak))['source'], 'estimated from sentence timings (syllable-uniform)')
 
 
 if __name__ == '__main__':

@@ -8,7 +8,7 @@ proposal (PROJECT/doctor_proposals.md) and NEVER applied automatically.
 Repairs are logged to ERROR_LOG.md / FIX_HISTORY.md at the repo root and verified
 by re-running the checks. --preflight exit codes: 2 = critical, 3 = major, 0 = ok.
 """
-import json, os, re, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,11 +122,15 @@ def apply_repairs():
     actions = []
     todo = {f['fix'] for f in findings if f['fix']}
     if 'fix-length' in todo and vj is not None and story is not None:
-        open(f'{P}/story.js.bak-doctor', 'w').write(story)
+        bak = f"{P}/story.js.bak-doctor-{time.strftime('%Y%m%d-%H%M%S')}"
+        open(bak, 'w').write(story)
         story2 = re.sub(r'length:[\d.]+', f"length:{round(float(vj['length']), 3)}", story, count=1)
         open(f'{P}/story.js', 'w').write(story2)
-        actions.append(f'story.js length set to {vj["length"]} (backup story.js.bak-doctor)')
+        actions.append(f'story.js length set to {vj["length"]} (backup {os.path.basename(bak)})')
     if 'regen-captions' in todo:
+        for _f in ('captions.json', 'captions.ass', 'captions.srt'):
+            if os.path.exists(f'{P}/{_f}'):
+                shutil.copy(f'{P}/{_f}', f'{P}/{_f}.bak-doctor')
         r = subprocess.run([sys.executable, os.path.join(HERE, 'captions.py'), P], capture_output=True, text=True)
         if r.returncode == 0:
             actions.append('captions regenerated from audio (captions.py)')

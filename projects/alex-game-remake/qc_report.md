@@ -9,7 +9,9 @@ Verdict: PASS (0 critical failures)
 - PASS [audio_level] max -3.4 dB, mean -22.4 dB
 - PASS [no_black_frames] 0 black frame(s) at shot middles
 - PASS [no_frozen_cuts] 0 suspected frozen cut(s)
-- PASS [caption_sync_qa] captions QA counts {'Minor': 34} (source: audio-envelope alignment (audiocore: VAD + pauses + nuclei))
+- PASS [mp4_caption_sync] QA on MP4-extracted audio: {'Minor': 40, 'Major': 1} (SFX in the mix can add Minor notes)
+- PASS [mux_lag] MP4 audio lag vs voice.wav: +0.00s
+- FAIL [caption_sync_qa] captions QA counts {'Minor': 40, 'Major': 1} (source: audio-envelope alignment (audiocore: VAD + pauses + nuclei))
 
 ## Needs human eyes
 - Visual relevance of each shot to its narration line (boards were approved pre-render; spot-check final.mp4)

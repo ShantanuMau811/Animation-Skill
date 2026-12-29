@@ -2,7 +2,7 @@
 """captions.py PROJECT [--preview] [--check] [--qa-only] [--no-audio] -> PROJECT/captions.json (+ .ass + .srt + sync_report.json)
 
 Audio-first caption synchronisation. Word timings come from, in order:
-  1. voice.json 'words'          - speech-model timestamps (forced-alignment grade)
+  1. voice.json 'words'          - speech-model timestamps (cross-attention estimates, NOT phonetic forced alignment)
   2. PROJECT/voice.wav           - audiocore envelope alignment: real onsets, pauses
                                    between word groups, envelope nuclei. Honest tags.
   3. voice.json 'words_est'      - estimated (marked as such in 'source' and per word)
@@ -46,21 +46,8 @@ def norm(w):
     return re.sub(r'[^\w]', '', w.lower(), flags=re.UNICODE)
 
 def repair(sents):
-    out = [list(s) for s in sents]
-    for i in range(len(out)):
-        a, b, s = out[i]
-        if b - a >= 0.1 or i + 2 > len(out) - 1:
-            continue
-        lo, hi = a, out[i + 2][1]
-        grp = [out[i][2], out[i + 1][2], out[i + 2][2]]
-        allw = [w for t in grp for w in wrds(t)]
-        tot = sum(syl(w) for w in allw) or 1
-        done = 0
-        for j, t in enumerate(grp):
-            acc = sum(syl(w) for w in wrds(t))
-            out[i + j] = [round(lo + (hi - lo) * done / tot, 2), round(lo + (hi - lo) * (done + acc) / tot, 2), t]
-            done += acc
-    return out
+    # Span repair lives in audiocore (single source of truth; tests use the same path)
+    return audiocore.repair_spans(sents)
 
 # --- word stream: [start, end, word, sentence_index|None, method]
 WAV = f'{P}/voice.wav'
@@ -69,7 +56,7 @@ AM = None
 def build_words():
     global AM
     if v.get('words'):
-        ws = [[round(a, 2), round(b, 2), w, None, 'asr'] for a, b, w in v['words'] if w.strip()]
+        ws = [[round(a, 2), round(b, 2), w, None, 'asr', 0.8] for a, b, w in v['words'] if w.strip()]
         if ws:
             return ws, 'speech-model word timestamps (voice.json words)', {'aligner': 'speech model', 'audio_anchored_pct': 100.0}
     if os.path.exists(WAV) and '--no-audio' not in ARGS:
@@ -81,7 +68,7 @@ def build_words():
         except Exception as e:
             print(f'WARNING audio alignment failed ({e}); falling back', file=sys.stderr)
     if v.get('words_est'):
-        return [[round(a, 2), round(b, 2), w, None, 'estimated'] for a, b, w in v['words_est']], \
+        return [[round(a, 2), round(b, 2), w, None, 'estimated', 0.3] for a, b, w in v['words_est']], \
                'estimated (voice.json words_est)', {'aligner': 'words_est (estimate)'}
     words = []
     for si, (a, b, s) in enumerate(repair(v['sentences'])):
@@ -92,7 +79,7 @@ def build_words():
         tot = sum(wt) or 1
         acc = 0
         for w, x in zip(ws, wt):
-            words.append([round(a + (b - a) * acc / tot, 2), round(a + (b - a) * (acc + x) / tot, 2), w, si, 'estimated'])
+            words.append([round(a + (b - a) * acc / tot, 2), round(a + (b - a) * (acc + x) / tot, 2), w, si, 'estimated', 0.3])
             acc += x
     return words, 'estimated from sentence timings (syllable-uniform)', {'aligner': 'syllable-uniform (estimate)'}
 
@@ -171,7 +158,7 @@ for cue in cues:
 cue_objs = []
 flat_idx = 0
 for cue in final:
-    lines = [[{'w': w[2], 't0': w[0], 't1': w[1], 'kw': norm(w[2]) in KEYS, 'm': w[4]} for w in ln] for ln in pack_lines(cue)]
+    lines = [[{'w': w[2], 't0': w[0], 't1': w[1], 'kw': norm(w[2]) in KEYS, 'm': w[4], 'conf': w[5] if len(w) > 5 else 0.3} for w in ln] for ln in pack_lines(cue)]
     t0 = max(0.0, cue[0][0] - 0.02)
     wend = cue[-1][1]
     nxt_idx = flat_idx + len(cue)
