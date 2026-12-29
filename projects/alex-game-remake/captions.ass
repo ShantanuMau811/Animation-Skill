@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Lilita One,54,&H00FFFFFF,&H004AD9FF,&H002E0B16,&H800C081C,-1,0,0,0,100,100,0,0,1,6,2,2,72,72,110,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:00.57,Caption,,0,0,0,,{\kf41}Ruko
+Dialogue: 0,0:00:01.00,0:00:02.07,Caption,,0,0,0,,{\kf31}Phir {\kf17}wahi {\kf47}stickman
+Dialogue: 0,0:00:02.31,0:00:03.21,Caption,,0,0,0,,{\kf27}Phir {\kf14}wahi {\kf37}aansu
+Dialogue: 0,0:00:03.52,0:00:03.97,Caption,,0,0,0,,{\kf9}Aur {\kf7}end {\kf7}mein {\kf7}Part\N{\kf7}Two {\kf7}ke {\kf7}liye
+Dialogue: 0,0:00:03.99,0:00:04.54,Caption,,0,0,0,,{\kf15}follow {\kf14}karo
+Dialogue: 0,0:00:04.65,0:00:05.00,Caption,,0,0,0,,{\kf26}Bas
+Dialogue: 0,0:00:05.02,0:00:06.11,Caption,,0,0,0,,{\kf9}Aaj {\kf22}kahani {\kf22}{\1c&H004AD9FF&}factory{\1c&H00FFFFFF&}\N{\kf7}se {\kf15}bahar {\kf22}niklegi
+Dialogue: 0,0:00:06.38,0:00:07.09,Caption,,0,0,0,,{\kf16}Yeh {\kf14}hai {\kf29}{\1c&H004AD9FF&}Crypluv{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:07.21,0:00:09.48,Caption,,0,0,0,,{\kf36}Use {\kf35}lagta {\kf7}tha {\kf19}woh\N{\kf33}{\1c&H004AD9FF&}game{\1c&H00FFFFFF&} {\kf36}khelta {\kf49}hai
+Dialogue: 0,0:00:09.67,0:00:10.37,Caption,,0,0,0,,{\kf38}Raat {\kf4}ke {\kf4}do {\kf8}baje\N{\kf10}bhi
+Dialogue: 0,0:00:10.39,0:00:10.95,Caption,,0,0,0,,{\kf12}bas {\kf10}ek {\kf11}aur {\kf11}round
+Dialogue: 0,0:00:11.21,0:00:13.35,Caption,,0,0,0,,{\kf34}Phir {\kf12}do {\kf52}{\1c&H004AD9FF&}symbols{\1c&H00FFFFFF&}\N{\kf36}match {\kf68}hue
+Dialogue: 0,0:00:13.72,0:00:14.84,Caption,,0,0,0,,{\kf100}Teesra
+Dialogue: 0,0:00:14.92,0:00:16.22,Caption,,0,0,0,,{\kf14}bas {\kf24}zara {\kf31}sa {\kf12}chook\N{\kf37}gaya
+Dialogue: 0,0:00:16.49,0:00:17.14,Caption,,0,0,0,,{\kf16}Itna {\kf7}paas {\kf13}Lekin {\kf7}is\N{\kf7}baar {\kf13}{\1c&H004AD9FF&}Crypluv{\1c&H00FFFFFF&} {\kf7}ne
+Dialogue: 0,0:00:17.16,0:00:17.71,Caption,,0,0,0,,{\kf16}button {\kf13}nahi {\kf14}dabaya
+Dialogue: 0,0:00:17.97,0:00:18.45,Caption,,0,0,0,,{\kf13}Uske {\kf11}dimaag {\kf6}mein {\kf5}ek\N{\kf11}sawaal {\kf6}aaya
+Dialogue: 0,0:00:18.47,0:00:18.98,Caption,,0,0,0,,{\kf14}Agar {\kf6}har {\kf6}baar {\kf6}main\N{\kf6}bas {\kf6}ek {\kf12}kadam
+Dialogue: 0,0:00:19.00,0:00:19.56,Caption,,0,0,0,,{\kf8}door {\kf12}hota {\kf6}hoon {\kf6}toh\N{\kf6}kya {\kf6}yeh
+Dialogue: 0,0:00:19.70,0:00:19.91,Caption,,0,0,0,,{\kf8}sirf {\kf11}kismat {\kf6}hai
+Dialogue: 0,0:00:19.93,0:00:20.78,Caption,,0,0,0,,{\kf9}Ya {\kf7}is {\kf29}{\1c&H004AD9FF&}experience{\1c&H00FFFFFF&} {\kf7}ke\N{\kf14}peeche {\kf7}koi {\kf15}{\1c&H004AD9FF&}design{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:20.80,0:00:21.14,Caption,,0,0,0,,{\kf9}hai
+Dialogue: 0,0:00:21.39,0:00:21.64,Caption,,0,0,0,,{\kf15}{\1c&H004AD9FF&}Crypluv{\1c&H00FFFFFF&} {\kf7}ne {\kf7}{\1c&H004AD9FF&}screen{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:21.66,0:00:22.10,Caption,,0,0,0,,{\kf8}ke {\kf13}peeche {\kf13}jhaankna\N{\kf13}shuru
+Dialogue: 0,0:00:22.12,0:00:22.42,Caption,,0,0,0,,{\kf9}kiya
+Dialogue: 0,0:00:22.44,0:00:23.43,Caption,,0,0,0,,{\kf30}Har {\kf57}colour
+Dialogue: 0,0:00:23.79,0:00:25.27,Caption,,0,0,0,,{\kf49}Har {\kf87}sound
+Dialogue: 0,0:00:25.76,0:00:26.98,Caption,,0,0,0,,{\kf49}Har {\kf61}notification
+Dialogue: 0,0:00:27.25,0:00:27.81,Caption,,0,0,0,,{\kf18}Usne {\kf16}samjha {\kf25}digital
+Dialogue: 0,0:00:27.83,0:00:28.38,Caption,,0,0,0,,{\kf18}games {\kf8}sirf\N{\kf33}entertainment
+Dialogue: 0,0:00:28.40,0:00:28.95,Caption,,0,0,0,,{\kf19}nahi {\kf16}hote
+Dialogue: 0,0:00:29.42,0:00:29.66,Caption,,0,0,0,,{\kf15}Unke {\kf13}peeche
+Dialogue: 0,0:00:29.68,0:00:29.92,Caption,,0,0,0,,{\kf28}{\1c&H004AD9FF&}mathematics{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:29.94,0:00:30.43,Caption,,0,0,0,,{\kf27}{\1c&H004AD9FF&}psychology{\1c&H00FFFFFF&}\N{\kf26}{\1c&H004AD9FF&}technology{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:30.45,0:00:31.00,Caption,,0,0,0,,{\kf9}aur {\kf19}{\1c&H004AD9FF&}business{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:31.21,0:00:32.12,Caption,,0,0,0,,{\kf10}ka {\kf15}poora {\kf31}{\1c&H004AD9FF&}ecosystem{\1c&H00FFFFFF&}\N{\kf15}hota {\kf8}hai
+Dialogue: 0,0:00:32.15,0:00:32.99,Caption,,0,0,0,,{\kf16}{\1c&H004AD9FF&}Crypluv{\1c&H00FFFFFF&} {\kf14}{\1c&H004AD9FF&}game{\1c&H00FFFFFF&} {\kf7}ko\N{\kf21}samajhne {\kf7}aaya {\kf7}tha
+Dialogue: 0,0:00:33.11,0:00:33.77,Caption,,0,0,0,,{\kf38}Lekin {\kf16}jitna {\kf17}woh
+Dialogue: 0,0:00:33.79,0:00:35.06,Caption,,0,0,0,,{\kf42}{\1c&H004AD9FF&}system{\1c&H00FFFFFF&} {\kf14}ko {\kf40}samajhta\N{\kf19}gaya
+Dialogue: 0,0:00:35.13,0:00:36.28,Caption,,0,0,0,,{\kf22}utne {\kf10}naye {\kf20}sawaal\N{\kf20}saamne {\kf20}aate {\kf10}gaye
+Dialogue: 0,0:00:36.61,0:00:38.68,Caption,,0,0,0,,{\kf42}{\1c&H004AD9FF&}Game{\1c&H00FFFFFF&} {\kf28}ke {\kf71}{\1c&H004AD9FF&}rules{\1c&H00FFFFFF&} {\kf18}kisne\N{\kf36}banaye
+Dialogue: 0,0:00:39.03,0:00:40.14,Caption,,0,0,0,,{\kf20}{\1c&H004AD9FF&}Platform{\1c&H00FFFFFF&} {\kf9}ka {\kf26}{\1c&H004AD9FF&}business{\1c&H00FFFFFF&}\N{\kf18}kaise {\kf18}chalta {\kf9}hai
+Dialogue: 0,0:00:40.39,0:00:40.77,Caption,,0,0,0,,{\kf10}Aur {\kf8}is {\kf24}{\1c&H004AD9FF&}industry{\1c&H00FFFFFF&}
+Dialogue: 0,0:00:40.79,0:00:41.58,Caption,,0,0,0,,{\kf10}mein {\kf16}asli\N{\kf40}{\1c&H004AD9FF&}opportunities{\1c&H00FFFFFF&} {\kf16}kahan
+Dialogue: 0,0:00:41.60,0:00:42.03,Caption,,0,0,0,,{\kf10}hain
+Dialogue: 0,0:00:42.05,0:00:43.62,Caption,,0,0,0,,{\kf29}Yahan {\kf8}hum {\kf11}sirf {\kf15}{\1c&H004AD9FF&}game{\1c&H00FFFFFF&}\N{\kf32}nahi {\kf50}dekhenge
+Dialogue: 0,0:00:44.04,0:00:44.43,Caption,,0,0,0,,{\kf10}Hum {\kf16}uske {\kf16}peeche
+Dialogue: 0,0:00:44.45,0:00:45.50,Caption,,0,0,0,,{\kf10}ki {\kf16}duniya\N{\kf41}{\1c&H004AD9FF&}investigate{\1c&H00FFFFFF&} {\kf25}karenge
+Dialogue: 0,0:00:45.57,0:00:46.94,Caption,,0,0,0,,{\kf23}No {\kf39}recycled {\kf63}stories
+Dialogue: 0,0:00:47.17,0:00:47.88,Caption,,0,0,0,,{\kf11}No {\kf19}fake {\kf28}promises
+Dialogue: 0,0:00:47.97,0:00:49.04,Caption,,0,0,0,,{\kf26}{\1c&H004AD9FF&}Welcome{\1c&H00FFFFFF&} {\kf22}to {\kf5}the {\kf17}other\N{\kf15}side {\kf9}of {\kf17}the
+Dialogue: 0,0:00:49.06,0:00:49.61,Caption,,0,0,0,,{\kf41}{\1c&H004AD9FF&}screen{\1c&H00FFFFFF&}

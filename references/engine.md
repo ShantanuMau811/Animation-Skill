@@ -4,7 +4,7 @@ Look at the catalogue images while you write. A complete working film is in `exa
 ```js
 import{oval,box,line,poly,at,cel,hand,PAL}from'/engine/rig.js'   // only if you draw new things
 export const cast={}, props={}, sets={}, poses={}, faces={}, holds={}     // all optional
-export default{ title:'...', aspect:'16:9' /* or '9:16' */, fps:25, length:/* voice.json length */, season:'summer',
+export default{ title:'...', aspect:'16:9' /* or '9:16' */, fps:25, length:/* voice.json length */, season:'summer', filmBars:.055 /* cinematic bars, fraction of height; 0 = off */, captions:{on:true} /* or false */,
  shots:[ {t:0, vo:'words spoken in this shot', set:'yard', cam:{...}, actors:[...], props:[...], fx:[...]}, ... ],
  thumbs:[ ... ] }
 ```
@@ -24,7 +24,8 @@ Metres. x = right, y = up, z = toward the camera. An adult is 1.62 tall, about 0
 `cam:{on:'hero', size:'medium', yaw:0}` or `cam:{on:[x,y,z], h:2.4}`.
 - `on` an actor id or a point; `size` wide|full|medium|close|ecu, or `h` = visible height in metres; `span` = width in metres that must fit (use for two or more people, matters in 9:16).
 - `dx`,`dy` shift; `yaw` degrees around the subject; `pitch`; `fov` (30); `roll`.
-- `push:.1` slow zoom in (negative = out). `to:{...}` any of the same fields as the end state, with `ease` io|lin|in|out|back, `from`, `dur`. `follow:true` moves along with a walking actor. `shake:.5`, `shakeFor:.4`.
+- `push:.1` slow zoom in (negative = out).
+- Size presets: `wide|full|medium|close|ecu`, plus `ots` (over-the-shoulder: behind the actor named by `on`, looking past them; shift with `dx`). For narration about screens and games, `ots` is the workhorse. Never let the camera's `to` push pass through a prop or actor between the camera and the subject: end-state distance must stay in front of the nearest figure. `to:{...}` any of the same fields as the end state, with `ease` io|lin|in|out|back, `from`, `dur`. `follow:true` moves along with a walking actor. `shake:.5`, `shakeFor:.4`.
 
 ## Actors
 `{id:'hero', at:[x,z], face:'smirk', pose:'hips', yaw:20}`
@@ -46,6 +47,18 @@ Metres. x = right, y = up, z = toward the camera. An adult is 1.62 tall, about 0
 
 Things in front of people (a table they sit behind) need a larger z than the person.
 
+## Motion graphics (`engine/motion.js`)
+A creation/animation system for data-and-type visuals, loaded by `engine/index.html` before play.js as `window.MG` (UMD: also `require()`-able in Node; unit tests in `tests/motion_test.js`). Painters take local time `t` and normalised 0-1 frame coordinates: `fn(ctx,t,W,H,p)`. Components: `bg` (animated gradient/blobs/grid/rays/grain), `kinetic` (word-staggered typography with keyword highlight), `counter` (count-up with milestone rings; duration is `tdur`), `chart` (line/area/bars draw-on with end bubble), `hud` (corners, rings, scanline, live readouts, level bars), `particles` (drift/rise/burst, seeded), `glitchScreen` + `screen` content (sliced/RGB-fringe screen), `infographic` (timeline nodes), `ringGauge`, `callout` (arrow + bubble), `transition` (wipe/bars/flash/iris), plus `playbar` (progress bar with SFX markers). Timing primitives: 12 easings (`MG.easings`, `MG.ease(name,t)`), keyframe tracks (`MG.makeTrack([[t,v,easeToNext]..])`), `MG.tween(t,at,dur,from,to,ease)`, seeded `MG.rng`/`bucketRng`, counter formatting `MG.fmt(v,{prefix,suffix,decimals})`.
+
+In a film, composite a component as a prop: `import{ctx}from'/engine/rig.js'` then `bubbles: MG.storyProp(ctx,'particles',{mode:'rise',count:70,size:.006,seed:4}, SHOT_T)` in `export const props`. **Prop painters receive global film time**, so the 4th argument is the shot's start time (`from`) - the component's local clock starts at 0 there (the same fix the payout balance counter needed). Per-instance tweaks can ride on the shot prop as `mg:{...}`. For a standalone sequence, build `MG.createScene({duration, markers:[{t,label,sfx,gain,dur}]})`, `scene.add({comp, at, dur, ...params})`, `scene.render(ctx,t,W,H)`; `scripts/render_motion.py PAGE OUT.mp4` steps it frame-by-frame in Chromium and mixes the markers' library sounds at their exact times (never synthesised). Proof: `projects/motion_demo/` (10 s: kinetic headline, money counter, chart in a HUD frame, glitch screen, transitions, marker playbar).
+
+Use graphics where they beat character animation - money to a counter, growth to a chart, revelation to kinetic type, system failure to a glitching HUD, history to a timeline. Not in every scene, and keep them out of the bottom caption safe area.
+
+## Autonomous assets (`scripts/asset_manifest.py`)
+`python3 scripts/asset_manifest.py PROJECT [--apply]` runs **before** story.js: per sentence of `voice.json`/script it finds the needed visual elements (concept lexicon) and resolves each by searching, in order: this project's custom props in story.js, engine props/items and the sfx library, `engine/motion.js` components, parametric painter recipes (`--apply` emits them into story.js `export const props`, with a `.bak-manifest` backup; re-running is idempotent), then generated images in `PROJECT/art/`. Writes `ASSET_MANIFEST.md` + `.json` with statuses REUSED / PROCEDURAL-CUSTOM / PROCEDURAL / PROCEDURAL-GENERATED / GENERATED / GENERATED-PENDING (prompt queued in `art/GENERATED_PROMPTS.md`, gradient fallback in use) / MISSING. Exit 2 while anything is MISSING - add a recipe/keyword or report it; never skip silently. Proof: `projects/asset_test_unfamiliar/` (octopus engineer, glass dome, jellyfish, submarine, vent stacks, thermal pipe - none existed in the repo; backdrop AI-generated into `art/deepsea.jpg`).
+
+Depth warning: `play.js` depth-sorts props, so a full-screen backdrop prop must sit far behind the action (`at:[0,-25]`) or it will paint **over** the subjects. Foreground particles belong at `at:[0,0]`.
+
 ## Effects
 `fx:['rain']` or `{name:'impact',x:.5,y:.4,t:.3,s:1}` (x,y as part of the frame): rain snow leaves speed focus impact sparkle dust confetti.
 
@@ -60,12 +73,15 @@ Automatic, so do not add them yourself: footsteps for walking people (wood, ston
 
 How to use them: a sound for each visible action that would make one (door, knock, glass, animal, clock, horn), about 1 in every 3 or 4 shots. Put a door sound on the cut to the door, not on the word. A sound may start before its picture to pull us into the next scene. Leave the emotional beats quiet. Never two loud effects at once, and none that is not shown or clearly suggested.
 
+## Captions and film bars
+Captions are drawn by the engine from `PROJECT/captions.json`, built by `scripts/captions.py` audio-first: speech-model word times from `voice.json` when available, else `scripts/audiocore.py` aligns the script words to `voice.wav` itself (real onsets, inter-word pauses, envelope nuclei; per-word method tags `asr|audio-pause|audio-env|audio-linear`), else the labelled `words_est`/uniform estimates. Every build is QA-checked against the audio and writes `sync_report.json`; exports are `.json` (engine), `.ass` and `.srt`. Cues are at most two lines; words appear karaoke-style: the word being spoken is underlined and lifted a touch, and keyword words (game, design, system, money...) stay yellow throughout. Style and on/off resolve, weakest to strongest: engine defaults < `style` in captions.json < `captions:{...}` in story.js < `?captions=0|1` on the engine URL (`storyboard.py --no-captions`, `render.py --no-captions`). Keys: `on, size, color, keyword, bg, pad, outline, shadow, bottom, maxW`; `filmBars` (0-.12, fraction of frame height) is story-level. Captions sit in the bottom safe area, above the lower film bar; keep faces and key props out of the bottom fifth of a 9:16 frame. Thumbnails never get captions or bars. Preview on real frames with `captions.py PROJECT --preview` before rendering. `scripts/timeline.py PROJECT` compares shots/cues/SFX against the audio timeline (`--retime` re-times shots to spoken words); `scripts/doctor.py PROJECT --preflight` gates every render; `scripts/qc.py PROJECT` inspects the exported MP4.
+
 ## Thumbnails
 A thumb is a shot without `t`, plus `text:['TWO','LINES']`, optional `tx,ty` (0-1), `size`, `tw` (max width), `colors`. In 16:9 put the person at the right (`at:[2,.6]`, `scale:1.4`, `cam:{on:[.9,1.15,0],h:2.5}`) and the text sits left; in 9:16 the text sits on top.
 
 ## New things
 - **Person**: `export const cast={baker:{base:'man',top:'coat',topC:'white',hat:'beanie',hatC:'white',tache:false,hair:'curly',hairC:['#2b2c38','#1b1c26']}}`. Fields: top hoodie|jacket|cardigan|tee|plaid|suit|coat; topC, pant (colours); skirt; shoe sneaker|boot|black; hair none|short|bowl|bob|bun|long|spiky|curly; hat postcap|cap|straw|beanie|crown; glasses shades tache goatee beard wrinkles lash clip strap; skin; scale (child .7-.85).
-- **Prop**: `export const props={bear:(o,t)=>{ oval(0,-270,210,240,'#8a5a36','#65402a'); ... }}`. Origin on the ground, up is negative, 478 units = 1 metre. Helpers: `box(x,y,w,h,radius,col,shade)`, `oval(cx,cy,rx,ry,col,shade)`, `poly([[x,y]..],col,shade)`, `line([x,y,x,y..],width,col)`, `at(x,y,rotation,()=>{...},scale)`. Always give the shade colour, keep the outline, build from 5-15 simple shapes, use `t` for a small movement.
+- **Prop**: `export const props={bear:(o,t)=>{ oval(0,-270,210,240,'#8a5a36','#65402a'); ... }}`. Origin on the ground, up is negative, 478 units = 1 metre. **`t` is global film time, not shot-local** - a counter that must start at a shot's beginning uses a film-time offset (`o.from`, or `MG.storyProp(ctx, comp, params, shotT)`), otherwise it starts at its end value. Helpers: `box(x,y,w,h,radius,col,shade)`, `oval(cx,cy,rx,ry,col,shade)`, `poly([[x,y]..],col,shade)`, `line([x,y,x,y..],width,col)`, `at(x,y,rotation,()=>{...},scale)`. Always give the shade colour, keep the outline, build from 5-15 simple shapes, use `t` for a small movement. Overlay props drawn `front:true` (a hood over a head, a back view) must share the actor's `at` and sit in the same shot as that actor; alone they render at the wrong scale. Check every new prop at full size on the board: pips, dots and small text vanish at contact-sheet size (draw dots with `box(x,y,d,d,d/2,...)`).
 - **Set**: `export const sets={beach:(K,o,{THREE})=>{ K.ground('#efd9a0'); K.hills(); K.bill('pine',4,-9,6); K.wall(-9,9,-6); return{sky:true,floor:'sand'}; }}`. K has ground, plane, box, bill(asset,x,z,height), wall, fence, trees, scatter, hills.
 - **Pose**: `export const poses={salute:(s,t)=>({l:{x:-122,y:-268},r:{x:92,y:-640,kind:'open',r:-2.4,front:1}})}` (hand positions; head centre is 0,-630, shoulders +-75,-458).
 - **Anything else** in one shot: `draw:(c,{u,t,W,H,txt,K})=>{...}` paints on top (canvas 2D).

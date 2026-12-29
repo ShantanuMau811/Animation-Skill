@@ -1,0 +1,2059 @@
+{
+ "style": {
+  "on": true,
+  "size": 0.046,
+  "marginBottom": 0.05,
+  "color": "#ffffff",
+  "kwColor": "#ffd94a",
+  "hiColor": "#ffd94a",
+  "pill": true,
+  "pillColor": "rgba(12,8,28,.55)",
+  "outline": "#160b2e",
+  "maxWords": 7,
+  "maxChars": 20
+ },
+ "keywords": [
+  "business",
+  "crypluv",
+  "design",
+  "ecosystem",
+  "experience",
+  "factory",
+  "game",
+  "industry",
+  "investigate",
+  "mathematics",
+  "opportunities",
+  "platform",
+  "psychology",
+  "rules",
+  "screen",
+  "studio",
+  "symbols",
+  "system",
+  "technology",
+  "welcome"
+ ],
+ "source": "audio-envelope alignment (audiocore: VAD + pauses + nuclei)",
+ "sync": {
+  "aligner": "audiocore-1 (VAD + pauses + envelope nuclei)",
+  "audio_duration": 49.633,
+  "pauses_found": 39,
+  "methods": {
+   "audio-linear": 126,
+   "audio-env": 50,
+   "audio-pause": 16
+  },
+  "audio_anchored_pct": 100.0,
+  "mean_conf": 0.73,
+  "low_conf_words": 8,
+  "tiers": {
+   "A_phonetic_forced_alignment": 0,
+   "B_audio_anchored_estimate": 66,
+   "C_interpolated": 126
+  }
+ },
+ "words": 192,
+ "cues": [
+  {
+   "t0": 0.02,
+   "t1": 0.57,
+   "lines": [
+    [
+     {
+      "w": "Ruko",
+      "t0": 0.04,
+      "t1": 0.43,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 1.0,
+   "t1": 2.07,
+   "lines": [
+    [
+     {
+      "w": "Phir",
+      "t0": 1.02,
+      "t1": 1.308,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "wahi",
+      "t0": 1.308,
+      "t1": 1.478,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "stickman",
+      "t0": 1.478,
+      "t1": 1.95,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 2.31,
+   "t1": 3.21,
+   "lines": [
+    [
+     {
+      "w": "Phir",
+      "t0": 2.33,
+      "t1": 2.58,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "wahi",
+      "t0": 2.58,
+      "t1": 2.72,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "aansu",
+      "t0": 2.72,
+      "t1": 3.09,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 3.52,
+   "t1": 3.97,
+   "lines": [
+    [
+     {
+      "w": "Aur",
+      "t0": 3.54,
+      "t1": 3.607,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "end",
+      "t0": 3.607,
+      "t1": 3.675,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "mein",
+      "t0": 3.675,
+      "t1": 3.742,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "Part",
+      "t0": 3.742,
+      "t1": 3.809,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.53
+     }
+    ],
+    [
+     {
+      "w": "Two",
+      "t0": 3.809,
+      "t1": 3.876,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ke",
+      "t0": 3.876,
+      "t1": 3.944,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "liye",
+      "t0": 3.944,
+      "t1": 4.011,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 3.99,
+   "t1": 4.54,
+   "lines": [
+    [
+     {
+      "w": "follow",
+      "t0": 4.011,
+      "t1": 4.145,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "karo",
+      "t0": 4.145,
+      "t1": 4.28,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 4.65,
+   "t1": 5.0,
+   "lines": [
+    [
+     {
+      "w": "Bas",
+      "t0": 4.67,
+      "t1": 4.91,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 5.02,
+   "t1": 6.11,
+   "lines": [
+    [
+     {
+      "w": "Aaj",
+      "t0": 5.04,
+      "t1": 5.113,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "kahani",
+      "t0": 5.113,
+      "t1": 5.332,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "factory",
+      "t0": 5.332,
+      "t1": 5.552,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "se",
+      "t0": 5.552,
+      "t1": 5.625,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "bahar",
+      "t0": 5.625,
+      "t1": 5.771,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "niklegi",
+      "t0": 5.771,
+      "t1": 5.99,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 6.38,
+   "t1": 7.09,
+   "lines": [
+    [
+     {
+      "w": "Yeh",
+      "t0": 6.4,
+      "t1": 6.543,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "hai",
+      "t0": 6.543,
+      "t1": 6.685,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "Crypluv",
+      "t0": 6.685,
+      "t1": 6.97,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 7.21,
+   "t1": 9.48,
+   "lines": [
+    [
+     {
+      "w": "Use",
+      "t0": 7.23,
+      "t1": 7.57,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "lagta",
+      "t0": 7.57,
+      "t1": 7.92,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "tha",
+      "t0": 7.92,
+      "t1": 7.99,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "woh",
+      "t0": 7.99,
+      "t1": 8.18,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "game",
+      "t0": 8.18,
+      "t1": 8.51,
+      "kw": true,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "khelta",
+      "t0": 8.51,
+      "t1": 8.87,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "hai",
+      "t0": 8.87,
+      "t1": 9.36,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 9.67,
+   "t1": 10.37,
+   "lines": [
+    [
+     {
+      "w": "Raat",
+      "t0": 9.69,
+      "t1": 10.045,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "ke",
+      "t0": 10.045,
+      "t1": 10.08,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.67
+     },
+     {
+      "w": "do",
+      "t0": 10.08,
+      "t1": 10.125,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "baje",
+      "t0": 10.125,
+      "t1": 10.205,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "bhi",
+      "t0": 10.205,
+      "t1": 10.3,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 10.39,
+   "t1": 10.95,
+   "lines": [
+    [
+     {
+      "w": "bas",
+      "t0": 10.41,
+      "t1": 10.515,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ek",
+      "t0": 10.515,
+      "t1": 10.62,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.53
+     },
+     {
+      "w": "aur",
+      "t0": 10.62,
+      "t1": 10.725,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "round",
+      "t0": 10.725,
+      "t1": 10.83,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 11.21,
+   "t1": 13.35,
+   "lines": [
+    [
+     {
+      "w": "Phir",
+      "t0": 11.23,
+      "t1": 11.552,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "do",
+      "t0": 11.552,
+      "t1": 11.67,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "symbols",
+      "t0": 11.67,
+      "t1": 12.187,
+      "kw": true,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "match",
+      "t0": 12.187,
+      "t1": 12.55,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "hue",
+      "t0": 12.55,
+      "t1": 13.23,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 13.72,
+   "t1": 14.84,
+   "lines": [
+    [
+     {
+      "w": "Teesra",
+      "t0": 13.74,
+      "t1": 14.72,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 14.92,
+   "t1": 16.22,
+   "lines": [
+    [
+     {
+      "w": "bas",
+      "t0": 14.94,
+      "t1": 15.06,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "zara",
+      "t0": 15.06,
+      "t1": 15.3,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "sa",
+      "t0": 15.39,
+      "t1": 15.613,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "chook",
+      "t0": 15.613,
+      "t1": 15.73,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "gaya",
+      "t0": 15.73,
+      "t1": 16.1,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 16.49,
+   "t1": 17.14,
+   "lines": [
+    [
+     {
+      "w": "Itna",
+      "t0": 16.51,
+      "t1": 16.645,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "paas",
+      "t0": 16.645,
+      "t1": 16.713,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "Lekin",
+      "t0": 16.713,
+      "t1": 16.848,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "is",
+      "t0": 16.848,
+      "t1": 16.915,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "baar",
+      "t0": 16.915,
+      "t1": 16.983,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "Crypluv",
+      "t0": 16.983,
+      "t1": 17.117,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ne",
+      "t0": 17.117,
+      "t1": 17.185,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 17.16,
+   "t1": 17.71,
+   "lines": [
+    [
+     {
+      "w": "button",
+      "t0": 17.185,
+      "t1": 17.32,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "nahi",
+      "t0": 17.32,
+      "t1": 17.455,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "dabaya",
+      "t0": 17.455,
+      "t1": 17.59,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 17.97,
+   "t1": 18.45,
+   "lines": [
+    [
+     {
+      "w": "Uske",
+      "t0": 17.99,
+      "t1": 18.101,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "dimaag",
+      "t0": 18.101,
+      "t1": 18.212,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "mein",
+      "t0": 18.212,
+      "t1": 18.268,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ek",
+      "t0": 18.268,
+      "t1": 18.323,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "sawaal",
+      "t0": 18.323,
+      "t1": 18.434,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "aaya",
+      "t0": 18.434,
+      "t1": 18.49,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 18.47,
+   "t1": 18.98,
+   "lines": [
+    [
+     {
+      "w": "Agar",
+      "t0": 18.49,
+      "t1": 18.609,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "har",
+      "t0": 18.609,
+      "t1": 18.668,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "baar",
+      "t0": 18.668,
+      "t1": 18.727,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "main",
+      "t0": 18.727,
+      "t1": 18.787,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "bas",
+      "t0": 18.787,
+      "t1": 18.846,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ek",
+      "t0": 18.846,
+      "t1": 18.906,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "kadam",
+      "t0": 18.906,
+      "t1": 19.024,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 19.0,
+   "t1": 19.56,
+   "lines": [
+    [
+     {
+      "w": "door",
+      "t0": 19.024,
+      "t1": 19.084,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "hota",
+      "t0": 19.084,
+      "t1": 19.203,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "hoon",
+      "t0": 19.203,
+      "t1": 19.262,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "toh",
+      "t0": 19.262,
+      "t1": 19.321,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "kya",
+      "t0": 19.321,
+      "t1": 19.381,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "yeh",
+      "t0": 19.381,
+      "t1": 19.44,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 19.7,
+   "t1": 19.91,
+   "lines": [
+    [
+     {
+      "w": "sirf",
+      "t0": 19.72,
+      "t1": 19.777,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "kismat",
+      "t0": 19.777,
+      "t1": 19.892,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.53
+     },
+     {
+      "w": "hai",
+      "t0": 19.892,
+      "t1": 19.95,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 19.93,
+   "t1": 20.78,
+   "lines": [
+    [
+     {
+      "w": "Ya",
+      "t0": 19.95,
+      "t1": 20.022,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "is",
+      "t0": 20.022,
+      "t1": 20.095,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.53
+     },
+     {
+      "w": "experience",
+      "t0": 20.095,
+      "t1": 20.384,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ke",
+      "t0": 20.384,
+      "t1": 20.456,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.53
+     }
+    ],
+    [
+     {
+      "w": "peeche",
+      "t0": 20.456,
+      "t1": 20.601,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "koi",
+      "t0": 20.601,
+      "t1": 20.673,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "design",
+      "t0": 20.673,
+      "t1": 20.818,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 20.8,
+   "t1": 21.14,
+   "lines": [
+    [
+     {
+      "w": "hai",
+      "t0": 20.818,
+      "t1": 20.89,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 21.39,
+   "t1": 21.64,
+   "lines": [
+    [
+     {
+      "w": "Crypluv",
+      "t0": 21.41,
+      "t1": 21.543,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ne",
+      "t0": 21.543,
+      "t1": 21.61,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "screen",
+      "t0": 21.61,
+      "t1": 21.677,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 21.66,
+   "t1": 22.1,
+   "lines": [
+    [
+     {
+      "w": "ke",
+      "t0": 21.677,
+      "t1": 21.743,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.33
+     },
+     {
+      "w": "peeche",
+      "t0": 21.743,
+      "t1": 21.877,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "jhaankna",
+      "t0": 21.877,
+      "t1": 22.01,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "shuru",
+      "t0": 22.01,
+      "t1": 22.143,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 22.12,
+   "t1": 22.42,
+   "lines": [
+    [
+     {
+      "w": "kiya",
+      "t0": 22.143,
+      "t1": 22.21,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 22.44,
+   "t1": 23.43,
+   "lines": [
+    [
+     {
+      "w": "Har",
+      "t0": 22.46,
+      "t1": 22.74,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "colour",
+      "t0": 22.74,
+      "t1": 23.31,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 23.79,
+   "t1": 25.27,
+   "lines": [
+    [
+     {
+      "w": "Har",
+      "t0": 23.81,
+      "t1": 24.28,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "sound",
+      "t0": 24.28,
+      "t1": 25.15,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 25.76,
+   "t1": 26.98,
+   "lines": [
+    [
+     {
+      "w": "Har",
+      "t0": 25.78,
+      "t1": 26.25,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "notification",
+      "t0": 26.35,
+      "t1": 26.86,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 27.25,
+   "t1": 27.81,
+   "lines": [
+    [
+     {
+      "w": "Usne",
+      "t0": 27.27,
+      "t1": 27.434,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "samjha",
+      "t0": 27.434,
+      "t1": 27.599,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "digital",
+      "t0": 27.599,
+      "t1": 27.846,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 27.83,
+   "t1": 28.38,
+   "lines": [
+    [
+     {
+      "w": "games",
+      "t0": 27.846,
+      "t1": 28.01,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "sirf",
+      "t0": 28.01,
+      "t1": 28.092,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "entertainment",
+      "t0": 28.092,
+      "t1": 28.421,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 28.4,
+   "t1": 28.95,
+   "lines": [
+    [
+     {
+      "w": "nahi",
+      "t0": 28.421,
+      "t1": 28.586,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "hote",
+      "t0": 28.586,
+      "t1": 28.75,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 29.42,
+   "t1": 29.66,
+   "lines": [
+    [
+     {
+      "w": "Unke",
+      "t0": 29.44,
+      "t1": 29.569,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "peeche",
+      "t0": 29.569,
+      "t1": 29.698,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 29.68,
+   "t1": 29.92,
+   "lines": [
+    [
+     {
+      "w": "mathematics",
+      "t0": 29.698,
+      "t1": 29.956,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 29.94,
+   "t1": 30.43,
+   "lines": [
+    [
+     {
+      "w": "psychology",
+      "t0": 29.956,
+      "t1": 30.214,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "technology",
+      "t0": 30.214,
+      "t1": 30.472,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 30.45,
+   "t1": 31.0,
+   "lines": [
+    [
+     {
+      "w": "aur",
+      "t0": 30.472,
+      "t1": 30.537,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "business",
+      "t0": 30.537,
+      "t1": 30.73,
+      "kw": true,
+      "m": "audio-pause",
+      "conf": 0.92
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 31.21,
+   "t1": 32.12,
+   "lines": [
+    [
+     {
+      "w": "ka",
+      "t0": 31.23,
+      "t1": 31.307,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "poora",
+      "t0": 31.307,
+      "t1": 31.461,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ecosystem",
+      "t0": 31.461,
+      "t1": 31.769,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "hota",
+      "t0": 31.769,
+      "t1": 31.923,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.53
+     },
+     {
+      "w": "hai",
+      "t0": 31.923,
+      "t1": 32.0,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 32.15,
+   "t1": 32.99,
+   "lines": [
+    [
+     {
+      "w": "Crypluv",
+      "t0": 32.17,
+      "t1": 32.31,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "game",
+      "t0": 32.31,
+      "t1": 32.45,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.53
+     },
+     {
+      "w": "ko",
+      "t0": 32.45,
+      "t1": 32.52,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "samajhne",
+      "t0": 32.52,
+      "t1": 32.73,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "aaya",
+      "t0": 32.73,
+      "t1": 32.8,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "tha",
+      "t0": 32.8,
+      "t1": 32.87,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 33.11,
+   "t1": 33.77,
+   "lines": [
+    [
+     {
+      "w": "Lekin",
+      "t0": 33.13,
+      "t1": 33.487,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "jitna",
+      "t0": 33.487,
+      "t1": 33.647,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "woh",
+      "t0": 33.647,
+      "t1": 33.813,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 33.79,
+   "t1": 35.06,
+   "lines": [
+    [
+     {
+      "w": "system",
+      "t0": 33.813,
+      "t1": 34.213,
+      "kw": true,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "ko",
+      "t0": 34.213,
+      "t1": 34.357,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "samajhta",
+      "t0": 34.357,
+      "t1": 34.753,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "gaya",
+      "t0": 34.753,
+      "t1": 34.94,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 35.13,
+   "t1": 36.28,
+   "lines": [
+    [
+     {
+      "w": "utne",
+      "t0": 35.15,
+      "t1": 35.352,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "naye",
+      "t0": 35.352,
+      "t1": 35.453,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "sawaal",
+      "t0": 35.453,
+      "t1": 35.655,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "saamne",
+      "t0": 35.655,
+      "t1": 35.857,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "aate",
+      "t0": 35.857,
+      "t1": 36.059,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "gaye",
+      "t0": 36.059,
+      "t1": 36.16,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 36.61,
+   "t1": 38.68,
+   "lines": [
+    [
+     {
+      "w": "Game",
+      "t0": 36.63,
+      "t1": 37.033,
+      "kw": true,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "ke",
+      "t0": 37.033,
+      "t1": 37.31,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "rules",
+      "t0": 37.48,
+      "t1": 38.023,
+      "kw": true,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "kisne",
+      "t0": 38.023,
+      "t1": 38.203,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "banaye",
+      "t0": 38.203,
+      "t1": 38.56,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 39.03,
+   "t1": 40.14,
+   "lines": [
+    [
+     {
+      "w": "Platform",
+      "t0": 39.05,
+      "t1": 39.226,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "ka",
+      "t0": 39.226,
+      "t1": 39.315,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "business",
+      "t0": 39.315,
+      "t1": 39.579,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "kaise",
+      "t0": 39.579,
+      "t1": 39.755,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "chalta",
+      "t0": 39.755,
+      "t1": 39.932,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "hai",
+      "t0": 39.932,
+      "t1": 40.02,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 40.39,
+   "t1": 40.77,
+   "lines": [
+    [
+     {
+      "w": "Aur",
+      "t0": 40.41,
+      "t1": 40.491,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "is",
+      "t0": 40.491,
+      "t1": 40.571,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "industry",
+      "t0": 40.571,
+      "t1": 40.813,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 40.79,
+   "t1": 41.58,
+   "lines": [
+    [
+     {
+      "w": "mein",
+      "t0": 40.813,
+      "t1": 40.894,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "asli",
+      "t0": 40.894,
+      "t1": 41.055,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "opportunities",
+      "t0": 41.055,
+      "t1": 41.458,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "kahan",
+      "t0": 41.458,
+      "t1": 41.619,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 41.6,
+   "t1": 42.03,
+   "lines": [
+    [
+     {
+      "w": "hain",
+      "t0": 41.619,
+      "t1": 41.7,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 42.05,
+   "t1": 43.62,
+   "lines": [
+    [
+     {
+      "w": "Yahan",
+      "t0": 42.07,
+      "t1": 42.343,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "hum",
+      "t0": 42.343,
+      "t1": 42.424,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "sirf",
+      "t0": 42.424,
+      "t1": 42.53,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "game",
+      "t0": 42.53,
+      "t1": 42.68,
+      "kw": true,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "nahi",
+      "t0": 42.68,
+      "t1": 43.0,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "dekhenge",
+      "t0": 43.07,
+      "t1": 43.5,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 44.04,
+   "t1": 44.43,
+   "lines": [
+    [
+     {
+      "w": "Hum",
+      "t0": 44.06,
+      "t1": 44.143,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "uske",
+      "t0": 44.143,
+      "t1": 44.308,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "peeche",
+      "t0": 44.308,
+      "t1": 44.473,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 44.45,
+   "t1": 45.5,
+   "lines": [
+    [
+     {
+      "w": "ki",
+      "t0": 44.473,
+      "t1": 44.555,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "duniya",
+      "t0": 44.555,
+      "t1": 44.72,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ],
+    [
+     {
+      "w": "investigate",
+      "t0": 44.72,
+      "t1": 45.133,
+      "kw": true,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "karenge",
+      "t0": 45.133,
+      "t1": 45.38,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 45.57,
+   "t1": 46.94,
+   "lines": [
+    [
+     {
+      "w": "No",
+      "t0": 45.59,
+      "t1": 45.803,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "recycled",
+      "t0": 45.803,
+      "t1": 46.19,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "stories",
+      "t0": 46.26,
+      "t1": 46.82,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 47.17,
+   "t1": 47.88,
+   "lines": [
+    [
+     {
+      "w": "No",
+      "t0": 47.19,
+      "t1": 47.285,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "fake",
+      "t0": 47.285,
+      "t1": 47.475,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     },
+     {
+      "w": "promises",
+      "t0": 47.475,
+      "t1": 47.76,
+      "kw": false,
+      "m": "audio-linear",
+      "conf": 0.68
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 47.97,
+   "t1": 49.04,
+   "lines": [
+    [
+     {
+      "w": "Welcome",
+      "t0": 47.99,
+      "t1": 48.23,
+      "kw": true,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "to",
+      "t0": 48.33,
+      "t1": 48.454,
+      "kw": false,
+      "m": "audio-pause",
+      "conf": 0.92
+     },
+     {
+      "w": "the",
+      "t0": 48.454,
+      "t1": 48.499,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "other",
+      "t0": 48.499,
+      "t1": 48.666,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ],
+    [
+     {
+      "w": "side",
+      "t0": 48.666,
+      "t1": 48.817,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "of",
+      "t0": 48.817,
+      "t1": 48.912,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     },
+     {
+      "w": "the",
+      "t0": 48.912,
+      "t1": 49.081,
+      "kw": false,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  },
+  {
+   "t0": 49.06,
+   "t1": 49.61,
+   "lines": [
+    [
+     {
+      "w": "screen",
+      "t0": 49.081,
+      "t1": 49.47,
+      "kw": true,
+      "m": "audio-env",
+      "conf": 0.82
+     }
+    ]
+   ]
+  }
+ ]
+}

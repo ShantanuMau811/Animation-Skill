@@ -1,0 +1,164 @@
+test_10_shot_split_verified_by_timeline (test_sync.TestAudioAlignment.test_10_shot_split_verified_by_timeline) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_4taa09a7/p10/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_4taa09a7/p10/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:299: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_4taa09a7/p10/voice.json' mode='r' encoding='utf-8'>
+  v = json.load(open(f'{d}/voice.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:300: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_4taa09a7/p10/story.js' mode='w' encoding='utf-8'>
+  open(f'{d}/story.js', 'w').write(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:309: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_4taa09a7/p10/timeline_report.json' mode='w' encoding='utf-8'>
+  json.dump({'shots': 2, 'sentences': 1, 'problems': []}, open(f'{d}/timeline_report.json', 'w'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_1_fast_and_slow_hinglish (test_sync.TestAudioAlignment.test_1_fast_and_slow_hinglish) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_syk_6h74/p1/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_syk_6h74/p1/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_syk_6h74/p1/voice.json' mode='r' encoding='utf-8'>
+  v = json.load(open(f'{d}/voice.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_2_long_pause_no_stale_caption (test_sync.TestAudioAlignment.test_2_long_pause_no_stale_caption) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_183dyacw/p2/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_183dyacw/p2/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:122: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_183dyacw/p2/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:130: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_183dyacw/p2/sync_report.json' mode='r' encoding='utf-8'>
+  sr = json.load(open(f'{d}/sync_report.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_3_mixed_hindi_english_tokens (test_sync.TestAudioAlignment.test_3_mixed_hindi_english_tokens) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_q4vgp_7_/p3/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_q4vgp_7_/p3/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_q4vgp_7_/p3/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_4_punctuation_sentence_breaks (test_sync.TestAudioAlignment.test_4_punctuation_sentence_breaks) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_myyvcgv9/p4/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_myyvcgv9/p4/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_myyvcgv9/p4/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_5_duration_differs_from_estimate (test_sync.TestAudioAlignment.test_5_duration_differs_from_estimate) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/normal/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/normal/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/normal/voice.json' mode='r' encoding='utf-8'>
+  v = json.load(open(f'{d}/voice.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/normal/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/stretched/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/stretched/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/stretched/voice.json' mode='r' encoding='utf-8'>
+  v = json.load(open(f'{d}/voice.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_icqg4n6z/stretched/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_6_qa_detects_shifted_caption (test_sync.TestAudioAlignment.test_6_qa_detects_shifted_caption) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_vwzvlmbd/p6/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_vwzvlmbd/p6/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:191: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_vwzvlmbd/p6/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:200: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_vwzvlmbd/p6/captions.json' mode='w' encoding='utf-8'>
+  json.dump(cap, open(f'{d}/captions.json', 'w'), ensure_ascii=False)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:203: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_vwzvlmbd/p6/sync_report.json' mode='r' encoding='utf-8'>
+  sr = json.load(open(f'{d}/sync_report.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_7_doctor_repairs_planted_errors (test_sync.TestAudioAlignment.test_7_doctor_repairs_planted_errors) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:211: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/voice.json' mode='r' encoding='utf-8'>
+  v = json.load(open(f'{d}/voice.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:213: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/story.js' mode='w' encoding='utf-8'>
+  open(f'{d}/story.js', 'w').write(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:218: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:222: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/captions.json' mode='w' encoding='utf-8'>
+  json.dump(cap, open(f'{d}/captions.json', 'w'), ensure_ascii=False)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:228: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/story.js' mode='r' encoding='utf-8'>
+  story2 = open(f'{d}/story.js').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_rd3kx6xl/p7/captions.json' mode='r' encoding='utf-8'>
+  cap2 = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_8_matches_waveform_annotated_ground_truth (test_sync.TestAudioAlignment.test_8_matches_waveform_annotated_ground_truth) ... /home/user/Animation-Skill/tests/test_sync.py:242: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/Animation-Skill/tests/ground_truth_remake.json' mode='r' encoding='utf-8'>
+  gt = json.load(open(os.path.join(here, 'ground_truth_remake.json')))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:244: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/Animation-Skill/projects/alex-game-remake/voice.json' mode='r' encoding='utf-8'>
+  v = json.load(open(os.path.join(proj, 'voice.json')))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_9_doctor_backup_safety (test_sync.TestAudioAlignment.test_9_doctor_backup_safety) ... /home/user/Animation-Skill/tests/test_sync.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/voice.json' mode='w' encoding='utf-8'>
+  json.dump({'length': round(dur, 3), 'speech': [spans[0][0], spans[-1][1]], 'method': 'synthetic test',
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/script.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(d, 'script.txt'), 'w', encoding='utf-8').write(' '.join(s['text'] for s in sentences))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:271: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/story.js' mode='w' encoding='utf-8'>
+  open(f'{d}/story.js', 'w').write(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:275: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/captions.json' mode='r' encoding='utf-8'>
+  cap = json.load(open(f'{d}/captions.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:279: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/captions.json' mode='w' encoding='utf-8'>
+  json.dump(cap, open(f'{d}/captions.json', 'w'), ensure_ascii=False)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:280: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/story.js' mode='r' encoding='utf-8'>
+  planted = open(f'{d}/story.js').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:286: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/story.js.bak-doctor-20261229-173555' mode='r' encoding='utf-8'>
+  self.assertEqual(open(baks[0]).read(), planted, 'backup must preserve the pre-repair original verbatim')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/Animation-Skill/tests/test_sync.py:289: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/syncproj_1o6us3_0/p9/captions.json.bak-doctor' mode='r' encoding='utf-8'>
+  self.assertEqual(json.load(open(capbak))['source'], 'estimated from sentence timings (syllable-uniform)')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.196s
+
+OK
+
+GT check: 39 boundaries, MAE 39ms, max 124ms

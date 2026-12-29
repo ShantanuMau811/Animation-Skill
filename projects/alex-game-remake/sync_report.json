@@ -1,0 +1,276 @@
+{
+ "project": "projects/alex-game-remake",
+ "source": "audio-envelope alignment (audiocore: VAD + pauses + nuclei)",
+ "sync": {
+  "aligner": "audiocore-1 (VAD + pauses + envelope nuclei)",
+  "audio_duration": 49.633,
+  "pauses_found": 39,
+  "methods": {
+   "audio-linear": 126,
+   "audio-env": 50,
+   "audio-pause": 16
+  },
+  "audio_anchored_pct": 100.0,
+  "mean_conf": 0.73,
+  "low_conf_words": 8,
+  "tiers": {
+   "A_phonetic_forced_alignment": 0,
+   "B_audio_anchored_estimate": 66,
+   "C_interpolated": 126
+  }
+ },
+ "ok": false,
+ "counts": {
+  "Minor": 40,
+  "Major": 1
+ },
+ "n_problems": 41,
+ "problems": [
+  {
+   "cue": 3,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "67 chars/s"
+  },
+  {
+   "cue": 3,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "1 uncertain word(s): Part(0.53)"
+  },
+  {
+   "cue": 5,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.35s"
+  },
+  {
+   "cue": 6,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "33 chars/s"
+  },
+  {
+   "cue": 9,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "29 chars/s"
+  },
+  {
+   "cue": 10,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "30 chars/s"
+  },
+  {
+   "cue": 10,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "1 uncertain word(s): ek(0.53)"
+  },
+  {
+   "cue": 14,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "54 chars/s"
+  },
+  {
+   "cue": 15,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "35 chars/s"
+  },
+  {
+   "cue": 16,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "67 chars/s"
+  },
+  {
+   "cue": 17,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "63 chars/s"
+  },
+  {
+   "cue": 18,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "48 chars/s"
+  },
+  {
+   "cue": 19,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.21s"
+  },
+  {
+   "cue": 19,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "76 chars/s"
+  },
+  {
+   "cue": 19,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "1 uncertain word(s): kismat(0.53)"
+  },
+  {
+   "cue": 20,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "45 chars/s"
+  },
+  {
+   "cue": 20,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "2 uncertain word(s): is(0.53), ke(0.53)"
+  },
+  {
+   "cue": 21,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.34s"
+  },
+  {
+   "cue": 22,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.25s"
+  },
+  {
+   "cue": 22,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "72 chars/s"
+  },
+  {
+   "cue": 23,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "57 chars/s"
+  },
+  {
+   "cue": 23,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Major",
+   "detail": "1 uncertain word(s): ke(0.33)"
+  },
+  {
+   "cue": 24,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.30s"
+  },
+  {
+   "cue": 28,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "36 chars/s"
+  },
+  {
+   "cue": 29,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "45 chars/s"
+  },
+  {
+   "cue": 31,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.24s"
+  },
+  {
+   "cue": 31,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "50 chars/s"
+  },
+  {
+   "cue": 32,
+   "type": "SHORT_DISPLAY",
+   "sev": "Minor",
+   "detail": "displayed 0.24s"
+  },
+  {
+   "cue": 32,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "50 chars/s"
+  },
+  {
+   "cue": 33,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "45 chars/s"
+  },
+  {
+   "cue": 35,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "31 chars/s"
+  },
+  {
+   "cue": 35,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "1 uncertain word(s): hota(0.53)"
+  },
+  {
+   "cue": 36,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "40 chars/s"
+  },
+  {
+   "cue": 36,
+   "type": "LOW_CONFIDENCE",
+   "sev": "Minor",
+   "detail": "1 uncertain word(s): game(0.53)"
+  },
+  {
+   "cue": 39,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "30 chars/s"
+  },
+  {
+   "cue": 41,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "34 chars/s"
+  },
+  {
+   "cue": 42,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "42 chars/s"
+  },
+  {
+   "cue": 43,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "38 chars/s"
+  },
+  {
+   "cue": 46,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "41 chars/s"
+  },
+  {
+   "cue": 47,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "29 chars/s"
+  },
+  {
+   "cue": 50,
+   "type": "READ_TOO_FAST",
+   "sev": "Minor",
+   "detail": "31 chars/s"
+  }
+ ]
+}

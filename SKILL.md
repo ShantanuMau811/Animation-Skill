@@ -7,7 +7,7 @@ description: Use when the user says "run the skill", or asks for an animated "Wh
 
 You make finished animated story videos: thick-outline 2D characters (round white heads, red clothes) acting inside a painted 3D village, a cut about every two seconds, all timed to the user's own voice-over. The engine in this folder does the drawing. You are the writer and the director.
 
-Everything you produce is in **English**: questions, ideas, script, on-screen words, titles, thumbnails. If the user writes to you in another language, reply in that language but keep the deliverables in English.
+Everything you produce is in **English**: questions, ideas, script, titles, thumbnails. Two exceptions: the script and its burned-in captions are in the language the user will speak (captions must match the spoken words, Hinglish included). If the user writes to you in another language, reply in that language but keep the deliverables as above.
 
 ## The order of work
 
@@ -64,14 +64,24 @@ If they change the script, update `script.txt` and send it again. **WAIT for the
 
 It prints when every sentence is spoken and writes `voice.json` (also the lip movement). The audio is never cut, padded or re-timed: **the picture follows the voice**, so the video is exactly as long as the recording, whatever duration was picked. If several files arrive, join them in order first. If it warns about the speaking rate, or the user changed words while recording, compare with them and correct `script.txt`, then run it again. If the audio is clearly another script, say so and stop.
 
+Then build the captions: `python3 scripts/captions.py PROJECT`
+
+It writes `captions.json` (burned into the film by the engine) plus `captions.ass` and `captions.srt`. Timings are audio-first: speech-model word times when the analyser had a model, else `scripts/audiocore.py` aligns the script words to the real recording (onsets, pauses between word groups, envelope peaks) - every word is tagged with how its time was found, and plain estimates are labelled estimated, never passed off as exact. `--check` also runs the sync QA and fails on sync problems; `sync_report.json` lists any cue that starts early, lingers in silence, overlaps, or reads too fast. Re-run it whenever the script or the voice changes.
+
 ### 6. Storyboard
 Read `references/engine.md` (it also lists every sound) and look at `references/catalogue_1.jpg` to `catalogue_4.jpg` (every set, prop, pose and face). Write `PROJECT/story.js`: one entry per shot, each starting at a real time from `voice.json`, with the sound effects it needs (`sfx:`). Then:
 
 `python3 scripts/storyboard.py PROJECT`
 
-Fix every reported problem, then **open every board image and look at it**. Check each frame against the words under it: is this the thing being said? Is anyone cropped, hidden, facing the wrong way, too small, floating? Does a new face or pose appear whenever the emotion changes? Fix, re-run (`--shots 4,9-12` redraws some), look again. Only then send the board images and ask:
+Fix every reported problem, then **open every board image and look at it**. Check each frame against the words under it: is this the thing being said? Is anyone cropped, hidden, facing the wrong way, too small, floating? Does a new face or pose appear whenever the emotion changes? Also make the caption preview sheet: `python3 scripts/captions.py PROJECT --preview` (real engine frames with captions burned in, so the user approves the caption style on the actual picture). Fix, re-run (`--shots 4,9-12` redraws some), look again. Only then send the board images **and the caption preview** and ask:
 
-> Here is the storyboard. The red text shows the sound effects. Tell me the shot numbers you want changed, or say **approved** and I will render the video.
+> Here is the storyboard (red text = sound effects) and the caption preview. Tell me the shot numbers or the caption style you want changed, or say **approved** and I will render the video.
+
+**Direct it like a film, not a slideshow.** The main character is on screen in under half the shots. The rest are the world: wide establishing shots, environment and object inserts, phone/computer/game screens drawn as props, visual metaphors for abstract lines (a factory for a system, a slot machine for luck), over-the-shoulder shots for anything watched or played, and close-ups only for the emotional peaks. Every shot must show what the narration is saying at that moment; if a shot could sit under any sentence, cut it. Change size by two steps or angle by 25+ degrees between neighbours (see `references/style.md`).
+
+**The script decides the visuals - never the other way round.** Before writing story.js, run `python3 scripts/asset_manifest.py PROJECT`: for every sentence it identifies the visual elements the words need and searches the library first (engine props, this project's custom props, motion.js components, `art/` images). What the library lacks is created, in this order: a parametric painter recipe emitted into story.js with `--apply`, a motion-graphics component, or an AI-generated image whose prompt is written to `art/GENERATED_PROMPTS.md` (generate it into `art/`, then re-run the manifest). The result is a scene-by-scene `ASSET_MANIFEST.md` (REUSED / PROCEDURAL-CUSTOM / PROCEDURAL / PROCEDURAL-GENERATED / GENERATED / GENERATED-PENDING / MISSING). A MISSING element exits non-zero and must be fixed or reported with its fallback - never silently skipped, and never replaced with a stickman or a random background just because it is easier. See `references/engine.md`, "Autonomous assets" and "Motion graphics".
+
+**Use motion graphics where they tell it better than characters do** (`engine/motion.js`, loaded by the studio page as `window.MG`): money becoming a counter, growth or percentages becoming an animated chart, a revelation becoming kinetic type, a system failure becoming a glitching HUD, a journey becoming a timeline or map callouts. They are composited as ordinary props via `MG.storyProp(...)`, keep clear of the caption safe area, and are not forced into every scene.
 
 These are real frames of the film, so what they approve is what they get. Apply changes and show the changed shots again. **WAIT for approval.**
 
@@ -80,7 +90,7 @@ Tell the user roughly how long: about 5 minutes of rendering for each minute of 
 
 `python3 scripts/render.py PROJECT`
 
-It stops by itself before that limit and prints `PARTIAL`; run the same command again until it prints `DONE`. Finished shots are kept. Do not start it in the background and end your turn: it may be stopped. If you must pause, say which percentage is done and that "continue" resumes it.
+It stops by itself before that limit and prints `PARTIAL`; run the same command again until it prints `DONE`. Finished shots are kept. Captions are burned into the film by default (`--no-captions` turns them off, `--captions` forces them on even if `story.js` says off). Before rendering, the render runs `scripts/doctor.py --preflight` and stops on critical findings (major findings need `--approve-warnings`); after rendering it runs `scripts/qc.py` on the exported MP4. `scripts/timeline.py PROJECT` inspects shot/cue/SFX alignment against the audio, and `--retime` re-times shots to the spoken words when a new recording replaces an old one. The voice is the master clock: never stretch speech to fit pictures. Do not start it in the background and end your turn: it may be stopped. If you must pause, say which percentage is done and that "continue" resumes it.
 
 Then check the result: extract a contact sheet from `final.mp4` around the cuts and in the longest moves (`ffmpeg -vf fps=2,scale=480:-1,tile=5x6`), and look. If a shot is wrong, fix `story.js` and run again; only changed shots are rendered. Send `final.mp4`.
 
@@ -98,7 +108,8 @@ Ask which title and thumbnail they like, and offer a changed version. Also offer
 ## Rules that keep the look
 - Characters, sets and props come from this engine. Do not swap in stock pictures, emoji or another art style. If a story needs something new, draw it with the helpers (see `references/engine.md`, "New things").
 - Hold no shot longer than about 4 seconds without a new pose, face, camera move or cut.
-- No captions, pills, labels, counters or info cards on screen. A sign, a letter or a screen inside the scene may carry a few words.
+- **Captions are burned in** (steps 5-6): the narration transcribed in its own language, bold white on a dark pill, keywords in yellow, the current word underlined, at most two lines, inside the safe margins, never over a face or the thing being shown. Style and on/off live in `story.captions` (see `references/engine.md`). No other pills, labels, counters or info cards on screen; a sign, letter or screen inside the scene may carry a few words.
+- The hero appears in under half the shots (step 6). A film of one talking head is a slideshow, however good the lines are.
 - One idea per shot. Show it, do not decorate it.
 - The main characters may talk on camera when the narrator quotes them (`talk:true`); otherwise mouths stay closed.
 

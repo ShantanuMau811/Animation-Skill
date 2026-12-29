@@ -27,6 +27,9 @@ Patterns that keep working:
 - Mostly still or a slow push. Fast moves only on a joke or a shock. Shake for impacts, at most half a second.
 - Keep screen direction: someone walking right keeps walking right until we see them turn.
 - 16:9: put the face on a third, leave space where they look. 9:16: one or two people per shot, faces in the upper half, stack things in depth instead of side by side.
+- The hero is a visitor, not the wallpaper: on screen in under half the shots. Between their appearances, show the world the words describe: a place (wide), a thing (insert), a screen (drawn phone, laptop or game UI), or a metaphor a child can read at a glance (factory = system, slot machine = luck, doorway of light = choice). If a shot works under any narration, it works under none: cut it.
+- Screens and games are played over-the-shoulder (`size:'ots'`), never as a floating phone beside a talking head.
+- Endings land on one strong held image (the hero stepping into the light, the door, the revealed thing): slow push, then fade. No hard cut to black mid-gesture.
 
 ## Acting
 - The resting face is half-lidded and unimpressed (`flat`, `smirk`). That is the joke of the series: calm face, absurd event. Save the big round eyes (`shock`, `puppy`, `scared`) for real peaks.
@@ -38,3 +41,6 @@ Patterns that keep working:
 
 ## Sound
 The voice leads. Effects are dry, short and a little late-comic: the joke lands on the picture, the sound confirms it. Silence before a reveal is stronger than any noise.
+
+## Captions
+Burned in, always (style keys in `references/engine.md`). Bold modern type, white on a dark rounded pill, thin dark outline, soft shadow; spoken keywords in yellow; the word being spoken underlined and lifted a touch. Two lines at most, centred low in the safe area (above the film bar in 9:16), never covering a face or the prop the shot is about. Captions transcribe the narration **in its own language**: Hinglish stays Hinglish, spelled as it sounds; do not translate or tidy it into English. Preview them on real frames (`captions.py --preview`) before rendering, and let the user veto the style. Sync is audio-first: a cue starts at its first spoken word, ends with its last word, and never sits stale across a long pause (`sync_report.json` proves it per project).

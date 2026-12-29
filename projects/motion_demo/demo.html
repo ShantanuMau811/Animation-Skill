@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Motion Graphics Engine - Demo</title>
+<style>
+  @font-face{font-family:'Lilita One';src:url(/vendor/LilitaOne.woff2) format('woff2')}
+  html,body{margin:0;background:#05060e;height:100%;overflow:hidden}
+  canvas{display:block;margin:0 auto}
+</style></head>
+<body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<script src="/engine/motion.js"></script>
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const MG = window.MG;
+
+/* 10-second mandatory demonstration sequence, built entirely from engine components.
+   Layers: animated bg -> kinetic headline -> wipe -> money counter (+burst)
+   -> wipe -> chart draw-on + HUD -> bars transition -> glitch screen + ring gauge
+   + callout -> flash -> end card. Playbar shows SFX timing markers. */
+const markers = [
+  { t: 0.10, label: 'IN',           sfx: 'water-drop',  gain: 0.5, dur: 0.3 },
+  { t: 2.60, label: 'COUNTER',      sfx: 'water-drop',  gain: 0.5, dur: 0.3 },
+  { t: 4.60, label: 'PEAK',         sfx: 'alarm-bell',  gain: 0.5, dur: 1.0 },
+  { t: 5.20, label: 'CHART',        sfx: 'typing',      gain: 0.35, dur: 1.6 },
+  { t: 7.60, label: 'GLITCH',       sfx: 'splash',      gain: 0.7, dur: 0.8 },
+  { t: 8.30, label: 'HUD LOCK',     sfx: 'water-drop',  gain: 0.5, dur: 0.3 },
+  { t: 9.20, label: 'TRANSITION',   sfx: 'alarm-bell',  gain: 0.45, dur: 1.2 },
+  { t: 9.55, label: 'END CARD',     sfx: 'water-drop',  gain: 0.5, dur: 0.3 }
+];
+
+const scene = MG.createScene({ duration: 10, markers });
+
+// animated background throughout
+scene.add({ comp: 'bg', at: 0, dur: 10, cols: ['#1b1f4d', '#070812'], blobCols: ['43,90,200', '124,58,237', '57,217,138'], rays: true, seed: 7 });
+scene.add({ comp: 'particles', at: 0, dur: 10, mode: 'drift', count: 70, size: .005, seed: 11, alpha: .7 });
+
+// A - kinetic headline
+scene.add({ comp: 'kinetic', at: 0.15, dur: 2.3, x: .5, y: .46, size: .115,
+  lines: [ { text: 'THE SYSTEM', size: .115 }, { text: 'NEVER SLEEPS', size: .115, hi: ['SLEEPS'] } ] });
+scene.add({ comp: 'transition', type: 'wipe', at: 2.45, dur: .4, barColor: '#39d98a' });
+
+// B - money counter + milestone burst
+scene.add({ comp: 'counter', at: 2.6, dur: 2.6, x: .5, y: .44, from: 0, to: 48250, tdur: 2.1,
+  prefix: '$', size: .17, label: 'FICTIONAL WINNINGS', sub: 'DEMO DATA - NOT A REAL BALANCE', ease: 'outCubic' });
+scene.add({ comp: 'particles', mode: 'burst', at: 4.55, dur: 1.5, burstAt: 0, count: 90, x: .5, y: .44, size: .007, seed: 23, life: 1.4 });
+scene.add({ comp: 'transition', type: 'wipe', at: 5.05, dur: .4, barColor: '#ffd94a' });
+
+// C - chart draw-on inside a HUD frame
+scene.add({ comp: 'chart', at: 5.2, dur: 2.3, x: .13, y: .2, w: .74, h: .52,
+  data: [0.16, 0.28, 0.24, 0.42, 0.38, 0.55, 0.66, 0.78, 0.9, 1.0],
+  title: 'PORTFOLIO GROWTH', yLabels: ['100%', '75%', '50%', '25%', '0%'],
+  endLabel: '$48,250', color: '#39d98a' });
+scene.add({ comp: 'hud', at: 5.5, dur: 2.1, rings: false, bars: false,
+  readouts: [ { label: 'FEED', fn: R => 'CH-' + Math.floor(R() * 90 + 10) },
+              { label: 'SIG', fn: R => (96 + Math.floor(R() * 4)) + '%' } ] });
+scene.add({ comp: 'transition', type: 'bars', at: 7.45, dur: .45 });
+
+// D - glitch screen + anomaly gauge + callout lock
+scene.add({ comp: 'glitchScreen', at: 7.6, dur: 1.7, x: .07, y: .18, w: .46, h: .58,
+  content: MG.screenContent, seed: 9 });
+scene.add({ comp: 'ringGauge', at: 7.9, dur: 1.3, x: .79, y: .42, r: .17, value: .87, label: 'ANOMALY SCORE' });
+scene.add({ comp: 'callout', at: 8.3, dur: 1.0, x: .79, y: .14, tx: .79, ty: .24, text: '87% ANOMALY', color: '#e34a3c', size: .032 });
+scene.add({ comp: 'hud', at: 7.7, dur: 1.6, rings: false, bars: true, barsX: .06, barsY: .82,
+  readouts: [ { label: 'SYS', fn: R => 'OK-' + Math.floor(R() * 90 + 10) } ] });
+scene.add({ comp: 'transition', type: 'flash', at: 9.2, dur: .5 });
+
+// E - end card
+scene.add({ comp: 'kinetic', at: 9.28, dur: .72, x: .5, y: .44, size: .095, wordDur: .3, lineDelay: 0,
+  lines: [ { text: 'MOTION ENGINE', size: .095, at: 0 }, { text: 'ONLINE', size: .095, at: .3, hi: ['ONLINE'] } ] });
+
+// playbar with SFX markers (custom layer calling the exported helper)
+scene.add({ comp: (c, lt, W, H) => MG.playbar(c, lt, W, H, { duration: 10, labels: true, y: .945 }, markers), at: 0, dur: 10 });
+
+window.__duration = 10;
+window.__markers = markers;
+window.__frame = function (t) {
+  t = Math.max(0, Math.min(10, t));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  scene.render(ctx, t, 1280, 720);
+  return true;
+};
+window.__frame(0);
+</script>
+</body></html>

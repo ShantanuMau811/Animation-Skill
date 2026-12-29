@@ -69,7 +69,12 @@ else: # match sentence ends to real pauses (dynamic programming on speech time)
         for s,q in zip(sents,cum): b=start+(end-start)*q;out.append([a,b,s]);a=b
     how='sentence lengths matched to the pauses (no speech model here)'
 rate=len(txt.split())/max(1,(end-start))*60
-json.dump({'length':round(L,3),'speech':[round(start,2),round(end,2)],'method':how,'pauses':[[round(a,2),round(b,2)] for a,b in P],'sentences':[[round(a,2),round(b,2),s] for a,b,s in out],'words':words,'env':[round(float(v),2) for v in env]},open(f'{proj}/voice.json','w'),ensure_ascii=False)
+est=[]
+for a,b,s in out:
+    ws=re.findall(r"[^\W_]+(?:'[^\W_]+)?",s);wt=[syl(w) for w in ws];tt=sum(wt) or 1;ac=0
+    for w,x in zip(ws,wt):
+        est.append([round(a+(b-a)*ac/tt,2),round(a+(b-a)*(ac+x)/tt,2),w]);ac+=x
+json.dump({'length':round(L,3),'speech':[round(start,2),round(end,2)],'method':how,'pauses':[[round(a,2),round(b,2)] for a,b in P],'sentences':[[round(a,2),round(b,2),s] for a,b,s in out],'words':words,'words_est':est,'env':[round(float(v),2) for v in env]},open(f'{proj}/voice.json','w'),ensure_ascii=False)
 os.remove(f'{proj}/.v16.wav')
 print(f'length {L:.2f}s  speech {start:.2f}-{end:.2f}s  {len(P)} pauses  {rate:.0f} words/min\nalignment: {how}')
 if not 95<rate<230: print('WARNING: that speaking rate is unusual - check that the recording matches script.txt')

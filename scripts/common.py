@@ -24,7 +24,7 @@ def chrome():
         if m: return m[-1]
     return None
 @contextlib.contextmanager
-def studio(project):
+def studio(project,query=''):
     try: from playwright.sync_api import sync_playwright
     except ImportError:
         subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright'],check=True)
@@ -36,7 +36,7 @@ def studio(project):
         b=p.chromium.launch(executable_path=exe,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'])
         g=b.new_page(viewport={'width':1280,'height':720});g.set_default_timeout(180000)
         g.on('pageerror',lambda e:errs.append(str(e)));g.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
-        g.goto(f'http://127.0.0.1:{s.server_port}/engine/index.html')
+        g.goto(f'http://127.0.0.1:{s.server_port}/engine/index.html'+(f'?{query}' if query else ''))
         for _ in range(600):
             if g.title()=='ready': break
             if any('Error' in e for e in errs): raise SystemExit('ENGINE ERROR\n'+'\n'.join(errs))

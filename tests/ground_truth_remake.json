@@ -1,0 +1,166 @@
+{
+ "provenance": "Waveform-inspection annotation (2026-12-29, production audit): boundaries read from audiocore VAD segments, pause edges and envelope-nuclei printout for projects/alex-game-remake/voice.wav - NOT listening-based, NOT aligner output. Sentence indices refer to voice.json 'sentences'. Expected analyst uncertainty ~±60ms per boundary. S14 added 2026-12-29 (audit): onset-only annotation as documented in its note; null bound = not annotated, skipped by test_8.",
+ "sentences": {
+  "1": {
+   "text": "Phir wahi stickman?",
+   "words": [
+    "Phir",
+    "wahi",
+    "stickman"
+   ],
+   "bounds": [
+    [
+     1.02,
+     1.26
+    ],
+    [
+     1.26,
+     1.5
+    ],
+    [
+     1.5,
+     1.95
+    ]
+   ]
+  },
+  "2": {
+   "text": "Phir wahi aansu?",
+   "words": [
+    "Phir",
+    "wahi",
+    "aansu"
+   ],
+   "bounds": [
+    [
+     2.33,
+     2.55
+    ],
+    [
+     2.55,
+     2.69
+    ],
+    [
+     2.69,
+     3.09
+    ]
+   ]
+  },
+  "12": {
+   "text": "bas zara sa chook gaya.",
+   "words": [
+    "bas",
+    "zara",
+    "sa",
+    "chook",
+    "gaya"
+   ],
+   "bounds": [
+    [
+     14.94,
+     15.12
+    ],
+    [
+     15.12,
+     15.3
+    ],
+    [
+     15.39,
+     15.55
+    ],
+    [
+     15.55,
+     15.76
+    ],
+    [
+     15.76,
+     16.1
+    ]
+   ]
+  },
+  "33": {
+   "text": "Welcome to the other side of the screen.",
+   "words": [
+    "Welcome",
+    "to",
+    "the",
+    "other",
+    "side",
+    "of",
+    "the",
+    "screen"
+   ],
+   "bounds": [
+    [
+     47.99,
+     48.23
+    ],
+    [
+     48.33,
+     48.46
+    ],
+    [
+     48.46,
+     48.56
+    ],
+    [
+     48.56,
+     48.79
+    ],
+    [
+     48.79,
+     48.94
+    ],
+    [
+     48.94,
+     49.03
+    ],
+    [
+     49.03,
+     49.12
+    ],
+    [
+     49.12,
+     49.47
+    ]
+   ]
+  },
+  "14": {
+   "text": "Uske dimaag mein ek sawaal aaya...",
+   "words": [
+    "Uske",
+    "dimaag",
+    "mein",
+    "ek",
+    "sawaal",
+    "aaya"
+   ],
+   "bounds": [
+    [
+     17.99,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   "note": "Only 'Uske' onset annotated: VAD segment start at pause end (pause 17.59-17.99, segment 17.99-19.44). Internal bounds not annotatable from waveform inspection (fast continuous speech, 2 envelope nuclei for 9 syllables). voice.json span for S14 is degenerate (17.83-17.84, 0.01s); correct only via repair_spans - this bound guards that path."
+  }
+ }
+}

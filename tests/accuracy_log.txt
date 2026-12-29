@@ -1,0 +1,3 @@
+fast (base 0.07s/syllable): words=8 MAE=30ms p95=46ms max=62ms within120ms=100% mean_conf=0.82
+slow (base 0.38s/syllable): words=12 MAE=112ms p95=220ms max=276ms within120ms=58% mean_conf=0.82
+ACCURACY VERDICT: PASS
