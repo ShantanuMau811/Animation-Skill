@@ -24,7 +24,7 @@ jobs:
       - name: Install Python deps
         run: pip install -q numpy Pillow
       - name: Python suites (sync + toolchain)
-        run: python -m unittest tests.test_sync tests.toolchain_test -v
+        run: python -m unittest tests.test_sync tests.toolchain_test tests.assets100_test -v
       - name: Motion engine tests (Node)
         run: node tests/motion_test.js
       - name: Toolchain doctor
