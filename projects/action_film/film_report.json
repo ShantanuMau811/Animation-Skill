@@ -1,0 +1,54 @@
+{
+ "total_s": 32,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0,
+   "dur": 4,
+   "text": "Package mil gaya \u2014 ab rukna nahi hai!"
+  },
+  {
+   "i": 1,
+   "start": 4,
+   "dur": 4,
+   "text": "Peeche villain aa gaya!"
+  },
+  {
+   "i": 2,
+   "start": 8,
+   "dur": 4,
+   "text": "Villain crates par phisla!"
+  },
+  {
+   "i": 3,
+   "start": 12,
+   "dur": 4,
+   "text": "Bheed ke beech se hero nikal gaya!"
+  },
+  {
+   "i": 4,
+   "start": 16,
+   "dur": 4,
+   "text": "Chhalang! Rukna mana hai."
+  },
+  {
+   "i": 5,
+   "start": 20,
+   "dur": 4,
+   "text": "Hero chhup gaya... villain dhoond raha hai."
+  },
+  {
+   "i": 6,
+   "start": 24,
+   "dur": 4,
+   "text": "Aakhri stretch \u2014 taxi tak pahunchna hai!"
+  },
+  {
+   "i": 7,
+   "start": 28,
+   "dur": 4,
+   "text": "Delivery complete! Mission success."
+  }
+ ],
+ "bed_bpm": 120
+}
