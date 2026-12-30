@@ -1,0 +1,296 @@
+{
+ "project": "projects/crypluv_stake_hook",
+ "audio_length": 83.148,
+ "shots": 28,
+ "sentences": 18,
+ "cues": 59,
+ "problems": [
+  {
+   "shot": 5,
+   "sev": "Info",
+   "type": "SFX_IN_PAUSE",
+   "detail": "door-open at 10.48s lands in a voice pause (9.93-10.49)"
+  },
+  {
+   "shot": 23,
+   "sev": "Info",
+   "type": "SFX_IN_PAUSE",
+   "detail": "alarm-bell at 63.46s lands in a voice pause (63.22-63.47)"
+  },
+  {
+   "shot": 27,
+   "sev": "Info",
+   "type": "SFX_IN_PAUSE",
+   "detail": "applause at 77.51s lands in a voice pause (76.96-77.53)"
+  },
+  {
+   "shot": null,
+   "sev": "Info",
+   "type": "CUE_CROSSES_CUT",
+   "detail": "27 caption cue(s) span a shot boundary (usually fine; check readability)"
+  }
+ ],
+ "rows": [
+  {
+   "shot": 1,
+   "t": 0.08,
+   "vo": "Casino aur betting mein bahut paisa gawa diya bhai?",
+   "sentence_start": 0.08,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.20",
+    "alarm-beep@1.90"
+   ]
+  },
+  {
+   "shot": 2,
+   "t": 3.04,
+   "vo": "Kabhi jeetne ki khushi, toh kabhi loss ka dard…",
+   "sentence_start": 3.04,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 3,
+   "t": 6.31,
+   "vo": "aur end mein account phir zero?",
+   "sentence_start": 6.31,
+   "drift": 0.0,
+   "sfx": [
+    "alarm-beep@0.15"
+   ]
+  },
+  {
+   "shot": 4,
+   "t": 8.55,
+   "vo": "Toh bhai, ek minute ruk!",
+   "sentence_start": 8.55,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 5,
+   "t": 10.48,
+   "vo": "Ab kuch alag karne ka time hai.",
+   "sentence_start": 10.48,
+   "drift": 0.0,
+   "sfx": [
+    "door-open@0.00"
+   ]
+  },
+  {
+   "shot": 6,
+   "t": 12.79,
+   "vo": "Dekho, Instagram par har taraf wahi animation reels,",
+   "sentence_start": 12.79,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.25"
+   ]
+  },
+  {
+   "shot": 7,
+   "t": 16.43,
+   "vo": "wahi fictional kahaniyan",
+   "sentence_start": 16.43,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 8,
+   "t": 18.03,
+   "vo": "aur wahi follow karne ki bheekh!",
+   "sentence_start": 18.03,
+   "drift": 0.0,
+   "sfx": [
+    "alarm-bell@0.25"
+   ]
+  },
+  {
+   "shot": 9,
+   "t": 20.55,
+   "vo": "Lekin humne socha, bhai jab sab ek hi kaam kar rahe hain,",
+   "sentence_start": 20.55,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.30"
+   ]
+  },
+  {
+   "shot": 10,
+   "t": 22.79,
+   "vo": "toh hum kuch alag kyun na karein?",
+   "sentence_start": 22.787,
+   "drift": 0.003,
+   "sfx": [
+    "door-open@0.00"
+   ]
+  },
+  {
+   "shot": 11,
+   "t": 24.13,
+   "vo": "Ye page humne na kahaniyan sunane ke liye banaya hai,",
+   "sentence_start": 24.13,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 12,
+   "t": 27.76,
+   "vo": "na kisi se paise maangne ke liye.",
+   "sentence_start": 27.761,
+   "drift": -0.001,
+   "sfx": []
+  },
+  {
+   "shot": 13,
+   "t": 30.82,
+   "vo": "Humara motive hai ek aisi community banana",
+   "sentence_start": 30.82,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 14,
+   "t": 33.95,
+   "vo": "jahan hum sab crypto, rewards, online offers",
+   "sentence_start": 33.952,
+   "drift": -0.002,
+   "sfx": [
+    "typing@0.30"
+   ]
+  },
+  {
+   "shot": 15,
+   "t": 36.99,
+   "vo": "aur useful opportunities ki information ek doosre ke saath s",
+   "sentence_start": 36.988,
+   "drift": 0.002,
+   "sfx": []
+  },
+  {
+   "shot": 16,
+   "t": 42.14,
+   "vo": "Jo information ek bande tak pahunchti hai,",
+   "sentence_start": 42.14,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.20"
+   ]
+  },
+  {
+   "shot": 17,
+   "t": 44.92,
+   "vo": "woh hazaaron bhaiyon tak bhi pahunchni chahiye!",
+   "sentence_start": 44.918,
+   "drift": 0.002,
+   "sfx": [
+    "applause@0.00"
+   ]
+  },
+  {
+   "shot": 18,
+   "t": 47.2,
+   "vo": "Aur bhai, shuruaat bhi ek interesting update ke saath hone w",
+   "sentence_start": 47.2,
+   "drift": 0.0,
+   "sfx": [
+    "alarm-bell@0.00"
+   ]
+  },
+  {
+   "shot": 19,
+   "t": 51.35,
+   "vo": "Ek crypto wallet users ke liye special bonus offer ki inform",
+   "sentence_start": 51.35,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 20,
+   "t": 54.83,
+   "vo": "jisme advertised rewards 100 se 500 dollars tak hain.",
+   "sentence_start": 54.828,
+   "drift": 0.002,
+   "sfx": [
+    "alarm-bell@0.20"
+   ]
+  },
+  {
+   "shot": 21,
+   "t": 57.67,
+   "vo": "Iski complete details, eligibility aur conditions par",
+   "sentence_start": 57.67,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.25"
+   ]
+  },
+  {
+   "shot": 22,
+   "t": 61.48,
+   "vo": "humari next Reel abhi processing mein hai.",
+   "sentence_start": 61.48,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.10"
+   ]
+  },
+  {
+   "shot": 23,
+   "t": 63.46,
+   "vo": "Agar tumhe iska update sabse pehle chahiye, toh page follow ",
+   "sentence_start": 63.46,
+   "drift": 0.0,
+   "sfx": [
+    "alarm-bell@0.00"
+   ]
+  },
+  {
+   "shot": 24,
+   "t": 68.4,
+   "vo": "Bio mein available information bhi check kar sakte ho.",
+   "sentence_start": 68.4,
+   "drift": 0.0,
+   "sfx": [
+    "typing@0.20"
+   ]
+  },
+  {
+   "shot": 25,
+   "t": 72.47,
+   "vo": "Aur haan bhai, yahan fake promises nahi,",
+   "sentence_start": 72.47,
+   "drift": 0.0,
+   "sfx": []
+  },
+  {
+   "shot": 26,
+   "t": 75.07,
+   "vo": "sirf verified information share karenge.",
+   "sentence_start": 75.07,
+   "drift": 0.0,
+   "sfx": [
+    "alarm-bell@0.15"
+   ]
+  },
+  {
+   "shot": 27,
+   "t": 77.51,
+   "vo": "Ab dekhte hain, kitne bhai milkar is community ko bada banat",
+   "sentence_start": 77.51,
+   "drift": 0.0,
+   "sfx": [
+    "applause@0.00"
+   ]
+  },
+  {
+   "shot": 28,
+   "t": 81.88,
+   "vo": "Milte hain aaj raat.",
+   "sentence_start": 81.88,
+   "drift": 0.0,
+   "sfx": []
+  }
+ ]
+}

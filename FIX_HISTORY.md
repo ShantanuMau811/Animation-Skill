@@ -47,26 +47,6 @@ Applied fixes with verification. Newest last. (doctor.py appends its safe repair
 - `ERROR_LOG.md`, `FIX_HISTORY.md`, `TEST_REPORT.md`, `AUDIO_SYNC_REPORT.md` created
   with real run outputs.
 
-## 2026-12-29 16:57 - /tmp/syncproj_evq5r92h/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165722); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 16:57 - /tmp/syncproj_dhtkd41q/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165738); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 16:59 - /tmp/syncproj_xm6xr58f/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165934); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 16:59 - /tmp/syncproj_57eq93vx/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165935); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
 ## 2026-12-29 - Production audit: confidence, tiers, backup safety, MP4 QC
 - `scripts/audiocore.py`: per-word `conf` (method base pause .92 / env .82 /
   linear .68; VAD-fraction penalties; syllable-rate penalty recalibrated to
@@ -91,16 +71,6 @@ Verified by re-running doctor.py checks.
   pending listen-check) / 40 Minor; doctor preflight exit 3 by design; qc PASS incl.
   extracted-track checks. Full breakdown: PRODUCTION_AUDIT.md.
 
-## 2026-12-29 17:35 - /tmp/syncproj_rd3kx6xl/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173554); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 17:35 - /tmp/syncproj_1o6us3_0/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173555); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
 ## 2026-12-29 - doctor shot-split gate fix + crypluv_vip_ban_story production
 - `scripts/doctor.py`: SHOT_COUNT_MISMATCH (shots != sentences) downgrades
   Major -> Minor when a CURRENT timeline_report.json (matching shot/sentence
@@ -115,16 +85,6 @@ Verified by re-running doctor.py checks.
   track QA and mux lag +0.00s; MP4 frames viewed (counting balance verified);
   2 thumbnails. Detail: project QA_REPORT.md.
 
-## 2026-12-29 19:19 - /tmp/syncproj_n36b5h_5/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 19:19 - /tmp/syncproj_zlvu15z2/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
 ## Autonomous assets + Motion Graphics Engine (2026-12-29)
 - engine/motion.js: easings/keyframes/seeded rng + 12 components (kinetic, counter,
   chart, HUD, particles, glitch screen, infographic, ring gauge, callout, transitions,
@@ -138,16 +98,6 @@ Verified by re-running doctor.py checks.
 - projects/asset_test_unfamiliar: deep-sea vent colony from wholly unfamiliar subjects
   (6 generated props + AI backdrop art/deepsea.jpg + motion particles), board verified.
 - tests/motion_test.js: 9 Node unit tests. Regression: python suite 10/10 OK.
-
-## 2026-12-29 19:37 - /tmp/syncproj_rxyncbyf/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193716); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 19:37 - /tmp/syncproj_73slv5xq/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193717); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
 
 ## Professional toolchain integration (Remotion/FFmpeg/Whisper/Earshot/Openverse/Shotcraft)
 - scripts/media_ffmpeg.py (binary discovery incl. wheel fallback, probe incl.
@@ -164,3 +114,47 @@ Verified by re-running doctor.py checks.
 - projects/toolchain_test_crypluv: 19.5s proof film (Remotion title -> Crypluv studio
   segment w/ supplied VO excerpt + audiocore captions -> Remotion stats card), QC'd.
 - tests/toolchain_test.py: 6 offline tests. Regression: test_sync 10/10 + motion 9/9.
+
+## ASSETS100 - 100 new engine props (engine/props.js ASSETS100 block)
+- 25 food/drink/fruit, 13 plants, 12 animals, 16 home/leisure, 16 tools/school,
+  10 fantasy/magic, 8 tech/signs - all drawn with rig helpers (oval/box/line/
+  poly/at), palette-aware via c:, matching the built-in cel style.
+- Registered in asset_manifest ENGINE_PROPS + 100 lexicon reuse entries
+  (sentences mentioning them now classify REUSED); catalogued in
+  docs/ASSETS100.md; engine.md updated.
+- QA: browser contact sheet of all 100 (projects/assets100_test/), painter
+  errors zero; fixed 37 nested line() arrays found by the sheet (TOOL-009).
+- tests/assets100_test.py (100 unique, no built-in clashes, manifest/docs
+  registration) added to CI.
+
+
+
+## SCENES100 - backgrounds, home, car & scene library (100 assets)
+- 56 new SETS in engine/world.js (30 outdoor backgrounds, 9 home exteriors,
+  9 transport scenes, 8 place scenes), 28 new ROOMS presets (16 home +
+  12 public interiors) and 16 vehicle PROPS in engine/props.js
+  (taxi, policeCar, sportsCar, convertible, pickupTruck, ambulance, fireTruck,
+  deliveryTruck, motorcycle w/ rider, trainEngine, tram, rowboat, sailboat,
+  airplane, helicopter, hotAirBalloon - palette `c:` and `moving` aware).
+  All engine-native: set:'beach', set:{name:'room.cafe',board:'MENU'},
+  {name:'taxi',at:[x,z],moving:true}.
+- Registered in asset_manifest (ENGINE_PROPS 179->279, +100 lexicon reuse
+  entries); catalogued in docs/SCENES100.md; references/engine.md updated.
+- QA: browser thumbnails of all 84 sets/rooms + vehicle contact sheet
+  (projects/scenes100_test/, zero builder/painter errors) and a 9-shot
+  integration film through play.js (check() clean, sfxPlan auto-beds/floors
+  work on the new sets). QA-round fixes: mesa frustums for desert/canyon,
+  streaked waterfall falls, coastCliff headland-over-sea layering, volcano
+  lava-flow placement, island scale, sign-panel material bug and HOLDS-only
+  prop references (TOOL-010), counter-top props scaled to clear counters.
+- tests/scenes100_test.py added to CI (exact counts, no clashes with existing
+  SETS/ROOMS/PROPS, manifest/docs registration, referenced-props audit).
+
+## Crypluv Stake hook reel production (projects/crypluv_stake_hook/)
+- New 83s cinematic Crypluv short from the supplied Hinglish script; opening
+  betting phone uses the user-supplied Stake logo (art/stake_logo.png) drawn
+  onto the phone screen. 28 shots retimed to the uploaded VO (timeline.py
+  --retime, 0 major drift), captions QA 0 critical/major (7 minor
+  read-too-fast on fast stretches), final.mp4 1080x1920 qc.py PASS
+  (mux lag +0.00s). Two visual QA passes fixed hood-overlay scale mismatch
+  on scaled-down actors and prop/card occlusions.

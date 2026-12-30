@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#888">
+<canvas id=o width=2480 height=1760></canvas>
+<script type=module>
+import{setCtx,at}from'/engine/rig.js';
+import{PROPS}from'/engine/props.js';
+const cv=document.getElementById('o'),c=cv.getContext('2d');setCtx(c);
+const NAMES=["taxi", "policeCar", "sportsCar", "convertible", "pickupTruck", "ambulance", "fireTruck", "deliveryTruck", "motorcycle", "trainEngine", "tram", "rowboat", "sailboat", "airplane", "helicopter", "hotAirBalloon"];
+window.__errors=[];
+c.fillStyle='#f6e8c8';c.fillRect(0,0,2480,1760);
+c.strokeStyle='rgba(60,50,90,.25)';c.lineWidth=2;
+for(let i=0;i<=4;i++){c.beginPath();c.moveTo(i*620,0);c.lineTo(i*620,1760);c.stroke();c.beginPath();c.moveTo(0,i*440);c.lineTo(2480,i*440);c.stroke();}
+NAMES.forEach((n,i)=>{const x=(i%4)*620+310,y=Math.floor(i/4)*440+330;
+ const oo=n=='motorcycle'?{rider:'hero',moving:false}:{moving:false};
+ try{at(x,y,0,()=>PROPS[n](oo,0.7),.42);}catch(e){window.__errors.push(n+': '+e.message);}
+ c.fillStyle='#2c125c';c.font='bold 26px Arial';c.textAlign='center';c.fillText(n,x,y+52);});
+window.__done=true;
+</script>

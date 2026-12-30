@@ -242,7 +242,11 @@ class TestAudioAlignment(unittest.TestCase):
         gt = json.load(open(os.path.join(here, 'ground_truth_remake.json')))
         proj = os.path.join(ROOT, 'projects', 'alex-game-remake')
         v = json.load(open(os.path.join(proj, 'voice.json')))
-        words, stats, am = audiocore.align_project(None, audiocore.repair_spans(v['sentences']), os.path.join(proj, 'voice.wav'))
+        wav = os.path.join(proj, 'voice.wav')
+        if not os.path.exists(wav):  # voice.wav is gitignored; decode from the tracked mp3
+            mp3 = os.path.join(proj, 'voice.mp3')
+            subprocess.run([shutil.which('ffmpeg'), '-y', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', '22050', wav], check=True)
+        words, stats, am = audiocore.align_project(None, audiocore.repair_spans(v['sentences']), wav)
         errs = []
         for sidx, spec in gt['sentences'].items():
             got = [w for w in words if w[3] == int(sidx)]

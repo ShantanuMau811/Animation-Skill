@@ -1,0 +1,102 @@
+{
+ "fps": 25,
+ "beat_len_s": 0.604,
+ "audio": {
+  "tempo_bpm": 99.38,
+  "duration_s": 35.6,
+  "beats": 58,
+  "source": "/home/user/Animation-Skill/projects/module_tests/upgrade_pipeline/bed.wav"
+ },
+ "total_s": 33.92,
+ "shots": [
+  {
+   "i": 0,
+   "text": "Account phir zero ho gaya, ek minute ruk ja.",
+   "start": 0.0,
+   "dur": 4.24,
+   "grade": null,
+   "route": "2d",
+   "recipe": "ots-screen",
+   "adapter": "engine/play.js",
+   "frames": 106
+  },
+  {
+   "i": 1,
+   "text": "Bonus reward shuru hota hai $100 se, maximum $500 tak.",
+   "start": 4.24,
+   "dur": 4.24,
+   "grade": null,
+   "route": "mg",
+   "recipe": "counter-burst",
+   "adapter": "shotcraft recipe via engine/motion.js",
+   "frames": 106
+  },
+  {
+   "i": 2,
+   "text": "Dekho balance ka chart kaise girta hai, win se loss tak.",
+   "start": 8.48,
+   "dur": 4.24,
+   "grade": null,
+   "route": "manim",
+   "recipe": "manim-finance-chart",
+   "adapter": "manim_tools.render_finance",
+   "frames": 106
+  },
+  {
+   "i": 3,
+   "text": "Phir wahi same reels, same stories, follow ki bheekh.",
+   "start": 12.72,
+   "dur": 4.24,
+   "grade": null,
+   "route": "mg",
+   "recipe": "vertical-word-roll",
+   "adapter": "shotcraft recipe via engine/motion.js",
+   "frames": 106
+  },
+  {
+   "i": 4,
+   "text": "Phone pe account khula, screen pe zero dikha.",
+   "start": 16.96,
+   "dur": 4.24,
+   "grade": "hud_keynote",
+   "route": "2d",
+   "recipe": "ots-screen",
+   "adapter": "engine/play.js",
+   "frames": 106
+  },
+  {
+   "i": 5,
+   "text": "Gaon ki sadak pe shaam dhal rahi thi, aasmaan laal tha.",
+   "start": 21.2,
+   "dur": 4.24,
+   "grade": null,
+   "route": "3d",
+   "recipe": "wide-establishing",
+   "adapter": "engine/world.js sets",
+   "frames": 106
+  },
+  {
+   "i": 6,
+   "text": "Game me coin gira, level up ho gaya bhai.",
+   "start": 25.44,
+   "dur": 4.24,
+   "grade": "crt_broadcast",
+   "route": "pixel",
+   "recipe": "pixel-coin",
+   "adapter": "pixel_fx_tools.render",
+   "kind": "coin",
+   "frames": 106
+  },
+  {
+   "i": 7,
+   "text": "Dheere dheere camera uske chehre ke paas gaya.",
+   "start": 29.68,
+   "dur": 4.24,
+   "grade": null,
+   "route": "2d",
+   "recipe": "push-in",
+   "adapter": "engine/play.js",
+   "frames": 106
+  }
+ ]
+}

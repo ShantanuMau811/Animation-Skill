@@ -78,26 +78,6 @@ new entries automatically when it applies safe repairs.)
 - Fix: same-file changes are now applied serially in one atomic script with count
   assertions. All lost doc content was restored and verified by grep.
 
-## 2026-12-29 16:57 - /tmp/syncproj_evq5r92h/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165722); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 16:57 - /tmp/syncproj_dhtkd41q/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165738); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 16:59 - /tmp/syncproj_xm6xr58f/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165934); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 16:59 - /tmp/syncproj_57eq93vx/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-165935); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
 ## DATA-002 - degenerate sentence span in voice.json (S14, 0.01s) - audit find, guarded
 - Detected: 2026-12-29 production audit. Remake voice.json S14 ('Uske dimaag mein ek
   sawaal aaya...') has span 17.83-17.84s (0.01s for 6 words). `audiocore.align_project`
@@ -122,16 +102,6 @@ Verified by re-running doctor.py checks.
   own window; flagged for human listen-check, not silently passed. See
   PRODUCTION_AUDIT.md (Open items).
 
-## 2026-12-29 17:35 - /tmp/syncproj_rd3kx6xl/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173554); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 17:35 - /tmp/syncproj_1o6us3_0/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-173555); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
 ## TOOL-002 - timeline cascade from a vo-stream edit (caught pre-render)
 - Detected: on crypluv_vip_ban_story, timeline.py reported 25 Major SHOT_DRIFT
   (+2s..+4s) after a cosmetic edit shortened shot 5's `vo` label. Invariant:
@@ -144,16 +114,6 @@ Verified by re-running doctor.py checks.
   balance counter (balcard) assumed shot-local and sat at max from frame 1;
   verified in rendered MP4 frames ($5,000 at shot start), fixed with an
   `o.from` film-time offset, re-rendered, re-verified ($515 -> $2,795 -> $5,000).
-
-## 2026-12-29 19:19 - /tmp/syncproj_n36b5h_5/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 19:19 - /tmp/syncproj_zlvu15z2/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-191912); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
 
 ## TOOL-003 - asset recipe emission broke story.js syntax (asset_manifest --apply)
 `asset_manifest.py --apply` first emitted recipe painters without separators between
@@ -170,16 +130,6 @@ SwiftShader libs were extracted to a subfolder; @sparticuz/chromium expects them
 the system tmpdir next to the binary (/tmp/libEGL.so etc.) with LD_LIBRARY_PATH=/tmp/al2023/lib.
 Restoring that layout (and PATH containing /tmp so common.py finds `chromium`) fixed WebGL.
 
-## 2026-12-29 19:37 - /tmp/syncproj_rxyncbyf/p7
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193716); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
-## 2026-12-29 19:37 - /tmp/syncproj_73slv5xq/p9
-Detected: CAPTIONS_ESTIMATED(Major); LENGTH_MISMATCH(Major)
-Applied: story.js length set to 3.37 (backup story.js.bak-doctor-20261229-193717); captions regenerated from audio (captions.py)
-Verified by re-running doctor.py checks.
-
 ## TOOL-006 - concat demuxer collapsed a segment to its last frame (toolchain assembly)
 FFmpeg concat demuxer across MP4s with different timebases (Remotion compositor vs
 studio render) silently warped timestamps: the 12.5s studio segment played as its
@@ -192,3 +142,27 @@ The post-encode packet-count check called `ffprobe` by name; with only the
 imageio-ffmpeg wheel present it raised FileNotFoundError after final.mp4 was
 already written, skipping DONE/QC. Fixed via media_ffmpeg.find_ffprobe() with an
 ffmpeg-probe fallback (qc.py routed through the same discovery). Re-run: QC PASS.
+
+## TOOL-009 - line() with nested point arrays silently draws nothing
+rig.js line() takes a FLAT [x1,y1,x2,y2,...] array (6 numbers = quadratic
+curve). Passing nested [[x,y],[x,y]] point lists (the poly() shape) feeds
+arrays to moveTo/lineTo -> NaN path -> the stroke silently vanishes, no error.
+Hit 37 times in the new ASSETS100 props (palm/bonsai trunks, bicycle frame,
+tails, rockers...); caught by contact-sheet QA, all flattened. Documented in
+references/engine.md; tests/assets100_test.py asserts no nested line([[ in
+the ASSETS100 block.
+
+
+
+## TOOL-010 - HOLDS-only hand items are not scene props; scSlab() takes a colour, not a material
+Two SCENES100 traps, both caught by visual/engine QA:
+1. `bag ball flower mic torch` (and similar) exist only as HOLDS hand items
+   (drawn via PROPS.item in a hand). Placing them as scene props
+   ({name:'ball'}, or in a set's returned props / room furniture) throws
+   `unknown prop ball` at render time. Use real PROPS painters instead
+   (suitcase, skateboard, sunflower, lamp, campfire, robotToy...).
+   Guarded by tests/scenes100_test.py::test_referenced_props_exist.
+2. The scSlab helper wraps lam({color:col}) - passing a material object
+   (scSlab(...,basic({color:'#...'}),...)) silently renders pale/default
+   instead of erroring (hit the highway/gas-station/train/bus-stop signs).
+   Give scSlab a colour string, or K.box a material - not both.

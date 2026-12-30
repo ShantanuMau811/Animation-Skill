@@ -50,6 +50,7 @@ System design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 - `projects/toolchain_test_crypluv/` — full toolchain proof film: Remotion title → Crypluv studio segment → Remotion stats card, Earshot transitions, FFmpeg assembly
 - `projects/motion_demo/` — 10 s motion-graphics engine demo (kinetic type, counter, chart, HUD, glitch, SFX markers)
 - `projects/asset_test_unfamiliar/` — autonomous asset generation on subjects that didn't exist in the repo (octopus engineer, glass dome, submarine…)
+- `projects/module_tests/upgrade_pipeline/` — 33.9 s end-to-end upgrade test film (Hinglish script → router → per-module renders, beat-snapped cuts, burned captions); see `docs/reports/UPGRADE_MATRIX.md`. Sibling folders hold the Blender-fallback and Shotcraft recipe tests.
 
 ## Quality gates (nothing renders ungated)
 
