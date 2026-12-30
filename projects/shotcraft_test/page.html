@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Shotcraft recipes - MG test (9:16)</title>
+<style>
+  @font-face{font-family:'Lilita One';src:url(/vendor/LilitaOne.woff2) format('woff2')}
+  html,body{margin:0;background:#05060e;height:100%;overflow:hidden}
+  canvas{display:block;margin:0 auto}
+</style></head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script src="/engine/motion.js"></script>
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const MG = window.MG;
+const DUR = 12;
+const markers = [
+  { t: 1.9,  label: 'LOCK',    sfx: 'alarm-bell', gain: .5, dur: .8 },
+  { t: 3.1,  label: 'ROLL',    sfx: 'typing',     gain: .4, dur: 1.2 },
+  { t: 5.3,  label: 'COUNT$',  sfx: 'alarm-bell', gain: .5, dur: .8 },
+  { t: 7.4,  label: 'CHART',   sfx: 'typing',     gain: .4, dur: 1.4 },
+  { t: 9.6,  label: 'GLITCH',  sfx: 'alarm-beep', gain: .5, dur: .8 },
+  { t: 11.4, label: 'END',     sfx: 'alarm-bell', gain: .5, dur: .8 },
+];
+const scene = MG.createScene({ duration: DUR, markers });
+scene.add({ comp: 'bg', at: 0, dur: DUR, cols: ['#2c125c', '#0d0f18'], blobCols: ['43,90,200', '124,58,237', '57,217,138'], rays: true, seed: 5 });
+// A spotlight-hero-card: HUD rings lock, counter hero rises
+scene.add({ comp: 'hud', at: 0, dur: 2.4, rings: true, bars: false,
+  readouts: [{ label: 'HERO', fn: R => 'LOCK ' + Math.round(R() * 4 + 96) + '%' }] });
+scene.add({ comp: 'counter', at: 0.5, dur: 1.9, x: .5, y: .40, from: 0, to: 500, tdur: 1.4,
+  prefix: '$', suffix: '', size: .15, label: 'MAX REWARD', ease: 'outBack' });
+scene.add({ comp: 'transition', type: 'wipe', at: 2.4, dur: .4, barColor: '#39d98a' });
+// B vertical-word-roll (kinetic stagger) + accent settle
+scene.add({ comp: 'kinetic', at: 2.7, dur: 2.3, x: .5, y: .44, size: .105, wordDur: .45,
+  lines: [ { text: 'SAME REELS' }, { text: 'SAME STORIES', hi: ['STORIES'] }, { text: 'SAME BHEEKH', hi: ['BHEEKH'] } ] });
+scene.add({ comp: 'transition', type: 'bars', at: 5.0, dur: .45 });
+// C counter-burst then chart-live-moves
+scene.add({ comp: 'counter', at: 5.3, dur: 2.0, x: .5, y: .34, from: 0, to: 100, tdur: 1.5,
+  prefix: '$', size: .13, label: 'STARTS AT', ease: 'outCubic' });
+scene.add({ comp: 'particles', mode: 'burst', at: 6.9, dur: 1.2, burstAt: 0, count: 80, x: .5, y: .34, size: .007, seed: 23, life: 1.1 });
+scene.add({ comp: 'chart', at: 7.4, dur: 2.1, x: .12, y: .52, w: .76, h: .34,
+  data: [0.12, 0.2, 0.34, 0.3, 0.5, 0.46, 0.68, 0.9, 1.0],
+  title: 'REWARDS', yLabels: ['100%', '50%', '0%'], endLabel: '$500', color: '#ffd94a' });
+scene.add({ comp: 'transition', type: 'flash', at: 9.5, dur: .5 });
+// D glitch-lock
+scene.add({ comp: 'glitchScreen', at: 9.6, dur: 1.6, x: .14, y: .22, w: .72, h: .4, content: MG.screenContent, seed: 9 });
+scene.add({ comp: 'callout', at: 10.2, dur: 1.0, x: .72, y: .62, tx: .72, ty: .68, text: 'NEXT REEL HI AAYEGA', color: '#e34a3c', size: .034 });
+// E end-card-lock
+scene.add({ comp: 'kinetic', at: 11.2, dur: .8, x: .5, y: .82, size: .09, wordDur: .3,
+  lines: [ { text: 'KUCH ALAG', at: 0 }, { text: 'KARNE KA TIME HAI', at: .3, hi: ['ALAG'] } ] });
+scene.add({ comp: (c, lt, W, H) => MG.playbar(c, lt, W, H, { duration: DUR, labels: true, y: .955 }, markers), at: 0, dur: DUR });
+window.__duration = DUR;
+window.__markers = markers;
+window.__frame = function (t) {
+  t = Math.max(0, Math.min(DUR, t));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  scene.render(ctx, t, 1080, 1920);
+  return true;
+};
+window.__frame(0);
+</script>
+</body></html>

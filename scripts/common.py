@@ -19,6 +19,9 @@ def server(project):
 def chrome():
     for n in('google-chrome','google-chrome-stable','chromium','chromium-browser'):
         if shutil.which(n): return shutil.which(n)
+    env=os.environ.get('CHROMIUM_PATH')
+    if env and os.path.exists(env): return env
+    if os.path.isfile('/tmp/chromium'): return '/tmp/chromium'
     for g in('/opt/pw-browsers/chromium*/chrome-linux*/chrome','~/.cache/ms-playwright/chromium*/chrome-linux*/chrome'):
         m=sorted(glob.glob(os.path.expanduser(g)))
         if m: return m[-1]
@@ -33,7 +36,9 @@ def studio(project,query=''):
     if not exe: subprocess.run([sys.executable,'-m','playwright','install','chromium'],check=True)
     s=server(project);errs=[]
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path=exe,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'])
+        env=dict(os.environ)
+        if os.path.isdir('/tmp/al2023/lib'): env['LD_LIBRARY_PATH']='/tmp/al2023/lib'+(':'+env['LD_LIBRARY_PATH'] if env.get('LD_LIBRARY_PATH') else '')
+        b=p.chromium.launch(executable_path=exe,env=env,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'])
         g=b.new_page(viewport={'width':1280,'height':720});g.set_default_timeout(180000)
         g.on('pageerror',lambda e:errs.append(str(e)));g.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'favicon' not in m.text and '404' not in m.text else None)
         g.goto(f'http://127.0.0.1:{s.server_port}/engine/index.html'+(f'?{query}' if query else ''))

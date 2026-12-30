@@ -6,6 +6,10 @@ find_spec / filesystem / version probes only). --live additionally pings the
 Openverse API. Exit 0 when the CORE pipeline (python deps for the existing
 studio + ffmpeg) is present; optional modules report their own status and do
 not fail the doctor. See docs/reports/TOOLCHAIN_REPORT.md for the integration map.
+The upgrade modules (librosa / pixel FX / manim / shotcraft / lemo styles /
+blender-mcp / rapier 3D physics) are probed lazily in the same spirit:
+their adapters expose status() and report a lightweight fallback when the
+native stack is missing, so the studio never hard-depends on any of them.
 
 Usage: python3 scripts/toolchain_doctor.py [--live] [--json]
 """
@@ -20,6 +24,24 @@ def _pkg_version_from_json(path):
         return json.load(open(path)).get('version')
     except Exception:
         return None
+
+
+def _upgrade_modules():
+    """Lazy status() probes for the seven upgrade adapters (never raises)."""
+    out = {}
+    for name, mod in (('librosa', 'librosa_tools'), ('pixel_fx', 'pixel_fx_tools'),
+                      ('manim', 'manim_tools'), ('shotcraft', 'shotcraft_tools'),
+                      ('lemo_styles', 'lemo_tools'), ('blender_mcp', 'blender_mcp_tools'),
+                      ('rapier_3d', 'rapier_tools')):
+        try:
+            m = __import__(mod)
+            st = m.status()
+            out[name] = {'available': bool(st.get('available')), 'detail': st}
+        except Exception as e:
+            out[name] = {'available': False, 'error': str(e)[:160]}
+    out['scene_router'] = {'available': True,
+                           'detail': {'note': 'pure-logic per-scene tool selection (scripts/scene_router.py)'}}
+    return out
 
 
 def report(live=False):
@@ -58,6 +80,7 @@ def report(live=False):
     r['existing_pipeline'] = {'audiocore': importlib.util.find_spec('audiocore') is not None,
                               'captions': os.path.exists(os.path.join(ROOT, 'scripts', 'captions.py')),
                               'motion_js': os.path.exists(os.path.join(ROOT, 'engine', 'motion.js'))}
+    r['upgrade_modules'] = _upgrade_modules()
     r['core_ok'] = bool(r['ffmpeg']['ffmpeg']) and r['existing_pipeline']['audiocore']
     return r
 
@@ -81,6 +104,9 @@ def main():
         show('earshot', f"available={r['earshot']['available']} {r['earshot'].get('version') or ''}")
         show('openverse', f"live={r['openverse'].get('reachable', 'unchecked')}")
         show('shotcraft', f"reference present={r['shotcraft']['present']}")
+        up = r.get('upgrade_modules', {})
+        show('upgrades', ', '.join(f"{k}={'native' if v.get('available') else 'fallback'}"
+                                   for k, v in up.items()))
         show('core pipeline', 'OK' if r['core_ok'] else 'PROBLEM')
     sys.exit(0 if r['core_ok'] else 1)
 

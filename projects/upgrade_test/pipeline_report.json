@@ -1,0 +1,198 @@
+{
+ "plan": {
+  "fps": 25,
+  "beat_len_s": 0.604,
+  "audio": {
+   "tempo_bpm": 99.38,
+   "duration_s": 35.6,
+   "beats": 58,
+   "source": "/home/user/Animation-Skill/projects/upgrade_test/bed.wav"
+  },
+  "total_s": 33.92,
+  "shots": [
+   {
+    "i": 0,
+    "text": "Account phir zero ho gaya, ek minute ruk ja.",
+    "start": 0.0,
+    "dur": 4.24,
+    "grade": null,
+    "route": "2d",
+    "recipe": "ots-screen",
+    "adapter": "engine/play.js",
+    "frames": 106
+   },
+   {
+    "i": 1,
+    "text": "Bonus reward shuru hota hai $100 se, maximum $500 tak.",
+    "start": 4.24,
+    "dur": 4.24,
+    "grade": null,
+    "route": "mg",
+    "recipe": "counter-burst",
+    "adapter": "shotcraft recipe via engine/motion.js",
+    "frames": 106
+   },
+   {
+    "i": 2,
+    "text": "Dekho balance ka chart kaise girta hai, win se loss tak.",
+    "start": 8.48,
+    "dur": 4.24,
+    "grade": null,
+    "route": "manim",
+    "recipe": "manim-finance-chart",
+    "adapter": "manim_tools.render_finance",
+    "frames": 106
+   },
+   {
+    "i": 3,
+    "text": "Phir wahi same reels, same stories, follow ki bheekh.",
+    "start": 12.72,
+    "dur": 4.24,
+    "grade": null,
+    "route": "mg",
+    "recipe": "vertical-word-roll",
+    "adapter": "shotcraft recipe via engine/motion.js",
+    "frames": 106
+   },
+   {
+    "i": 4,
+    "text": "Phone pe account khula, screen pe zero dikha.",
+    "start": 16.96,
+    "dur": 4.24,
+    "grade": "hud_keynote",
+    "route": "2d",
+    "recipe": "ots-screen",
+    "adapter": "engine/play.js",
+    "frames": 106
+   },
+   {
+    "i": 5,
+    "text": "Gaon ki sadak pe shaam dhal rahi thi, aasmaan laal tha.",
+    "start": 21.2,
+    "dur": 4.24,
+    "grade": null,
+    "route": "3d",
+    "recipe": "wide-establishing",
+    "adapter": "engine/world.js sets",
+    "frames": 106
+   },
+   {
+    "i": 6,
+    "text": "Game me coin gira, level up ho gaya bhai.",
+    "start": 25.44,
+    "dur": 4.24,
+    "grade": "crt_broadcast",
+    "route": "pixel",
+    "recipe": "pixel-coin",
+    "adapter": "pixel_fx_tools.render",
+    "kind": "coin",
+    "frames": 106
+   },
+   {
+    "i": 7,
+    "text": "Dheere dheere camera uske chehre ke paas gaya.",
+    "start": 29.68,
+    "dur": 4.24,
+    "grade": null,
+    "route": "2d",
+    "recipe": "push-in",
+    "adapter": "engine/play.js",
+    "frames": 106
+   }
+  ]
+ },
+ "bed": {
+  "path": "/home/user/Animation-Skill/projects/upgrade_test/bed.wav",
+  "seconds": 35.6,
+  "bpm": 100.0,
+  "sr": 22050
+ },
+ "segments": [
+  {
+   "i": 0,
+   "route": "2d",
+   "recipe": "ots-screen",
+   "grade": null,
+   "result": "cached segment"
+  },
+  {
+   "i": 1,
+   "route": "mg",
+   "recipe": "counter-burst",
+   "grade": null,
+   "result": "render_motion trim",
+   "render_s": 2.9
+  },
+  {
+   "i": 2,
+   "route": "manim",
+   "recipe": "manim-finance-chart",
+   "grade": null,
+   "result": "cached segment"
+  },
+  {
+   "i": 3,
+   "route": "mg",
+   "recipe": "vertical-word-roll",
+   "grade": null,
+   "result": "render_motion trim",
+   "render_s": 3.0
+  },
+  {
+   "i": 4,
+   "route": "2d",
+   "recipe": "ots-screen",
+   "grade": "hud_keynote",
+   "result": "engine via common.studio (rendered above)",
+   "graded": "hud_keynote",
+   "render_s": 2.2
+  },
+  {
+   "i": 5,
+   "route": "3d",
+   "recipe": "wide-establishing",
+   "grade": null,
+   "result": "cached segment"
+  },
+  {
+   "i": 6,
+   "route": "pixel",
+   "recipe": "pixel-coin",
+   "grade": "crt_broadcast",
+   "result": {
+    "kind": "coin",
+    "out": "/home/user/Animation-Skill/projects/upgrade_test/shots/shot_06_raw.mp4",
+    "frames": 106,
+    "fps": 25,
+    "size": [
+     1080,
+     1920
+    ]
+   },
+   "graded": "crt_broadcast",
+   "render_s": 40.8
+  },
+  {
+   "i": 7,
+   "route": "2d",
+   "recipe": "push-in",
+   "grade": null,
+   "result": "cached segment"
+  }
+ ],
+ "engine": {},
+ "timings_s": {
+  "bed_synth": 1.3,
+  "route_librosa": 3.8,
+  "engine_render": 0.0,
+  "mg_render": 251.2,
+  "concat_mix": 19.9,
+  "total": 329.1
+ },
+ "final": {
+  "path": "projects/upgrade_test/final_test_film.mp4",
+  "duration_s": 33.92,
+  "size_bytes": 27385127
+ },
+ "contact_sheet": "projects/upgrade_test/contact_sheet.jpg"
+}

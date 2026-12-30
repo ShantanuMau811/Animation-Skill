@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,60,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,70,70,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.24,Default,,0,0,200,,Account phir zero ho gaya, ek minute ruk ja.
+Dialogue: 0,0:00:04.24,0:00:08.48,Default,,0,0,200,,Bonus reward shuru hota hai $100 se, maximum $500 tak.
+Dialogue: 0,0:00:08.48,0:00:12.72,Default,,0,0,430,,Dekho balance ka chart kaise girta hai, win se loss tak.
+Dialogue: 0,0:00:12.72,0:00:16.96,Default,,0,0,200,,Phir wahi same reels, same stories, follow ki bheekh.
+Dialogue: 0,0:00:16.96,0:00:21.20,Default,,0,0,200,,Phone pe account khula, screen pe zero dikha.
+Dialogue: 0,0:00:21.20,0:00:25.44,Default,,0,0,200,,Gaon ki sadak pe shaam dhal rahi thi, aasmaan laal tha.
+Dialogue: 0,0:00:25.44,0:00:29.68,Default,,0,0,200,,Game me coin gira, level up ho gaya bhai.
+Dialogue: 0,0:00:29.68,0:00:33.92,Default,,0,0,200,,Dheere dheere camera uske chehre ke paas gaya.

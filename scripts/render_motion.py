@@ -58,7 +58,10 @@ def main():
     from playwright.sync_api import sync_playwright
     tmp = tempfile.mkdtemp(prefix='motion_frames_')
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path=exe, args=[
+        env = dict(os.environ)
+        if os.path.isdir('/tmp/al2023/lib'):  # sandbox Chromium deps (sparticuz); no-op elsewhere
+            env['LD_LIBRARY_PATH'] = '/tmp/al2023/lib' + (':' + env['LD_LIBRARY_PATH'] if env.get('LD_LIBRARY_PATH') else '')
+        b = pw.chromium.launch(executable_path=exe, env=env, args=[
             '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
             '--ignore-gpu-blocklist', '--no-sandbox'])
         pg = b.new_page(viewport={'width': a.w, 'height': a.h})
