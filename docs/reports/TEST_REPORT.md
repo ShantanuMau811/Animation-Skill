@@ -94,7 +94,7 @@ aligner behaviour was correct. No aligner code changed for that fix.
 
 ## Upgrade modules addendum (2026-12-30)
 
-Integration matrix: `docs/UPGRADE_MATRIX.md`. All seven modules were
+Integration matrix: `docs/reports/UPGRADE_MATRIX.md`. All seven modules were
 license/dependency-audited first; nothing upstream was vendored except
 npm/pip packages installed at test time (Rapier) or into the sandbox venv
 (Librosa). The existing Remotion/FFmpeg pipeline is unchanged.
@@ -104,17 +104,17 @@ npm/pip packages installed at test time (Rapier) or into the sandbox venv
 | Librosa 0.11.0 (ISC) | `pip install librosa` OK in venv | Crypluv voice 83.148s → 123.05 BPM, 170 beats, 346 onsets (240 returned); synth bed read 99.38 BPM (target 100) | ~25s per 83s audio; bed+plan in ~5s |
 | Pixel FX (original) | PIL+ffmpeg present | `coin` clip 3s@12fps (36f, ~11s); film shot 6 at 25fps | ~0.31 s/frame |
 | Manim (MIT) | **native blocked**: pycairo no wheel, no system Cairo/Pango in sandbox | PIL-fallback BALANCE chart (film shot 2), backend honestly reported; native 9:16 scene code ships in adapter | fallback ~0.01 s/frame |
-| Video Shotcraft (Apache-2.0, method-only) | n/a (studio MG stack) | 12s/300f recipe page (`projects/shotcraft_test/`, `evidence/shotcraft_sheet.png`); film shots 1+3 | ~1.12 s/frame (336s/300f) |
+| Video Shotcraft (Apache-2.0, method-only) | n/a (studio MG stack) | 12s/300f recipe page (`projects/module_tests/shotcraft/`, `evidence/shotcraft_sheet.png`); film shots 1+3 | ~1.12 s/frame (336s/300f) |
 | Lemo Opuscar (prompts CC BY-NC not vendored; presets original) | ffmpeg filters only | CRT + HUD grades verified visually (module clip + film shots 4, 6) | ~1-3s per short clip; grain trimmed after bitrate measurement |
-| Blender MCP (GPL-3.0, not vendored) | **no Blender binary** in sandbox | three.js fallback story rendered (`projects/blender_fallback_test/blender_fallback.png`); engine check only warns (6s single shot) | 1 still in ~9s incl. browser start |
+| Blender MCP (GPL-3.0, not vendored) | **no Blender binary** in sandbox | three.js fallback story rendered (`projects/module_tests/blender_fallback/blender_fallback.png`); engine check only warns (6s single shot) | 1 still in ~9s incl. browser start |
 | React Three Rapier (MIT/Apache-2.0) | `npm i three@0.188.0 @dimforge/rapier3d-compat@0.21.0` OK | Native WASM render: 26 rigid bodies fall/pile (`evidence/rapier_sheet.png`) | 100f/4s in 46.6s (~0.47 s/frame) |
 
 ### End-to-end pipeline test (`scripts/pipeline_test.py`)
 
-Hinglish script (`projects/upgrade_test/script.txt`, 8 lines) → router
+Hinglish script (`projects/module_tests/upgrade_pipeline/script.txt`, 8 lines) → router
 (2D×3, MG×2, Manim, 3D, Pixel; grades on shots 4/6) → Librosa beat snap
 (99.38 BPM, cuts every 4.24s) → segments → ASS captions + synth bed mix →
-`projects/upgrade_test/final_test_film.mp4`: **33.92s, 1080×1920@25fps,
+`projects/module_tests/upgrade_pipeline/final_test_film.mp4`: **33.92s, 1080×1920@25fps,
 27.4 MB**, contact sheet viewed (all 8 frames correct, no caption overlap).
 First full run 777.8s (engine 433.7s/424f ≈1.0 s/f, MG 252.1s/212f).
 Segments are cached; re-runs resume.
@@ -123,7 +123,7 @@ Segments are cached; re-runs resume.
 
 - `pycairo`/`manim` install fails in sandbox (no wheel, no system Cairo) →
   Manim runs its documented PIL fallback; native path needs system
-  cairo/pango on the user machine (see `docs/UPGRADE_MATRIX.md`).
+  cairo/pango on the user machine (see `docs/reports/UPGRADE_MATRIX.md`).
 - Sandbox Chromium needed `LD_LIBRARY_PATH=/tmp/al2023/lib` → launchers in
   `common.py`/`render_motion.py`/`rapier_tools.py` now add it when present
   (no-op elsewhere); `common.chrome()` also probes `CHROMIUM_PATH`/`/tmp/chromium`.

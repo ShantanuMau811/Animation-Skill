@@ -1,0 +1,8 @@
+{
+ "plan_only": true,
+ "total_s": 33.92,
+ "timings": {
+  "bed_synth": 1.2,
+  "route_librosa": 3.4
+ }
+}

@@ -23,7 +23,7 @@ installed, shot boundaries snap to the detected beat grid so cuts land on
 the music. Without Librosa the router still plans with a fixed grid.
 
 Usage:
-  python3 scripts/scene_router.py projects/upgrade_test/script.txt
+  python3 scripts/scene_router.py projects/module_tests/upgrade_pipeline/script.txt
   python3 scripts/scene_router.py --demo --audio bed.wav --out plan.json
 """
 import argparse, json, os, re, sys

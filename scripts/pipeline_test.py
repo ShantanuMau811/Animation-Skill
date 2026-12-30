@@ -11,7 +11,7 @@ Flow (the studio's intended production flow, exercised on the new modules):
      where the router picked one.
   4. Segments are normalized to 1080x1920@25fps, ASS captions (one cue per
      line, at the routed boundaries) are burned in, the bed is mixed, and
-     projects/upgrade_test/final_test_film.mp4 + contact_sheet.jpg are written.
+     projects/module_tests/upgrade_pipeline/final_test_film.mp4 + contact_sheet.jpg are written.
 
 Segments are cached: re-running skips mp4s that already exist (>10 KB).
 Use --force to re-render everything, --plan-only to stop after planning
@@ -25,7 +25,7 @@ import media_ffmpeg
 import scene_router
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'projects', 'upgrade_test')
+OUT = os.path.join(ROOT, 'projects', 'module_tests', 'upgrade_pipeline')
 SHOTS = os.path.join(OUT, 'shots')
 ENGINE_DIR = os.path.join(OUT, 'engine_project')
 FF = media_ffmpeg.find_ffmpeg()
@@ -381,7 +381,7 @@ def main():
     ts = time.time()
     if mg_shots and (a.force or not seg_ready(mg_full)):
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'render_motion.py'),
-                            'projects/upgrade_test/mg_page.html', mg_full,
+                            'projects/module_tests/upgrade_pipeline/mg_page.html', mg_full,
                             '--fps', '25', '--w', '1080', '--h', '1920'],
                            capture_output=True, text=True, cwd=ROOT)
         if r.returncode != 0:
@@ -445,9 +445,9 @@ def main():
 
     report = {'plan': plan, 'bed': bed, 'segments': seg_report, 'engine': engine_info,
               'timings_s': timings,
-              'final': {'path': 'projects/upgrade_test/final_test_film.mp4',
+              'final': {'path': 'projects/module_tests/upgrade_pipeline/final_test_film.mp4',
                         'duration_s': total, 'size_bytes': os.path.getsize(final)},
-              'contact_sheet': 'projects/upgrade_test/contact_sheet.jpg'}
+              'contact_sheet': 'projects/module_tests/upgrade_pipeline/contact_sheet.jpg'}
     json.dump(report, open(os.path.join(OUT, 'pipeline_report.json'), 'w'), indent=1, ensure_ascii=False)
     log(t0, f'DONE {final} ({total}s, {os.path.getsize(final)/1e6:.1f} MB) sheet={sheet}')
     return 0
