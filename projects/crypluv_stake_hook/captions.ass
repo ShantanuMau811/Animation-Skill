@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Lilita One,54,&H00FFFFFF,&H004AD9FF,&H002E0B16,&H800C081C,-1,0,0,0,100,100,0,0,1,6,2,2,72,72,110,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.79,Caption,,0,0,0,,{\kf41}Casino {\kf8}aur {\kf28}betting
+Dialogue: 0,0:00:00.81,0:00:01.92,Caption,,0,0,0,,{\kf18}mein {\kf40}bahut {\kf31}paisa\N{\kf25}gawa
+Dialogue: 0,0:00:01.94,0:00:02.53,Caption,,0,0,0,,{\kf21}diya {\kf26}bhai
+Dialogue: 0,0:00:03.02,0:00:04.39,Caption,,0,0,0,,{\kf44}Kabhi {\kf22}jeetne {\kf11}ki\N{\kf48}khushi
+Dialogue: 0,0:00:04.51,0:00:05.89,Caption,,0,0,0,,{\kf19}toh {\kf23}kabhi {\kf14}loss {\kf21}ka\N{\kf49}dard
+Dialogue: 0,0:00:06.29,0:00:08.05,Caption,,0,0,0,,{\kf39}aur {\kf7}end {\kf12}mein {\kf45}account\N{\kf36}phir {\kf25}zero
+Dialogue: 0,0:00:08.53,0:00:09.16,Caption,,0,0,0,,{\kf20}Toh {\kf11}bhai {\kf20}ek
+Dialogue: 0,0:00:09.28,0:00:10.05,Caption,,0,0,0,,{\kf36}minute {\kf29}ruk
+Dialogue: 0,0:00:10.46,0:00:12.18,Caption,,0,0,0,,{\kf14}Ab {\kf12}kuch {\kf23}alag {\kf48}karne\N{\kf8}ka {\kf17}time {\kf38}hai
+Dialogue: 0,0:00:12.77,0:00:13.32,Caption,,0,0,0,,{\kf34}Dekho
+Dialogue: 0,0:00:13.54,0:00:14.63,Caption,,0,0,0,,{\kf57}Instagram {\kf27}par {\kf29}har
+Dialogue: 0,0:00:14.65,0:00:16.39,Caption,,0,0,0,,{\kf40}taraf {\kf34}wahi {\kf61}animation\N{\kf29}reels
+Dialogue: 0,0:00:16.41,0:00:17.99,Caption,,0,0,0,,{\kf45}wahi {\kf44}fictional\N{\kf58}kahaniyan
+Dialogue: 0,0:00:18.01,0:00:18.96,Caption,,0,0,0,,{\kf47}aur {\kf19}wahi {\kf33}follow
+Dialogue: 0,0:00:18.98,0:00:20.06,Caption,,0,0,0,,{\kf27}karne {\kf17}ki {\kf52}bheekh
+Dialogue: 0,0:00:20.53,0:00:21.59,Caption,,0,0,0,,{\kf26}Lekin {\kf21}humne {\kf14}socha\N{\kf9}bhai {\kf24}jab
+Dialogue: 0,0:00:21.80,0:00:22.75,Caption,,0,0,0,,{\kf22}sab {\kf3}ek {\kf4}hi {\kf4}kaam\N{\kf7}kar {\kf42}rahe {\kf18}hain
+Dialogue: 0,0:00:22.77,0:00:23.87,Caption,,0,0,0,,{\kf12}toh {\kf11}hum {\kf11}kuch {\kf21}alag\N{\kf11}kyun {\kf11}na {\kf21}karein
+Dialogue: 0,0:00:24.11,0:00:25.48,Caption,,0,0,0,,{\kf23}Ye {\kf46}page {\kf26}humne {\kf30}na
+Dialogue: 0,0:00:25.92,0:00:27.84,Caption,,0,0,0,,{\kf47}kahaniyan {\kf61}sunane {\kf16}ke\N{\kf19}liye {\kf30}banaya {\kf11}hai {\kf12}na
+Dialogue: 0,0:00:27.86,0:00:28.42,Caption,,0,0,0,,{\kf44}kisi
+Dialogue: 0,0:00:28.63,0:00:30.35,Caption,,0,0,0,,{\kf24}se {\kf43}paise {\kf43}maangne {\kf17}ke\N{\kf32}liye
+Dialogue: 0,0:00:30.80,0:00:33.45,Caption,,0,0,0,,{\kf36}Humara {\kf53}motive {\kf41}hai {\kf37}ek\N{\kf25}aisi {\kf62}community
+Dialogue: 0,0:00:33.62,0:00:34.57,Caption,,0,0,0,,{\kf33}banana {\kf50}jahan
+Dialogue: 0,0:00:34.85,0:00:36.30,Caption,,0,0,0,,{\kf19}hum {\kf17}sab {\kf17}crypto\N{\kf80}rewards
+Dialogue: 0,0:00:36.42,0:00:37.46,Caption,,0,0,0,,{\kf31}online {\kf25}offers {\kf35}aur
+Dialogue: 0,0:00:37.49,0:00:38.75,Caption,,0,0,0,,{\kf66}useful {\kf50}{\1c&H004AD9FF&}opportunities{\1c&H00FFFFFF&}\N{\kf14}ki
+Dialogue: 0,0:00:38.77,0:00:39.69,Caption,,0,0,0,,{\kf80}information
+Dialogue: 0,0:00:39.83,0:00:41.64,Caption,,0,0,0,,{\kf17}ek {\kf25}doosre {\kf14}ke {\kf10}saath\N{\kf34}share {\kf12}kar {\kf58}sakein
+Dialogue: 0,0:00:42.12,0:00:44.34,Caption,,0,0,0,,{\kf30}Jo {\kf55}information {\kf35}ek\N{\kf19}bande {\kf8}tak {\kf63}pahunchti
+Dialogue: 0,0:00:44.58,0:00:45.38,Caption,,0,0,0,,{\kf34}hai {\kf18}woh {\kf32}hazaaron
+Dialogue: 0,0:00:45.40,0:00:46.12,Caption,,0,0,0,,{\kf19}bhaiyon {\kf8}tak {\kf11}bhi\N{\kf38}pahunchni
+Dialogue: 0,0:00:46.14,0:00:46.81,Caption,,0,0,0,,{\kf55}chahiye
+Dialogue: 0,0:00:47.18,0:00:47.88,Caption,,0,0,0,,{\kf24}Aur {\kf10}bhai {\kf24}shuruaat
+Dialogue: 0,0:00:48.06,0:00:50.45,Caption,,0,0,0,,{\kf26}bhi {\kf7}ek {\kf65}interesting\N{\kf86}update {\kf17}ke {\kf14}saath {\kf28}hone
+Dialogue: 0,0:00:50.47,0:00:51.04,Caption,,0,0,0,,{\kf15}wali {\kf30}hai
+Dialogue: 0,0:00:51.33,0:00:52.03,Caption,,0,0,0,,{\kf12}Ek {\kf20}crypto {\kf42}wallet
+Dialogue: 0,0:00:52.05,0:00:52.66,Caption,,0,0,0,,{\kf19}users {\kf11}ke {\kf12}liye\N{\kf23}special
+Dialogue: 0,0:00:52.68,0:00:53.23,Caption,,0,0,0,,{\kf40}bonus
+Dialogue: 0,0:00:53.46,0:00:54.27,Caption,,0,0,0,,{\kf37}offer {\kf17}ki {\kf32}information
+Dialogue: 0,0:00:54.29,0:00:54.99,Caption,,0,0,0,,{\kf21}saamne {\kf16}aayi {\kf17}hai\N{\kf20}jisme
+Dialogue: 0,0:00:55.01,0:00:55.76,Caption,,0,0,0,,{\kf63}advertised
+Dialogue: 0,0:00:55.95,0:00:57.49,Caption,,0,0,0,,{\kf41}rewards {\kf15}100 {\kf9}se {\kf8}500\N{\kf24}dollars {\kf14}tak {\kf31}hain
+Dialogue: 0,0:00:57.65,0:00:59.54,Caption,,0,0,0,,{\kf22}Iski {\kf41}complete\N{\kf51}details {\kf63}eligibility
+Dialogue: 0,0:00:59.92,0:01:01.36,Caption,,0,0,0,,{\kf34}aur {\kf64}conditions {\kf34}par
+Dialogue: 0,0:01:01.46,0:01:02.26,Caption,,0,0,0,,{\kf32}humari {\kf11}next {\kf28}Reel
+Dialogue: 0,0:01:02.28,0:01:03.34,Caption,,0,0,0,,{\kf34}abhi {\kf25}processing {\kf11}mein\N{\kf24}hai
+Dialogue: 0,0:01:03.44,0:01:05.53,Caption,,0,0,0,,{\kf26}Agar {\kf26}tumhe {\kf44}iska\N{\kf53}update {\kf48}sabse
+Dialogue: 0,0:01:05.88,0:01:08.20,Caption,,0,0,0,,{\kf26}pehle {\kf22}chahiye {\kf20}toh\N{\kf64}page {\kf41}follow {\kf17}kar {\kf30}lo
+Dialogue: 0,0:01:08.38,0:01:09.47,Caption,,0,0,0,,{\kf29}Bio {\kf17}mein {\kf51}available
+Dialogue: 0,0:01:09.79,0:01:12.15,Caption,,0,0,0,,{\kf82}information {\kf9}bhi\N{\kf18}check {\kf24}kar {\kf30}sakte {\kf61}ho
+Dialogue: 0,0:01:12.45,0:01:13.20,Caption,,0,0,0,,{\kf15}Aur {\kf8}haan {\kf7}bhai {\kf33}yahan
+Dialogue: 0,0:01:13.34,0:01:14.85,Caption,,0,0,0,,{\kf39}fake {\kf65}promises {\kf35}nahi
+Dialogue: 0,0:01:15.05,0:01:15.72,Caption,,0,0,0,,{\kf41}sirf {\kf31}verified
+Dialogue: 0,0:01:15.75,0:01:17.08,Caption,,0,0,0,,{\kf53}information {\kf22}share\N{\kf46}karenge
+Dialogue: 0,0:01:17.49,0:01:18.28,Caption,,0,0,0,,{\kf18}Ab {\kf20}dekhte {\kf29}hain
+Dialogue: 0,0:01:18.53,0:01:20.77,Caption,,0,0,0,,{\kf53}kitne {\kf21}bhai {\kf42}milkar {\kf25}is\N{\kf42}community {\kf11}ko {\kf34}bada
+Dialogue: 0,0:01:20.79,0:01:21.50,Caption,,0,0,0,,{\kf31}banate {\kf28}hain
+Dialogue: 0,0:01:21.86,0:01:22.87,Caption,,0,0,0,,{\kf37}Milte {\kf9}hain {\kf10}aaj {\kf33}raat

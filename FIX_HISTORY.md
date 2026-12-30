@@ -149,3 +149,12 @@ Applied fixes with verification. Newest last. (doctor.py appends its safe repair
   prop references (TOOL-010), counter-top props scaled to clear counters.
 - tests/scenes100_test.py added to CI (exact counts, no clashes with existing
   SETS/ROOMS/PROPS, manifest/docs registration, referenced-props audit).
+
+## Crypluv Stake hook reel production (projects/crypluv_stake_hook/)
+- New 83s cinematic Crypluv short from the supplied Hinglish script; opening
+  betting phone uses the user-supplied Stake logo (art/stake_logo.png) drawn
+  onto the phone screen. 28 shots retimed to the uploaded VO (timeline.py
+  --retime, 0 major drift), captions QA 0 critical/major (7 minor
+  read-too-fast on fast stretches), final.mp4 1080x1920 qc.py PASS
+  (mux lag +0.00s). Two visual QA passes fixed hood-overlay scale mismatch
+  on scaled-down actors and prop/card occlusions.
