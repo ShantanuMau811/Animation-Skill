@@ -1,0 +1,51 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#333">
+<canvas id=gl width=800 height=450></canvas>
+<script type=importmap>{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+<script type=module>
+import*as T from'/vendor/three.module.min.js';
+import{SETS,Kit,skyC,tex,basic,reseed}from'/engine/world.js';
+import{IMG}from'/engine/props.js';
+const SETNAMES=["beach", "desert", "mountain", "lake", "riverbank", "canyon", "prairie", "orchard", "farm", "vineyard", "campsite", "island", "waterfall", "snowfield", "winterVillage", "autumnPark", "springGarden", "sunflowerField", "lavenderField", "bambooGrove", "cherryGrove", "jungle", "savanna", "oasis", "coastCliff", "playground", "picnicPark", "highland", "volcano", "swamp", "houseFront", "frontGarden", "driveway", "porch", "patio", "rooftopTerrace", "greenhouse", "treehouse", "poolYard", "highway", "parking", "gasStation", "trainStation", "harbor", "airport", "tunnel", "bridge", "busStop", "villageSquare", "schoolyard", "carnival", "constructionSite", "castleYard", "stage", "farmersMarket", "cityCenter"], ROOMNAMES=["bathroom", "dining", "kidsRoom", "study", "laundry", "nursery", "guestRoom", "foyer", "playroom", "teenRoom", "dressingRoom", "tvRoom", "conservatory", "pantry", "musicRoom", "walkInCloset", "cafe", "restaurant", "bakery", "library", "laboratory", "salon", "pharmacy", "market", "bookstore", "artStudio", "photoStudio", "garage"];
+window.__errors=[];
+await Promise.all((await(await fetch('/assets.json')).json()).map(n=>new Promise(r=>{const i=new Image;i.onload=()=>{IMG[n.replace('.webp','')]=i;r();};i.src='/assets/'+n;})));
+const rd=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});
+rd.setSize(800,450,false);
+const scene=new T.Scene();scene.fog=new T.Fog('#cfe6ee',90,480);
+scene.add(new T.HemisphereLight('#fff','#a8b8a0',2.1));
+const sun=new T.DirectionalLight('#fff2d6',1.9);sun.position.set(-4,8,5);scene.add(sun);
+const back=new T.Group();scene.add(back);
+const sky=new T.Mesh(new T.PlaneGeometry(560,190),basic({map:tex(skyC('day')),fog:false,depthWrite:false}));sky.position.set(0,58,-230);sky.renderOrder=-3;back.add(sky);
+const mm=basic({map:tex(IMG.range),alphaTest:.4,fog:false,side:T.DoubleSide});
+for(let i=-3;i<=3;i++){const m=new T.Mesh(new T.PlaneGeometry(150*(i%2?-1:1),46),mm);m.position.set(i*149,17.5,-205+Math.abs(i));back.add(m);}
+const cam=new T.PerspectiveCamera(48,800/450,.1,900),fw=new T.Vector3();
+async function shoot(name,isRoom){
+ reseed(7);const g=new T.Group(),kit=new Kit(g,{season:'summer'});
+ try{ if(isRoom)SETS.room(kit,{room:name}); else SETS[name](kit,{}); }catch(e){window.__errors.push(name+': '+e.message);scene.remove(g);return null;}
+ scene.add(g);
+ if(isRoom){cam.fov=45;cam.position.set(0,1.7,5.2);cam.lookAt(0,1.3,-2.5);back.visible=false;}
+ else{cam.fov=48;cam.position.set(0,2.6,13.5);cam.lookAt(0,1.8,-6);back.visible=true;}
+ cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ cam.getWorldDirection(fw);const ry=Math.atan2(-fw.x,-fw.z);
+ for(const b of kit.bills)b.rotation.y=ry;
+ rd.render(scene,cam);
+ const url=rd.domElement.toDataURL('image/jpeg',.82);
+ scene.remove(g);g.traverse(m=>{m.geometry?.dispose?.();});
+ return url;
+}
+function sheet(items,cols){
+ const cw=408,ch=252,rows=Math.ceil(items.length/cols);
+ const cv=document.createElement('canvas');cv.width=cols*cw+16;cv.height=rows*ch+16;
+ const c=cv.getContext('2d');c.fillStyle='#f4f2ee';c.fillRect(0,0,cv.width,cv.height);
+ c.font='bold 21px Arial';c.textBaseline='alphabetic';
+ items.forEach((it,i)=>{if(!it.img)return;const x=8+(i%cols)*cw,y=8+Math.floor(i/cols)*ch;
+  c.drawImage(it.img,x,y,400,225);c.fillStyle='#2c125c';c.fillText(it.name,x+4,y+248);});
+ return cv.toDataURL('image/png');
+}
+async function loadImg(url){return new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=url;});}
+const sItems=[];
+for(const n of SETNAMES){const u=await shoot(n,false);sItems.push({name:n,img:u?await loadImg(u):null});}
+const rItems=[];
+for(const n of ROOMNAMES){const u=await shoot(n,true);rItems.push({name:n,img:u?await loadImg(u):null});}
+window.__sheets={sets:sheet(sItems,7),rooms:sheet(rItems,7),errors:window.__errors};
+window.__done=true;
+</script>

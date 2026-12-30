@@ -15,8 +15,8 @@ Metres. x = right, y = up, z = toward the camera. An adult is 1.62 tall, about 0
 
 ## Sets
 `set:'yard'` or with options `set:{name:'room.classroom',board:'LATE!'}`.
-- Outdoor: `road` (runs along x; z -3 to 3; `yaw:180` looks at the other side), `yard` (cottage x -5.6, shed 3.4, well 7.4), `meadow`, `forest` (path along z), `street` (town houses). Options: `season` summer|autumn|winter, `seed`.
-- Rooms: `room.living` `kitchen` `bedroom` `classroom` `office` `shop` `attic` `hospital` `gym` `cellar`. Options: `bare:true` (no furniture), `wall:'#hex'`, `curtain:'teal'`, `winX` 0-1, `season`. `noFurniture:true` on the shot hides furniture once.
+- Outdoor: `road` (runs along x; z -3 to 3; `yaw:180` looks at the other side), `yard` (cottage x -5.6, shed 3.4, well 7.4), `meadow`, `forest` (path along z), `street` (town houses), `beach` (sand floor), `desert`, `mountain`, `lake`, `riverbank`, `canyon`, `prairie`, `orchard`, `farm`, `vineyard`, `campsite`, `island`, `waterfall`, `snowfield`, `winterVillage`, `autumnPark`, `springGarden`, `sunflowerField`, `lavenderField`, `bambooGrove`, `cherryGrove`, `jungle`, `savanna`, `oasis`, `coastCliff`, `playground`, `picnicPark`, `highland`, `volcano`, `swamp`. Home exteriors: `houseFront`, `frontGarden`, `driveway`, `porch`, `patio`, `rooftopTerrace`, `greenhouse`, `treehouse`, `poolYard`. Transport: `highway`, `parking`, `gasStation`, `trainStation`, `harbor`, `airport`, `tunnel`, `bridge`, `busStop`. Scenes: `villageSquare`, `schoolyard`, `carnival`, `constructionSite`, `castleYard`, `stage`, `farmersMarket`, `cityCenter`. Options: `season` summer|autumn|winter, `seed`.
+- Rooms: `room.living` `kitchen` `bedroom` `classroom` `office` `shop` `attic` `hospital` `gym` `cellar`, home `bathroom` `dining` `kidsRoom` `study` `laundry` `nursery` `guestRoom` `foyer` `playroom` `teenRoom` `dressingRoom` `tvRoom` `conservatory` `pantry` `musicRoom` `walkInCloset`, public `cafe` `restaurant` `bakery` `library` `laboratory` `salon` `pharmacy` `market` `bookstore` `artStudio` `photoStudio` `garage`. Options: `bare:true` (no furniture), `wall:'#hex'`, `curtain:'teal'`, `winX` 0-1, `season`. `noFurniture:true` on the shot hides furniture once.
 - `void` flat colour for inserts: `{name:'void',bg:['#centre','#edge']}`.
 - On the shot: `time:` day|sunset|night|storm|dream, `blur:14` soft background for inserts, `in:'fade'|'flash'`, `out:'fade'`.
 
@@ -39,6 +39,7 @@ Metres. x = right, y = up, z = toward the camera. An adult is 1.62 tall, about 0
 ## Props
 `{name:'table', at:[x,z], y:0, scale:1, dir:-1, c:'teal', path:[...], anim:'float'|'shake'|'pop', t0:.5, t1:2, rot:15, spin:2, front:true}`
 - Furniture and things: table(cloth) chair stool sofa armchair bed desk shelf door(open) fridge stove counter tv(on) laptop lamp(on) plant rug box(text) chest(open) bucket suitcase rock log campfire sign(text) car(moving) bus(moving) ghost portal trophy cake cage.
+- Vehicles: `taxi` `policeCar` `sportsCar` `convertible` `pickupTruck` `ambulance` `fireTruck` `deliveryTruck` `motorcycle` (`rider:'hero'`) `trainEngine` `tram` `rowboat` `sailboat` `airplane` `helicopter` `hotAirBalloon` - palette-aware (`c:`); `moving:true` spins wheels/rotors/propeller.
 - From the artwork: cottage cottageQ shed well treeBig tree blossom pine bush flowers grass.
 - `scooter`: `{name:'scooter', view:'side'|'q', rider:'postman', face:'flat', speed:6, path:[...]}` (speed 0 = parked, no `rider` = empty).
 - Hand items (in `hold`, or big: `{name:'item',item:'clock',scale:2.2,y:.8}`): baguette broom phone letter note(text) book cup bag bucket key torch money ball flower gift mic clock(hour, fast).
@@ -46,6 +47,8 @@ Metres. x = right, y = up, z = toward the camera. An adult is 1.62 tall, about 0
 - Colours: red burgundy coral navy dark jeans yellow green teal purple orange grey white black pink brown.
 
 Extra library: 100 more props (ASSETS100 block at the end of `engine/props.js`, catalogued in `docs/ASSETS100.md`) - food/drink/fruit, plants, animals, home/leisure, tools/school, fantasy and tech props, all palette-aware (`c:`) like the built-ins.
+
+Scene library (SCENES100, catalogued in `docs/SCENES100.md`): 56 new `set:` backgrounds/scenes (30 outdoor, 9 home exteriors, 9 transport, 8 place scenes), 28 new `room.` interiors and 16 vehicle props, all registered in `asset_manifest.py`.
 
 Things in front of people (a table they sit behind) need a larger z than the person.
 

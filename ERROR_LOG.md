@@ -153,3 +153,16 @@ references/engine.md; tests/assets100_test.py asserts no nested line([[ in
 the ASSETS100 block.
 
 
+
+## TOOL-010 - HOLDS-only hand items are not scene props; scSlab() takes a colour, not a material
+Two SCENES100 traps, both caught by visual/engine QA:
+1. `bag ball flower mic torch` (and similar) exist only as HOLDS hand items
+   (drawn via PROPS.item in a hand). Placing them as scene props
+   ({name:'ball'}, or in a set's returned props / room furniture) throws
+   `unknown prop ball` at render time. Use real PROPS painters instead
+   (suitcase, skateboard, sunflower, lamp, campfire, robotToy...).
+   Guarded by tests/scenes100_test.py::test_referenced_props_exist.
+2. The scSlab helper wraps lam({color:col}) - passing a material object
+   (scSlab(...,basic({color:'#...'}),...)) silently renders pale/default
+   instead of erroring (hit the highway/gas-station/train/bus-stop signs).
+   Give scSlab a colour string, or K.box a material - not both.

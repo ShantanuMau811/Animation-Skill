@@ -128,3 +128,24 @@ Applied fixes with verification. Newest last. (doctor.py appends its safe repair
   registration) added to CI.
 
 
+
+## SCENES100 - backgrounds, home, car & scene library (100 assets)
+- 56 new SETS in engine/world.js (30 outdoor backgrounds, 9 home exteriors,
+  9 transport scenes, 8 place scenes), 28 new ROOMS presets (16 home +
+  12 public interiors) and 16 vehicle PROPS in engine/props.js
+  (taxi, policeCar, sportsCar, convertible, pickupTruck, ambulance, fireTruck,
+  deliveryTruck, motorcycle w/ rider, trainEngine, tram, rowboat, sailboat,
+  airplane, helicopter, hotAirBalloon - palette `c:` and `moving` aware).
+  All engine-native: set:'beach', set:{name:'room.cafe',board:'MENU'},
+  {name:'taxi',at:[x,z],moving:true}.
+- Registered in asset_manifest (ENGINE_PROPS 179->279, +100 lexicon reuse
+  entries); catalogued in docs/SCENES100.md; references/engine.md updated.
+- QA: browser thumbnails of all 84 sets/rooms + vehicle contact sheet
+  (projects/scenes100_test/, zero builder/painter errors) and a 9-shot
+  integration film through play.js (check() clean, sfxPlan auto-beds/floors
+  work on the new sets). QA-round fixes: mesa frustums for desert/canyon,
+  streaked waterfall falls, coastCliff headland-over-sea layering, volcano
+  lava-flow placement, island scale, sign-panel material bug and HOLDS-only
+  prop references (TOOL-010), counter-top props scaled to clear counters.
+- tests/scenes100_test.py added to CI (exact counts, no clashes with existing
+  SETS/ROOMS/PROPS, manifest/docs registration, referenced-props audit).
