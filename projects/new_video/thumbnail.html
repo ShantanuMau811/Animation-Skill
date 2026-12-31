@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Lilita One';src:url('/vendor/LilitaOne.woff2') format('woff2');}
+html,body{margin:0;padding:0;background:#000}
+canvas{display:block}
+</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d');
+var img=new Image();
+img.onload=function(){
+  x.drawImage(img,0,0,1080,1920);
+  x.beginPath();
+  if(x.roundRect)x.roundRect(48,1600,984,296,36);else x.rect(48,1600,984,296);
+  var cg=x.createLinearGradient(0,1600,0,1896);
+  cg.addColorStop(0,'#04222d');cg.addColorStop(1,'#010b10');
+  x.fillStyle=cg;x.fill();
+  x.lineWidth=5;x.strokeStyle='rgba(45,212,191,.85)';x.stroke();
+  x.beginPath();x.moveTo(48,1600);x.lineTo(1032,1600);
+  x.lineWidth=6;x.strokeStyle='rgba(245,197,66,.9)';x.stroke();
+  document.fonts.load('110px "Lilita One"').then(function(){
+    x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';
+    function txt(s,y,size,gold){
+      x.font=size+'px "Lilita One"';
+      x.strokeStyle='#03202a';x.lineWidth=size*.16;
+      x.strokeText(s,540,y);
+      x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=0;x.shadowOffsetY=6;
+      var grd=x.createLinearGradient(0,y-size,0,y);
+      if(gold){grd.addColorStop(0,'#ffeeb0');grd.addColorStop(1,'#f5b921');}
+      else{grd.addColorStop(0,'#ffffff');grd.addColorStop(1,'#d8f6ff');}
+      x.fillStyle=grd;x.fillText(s,540,y);
+      x.shadowOffsetY=0;
+    }
+    txt('$50 \u2022 $60 \u2022 $66+',1744,112,true);
+    txt('CLAIM CHECK KARO!',1852,96,false);
+    window.__thumb=true;
+  });
+};
+img.src='thumbnail_base.jpg';
+</script>
+</body></html>

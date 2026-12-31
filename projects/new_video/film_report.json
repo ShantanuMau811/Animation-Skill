@@ -48,5 +48,6 @@
     "Background change previewed at 15 timestamps pre-render (errors []), then verified in final encode contact sheet"
   ],
   "honesty_notes": "Timings are pause-based estimates (no speech recognizer in sandbox); event slams keyed to estimated spoken words (Stake 28.98s, submit 34.01s, DM 50.72s). SFX kept subtle under VO.",
-  "background": "cinematic casino backdrop (buildBG v2): teal-black gradient + 3 spotlight beams from top, center neon halo, gold/cyan bokeh coins, casino skyline silhouette with lit windows along bottom, floor reflection glow, vignette — replaced flat gradient per user feedback"
+  "background": "cinematic casino backdrop (buildBG v2): teal-black gradient + 3 spotlight beams from top, center neon halo, gold/cyan bokeh coins, casino skyline silhouette with lit windows along bottom, floor reflection glow, vignette — replaced flat gradient per user feedback",
+  "thumbnail": "projects/new_video/thumbnail.jpg (1080x1920): shock-frame base + opaque CTA card overlay ($50/$60/$66+ gold, CLAIM CHECK KARO!) via thumbnail.html; source frame thumbnail_base.jpg"
 }
