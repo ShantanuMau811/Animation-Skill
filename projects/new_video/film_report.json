@@ -1,44 +1,44 @@
 {
- "project": "projects/new_video",
- "brief": "CRYPLUV — Housebets on-chain claim campaign reel",
- "final": "final.mp4",
- "duration_s": 38.43,
- "fps": 30,
- "width": 1080,
- "height": 1920,
- "bytes": 11908493,
- "video_codec": "h264 High yuv420p CRF17",
- "audio_codec": "aac LC 44.1kHz stereo 160k",
- "audio": "supplied ElevenLabs VO unchanged (no generated/replaced voice) + subtle library SFX (typing/splash/water-drop) under VO",
- "audio_levels": {
-  "mean_db": -18.2,
-  "max_db": -1.8
- },
- "assets_used": [
-  "1 (1).png..1 (10).png (all 10 claim entries, originals enlarged)",
-  "Housebets-sec.png",
-  "housebets.jpg",
-  "stake.png",
-  "telegram channel.png",
-  "telegram.png",
-  "wallet-5.png (Trust)",
-  "Wallet-1.svg (Coinbase)",
-  "wallet-2.svg (Exodus)",
-  "wallet-3.svg (MetaMask)",
-  "wallet-4.svg (Phantom)"
- ],
- "honesty_notes": [
-  "No wallet-scanner screenshot or separate gift graphic was supplied; Housebets banner shown as-is with scan-light FX only — no fake input/button/result drawn",
-  "Claim usernames/amounts are original screenshots, never retyped or invented",
-  "No countdown timer; eligibility wording kept conditional as spoken"
- ],
- "qc_performed": [
-  "Every supplied asset visually inspected (contact sheet + SVG browser render)",
-  "VO sentence/word alignment via pause analysis (voice.json)",
-  "Preview stills at 15 timestamps reviewed before full render",
-  "Final encode contact sheet inspected",
-  "Page errors: 0 during render",
-  "Audio levels checked, no clipping"
- ],
- "source": "page.html deterministic canvas (1,153 frames @30fps) rendered with headless Chromium, composited/muxed with FFmpeg"
+  "project": "new_video — Crypluv Housebets On-Chain Claim Reel (v2 character-led rebuild)",
+  "output": "projects/new_video/final.mp4",
+  "spec": {
+    "resolution": "1080x1920", "fps": 30, "duration_s": 53.23,
+    "video_codec": "h264 High yuv420p CRF17", "audio_codec": "AAC LC 44.1kHz stereo 159kb/s",
+    "file_size_bytes": 33785775
+  },
+  "audio": {
+    "source": "audio/new-audio.mp3 (user-supplied original, muxed unaltered as master timeline)",
+    "mix": "VO stereo + subtle library SFX (typing/splash/water-drop) under narration, limiter on",
+    "levels_db": {"mean": -17.6, "max": -1.1},
+    "clipping": "none"
+  },
+  "character": "Crypluv hero (red hoodie, procedural canvas rig: 10 poses, 6 moods, talk-mouth, blink, eye-follow) present and acting in all 13 scenes — rebuilds the rejected v1 which had no character",
+  "scenes": [
+    "00:00 Hook — banner presented by hero, 'ZARA YE LIST DEKHO!'",
+    "02:30 Claim feed — all 10 supplied claim strips scroll individually, golden glow on $50/$60/$66 words, hero points up",
+    "11:49 Shock punch-in 'TUM ABHI TAK KYA KAR RAHE HO?'",
+    "13:84 Dusty old wallet shrug",
+    "21:39 Housebets on-chain history based reward offer reveal",
+    "25:59 Wallet address -> Stake path (Stake slams in on spoken word)",
+    "32:31 REAL wallet-scanner.png screenshot central: address input + Scan Wallet button highlighted, cursor, scan line — no fabricated result",
+    "37:74 Multiple eligible wallets row",
+    "41:43 Purane wallets check karo — wallet orbit",
+    "43:85 Telegram LINK IN BIO",
+    "45:41 Telegram channel push-in",
+    "48:13 DM admin card, notification SFX on 'DM'",
+    "51:84 End frame — hero cheering, banner + H logo, 'CLAIM CHECK KARNA MAT BHOOLNA!'"
+  ],
+  "assets_used": "all 21 supplied assets: 10 claim strips (1 (1).png … 1 (10).png), Housebets-sec.png, housebets.jpg, stake.png, telegram.png, telegram channel.png, wallet-5.png (Trust), Wallet-1.svg (Coinbase), wallet-2.svg (Exodus), wallet-3.svg (MetaMask), wallet-4.svg (Phantom), wallet-scanner.png",
+  "qc_performed": [
+    "Previewed 15 scene timestamps pre-render (2 passes, errors []), fixed headline occlusion + scanner overlap + orbit collision",
+    "Extracted contact sheet + 4 full-res frames from the FINAL encode and visually verified (amounts frame, shock frame, scanner frame, end frame)",
+    "Usernames/amounts come from the original supplied strip PNGs displayed as images — nothing retyped or invented; spot-verified TealWindmill068 $60.14, Varka14 $13.68 in final frames",
+    "Every claim entry (10/10) shown individually readable in the scrolling feed",
+    "Scanner screenshot used as-is: no fabricated successful scan, no personal offer; eligibility copy stays conditional ('eligible multiple wallets')",
+    "No fake countdown/scarcity timers anywhere",
+    "Caption sync: pause-aligned word timings from voice.json (estimates, no ASR available) — spot-checked highlight position in final frames",
+    "Audio levels measured on final encode: mean -17.6 dB, max -1.1 dB",
+    "ffprobe (ffmpeg -i) verified: 53.23s, 1080x1920, 30fps, h264 + AAC stereo"
+  ],
+  "honesty_notes": "Timings are pause-based estimates (no speech recognizer in sandbox); event slams keyed to estimated spoken words (Stake 28.98s, submit 34.01s, DM 50.72s). SFX kept subtle under VO."
 }

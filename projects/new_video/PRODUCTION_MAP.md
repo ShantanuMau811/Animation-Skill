@@ -47,3 +47,25 @@ Script is used exactly as supplied — no voice generated, no lines rewritten.
 | 31.90–35.98 | Aur agar kuch samajh nahi aaye, toh Telegram channel par admin ID available hai. | DM chat card builds, notification pop |
 | 35.98–37.12 | DM kar dena! | DM card push-in, "DM KARO" stamp |
 | 37.12–38.43 | Don't miss the update! | End frame: banner + H logo + DON'T MISS THE UPDATE |
+
+## V2 — new audio + wallet-scanner asset + Crypluv character (current)
+
+New VO `audio/new-audio.mp3` (53.24s) narrates the NEW script in `script.txt`
+(15 sentences, ~210 wpm delivery; timings in `voice.json` v2). Character =
+red-hoodie Crypluv hero from `crypluv_stake_hook` (brown fringe, red hoodie,
+expressive faces), present in every scene reacting/pointing.
+
+| Asset | V2 use |
+|---|---|
+| `1 (1).png`..`1 (10).png` | Hook list feed; $50/$60 amount words glow their original cards |
+| `wallet-scanner.png` (NEW) | Scene 05 scanner: input + Scan Wallet highlights on the untouched screenshot; Scene 06 bottom-crop zoom (queued wallets) |
+| `Housebets-sec.png` | Hook brand reveal; explanation offer reveal; end frame |
+| `housebets.jpg` | H badge accents |
+| `stake.png` | Slams in exactly on the spoken word "Stake" |
+| `telegram channel.png` | Channel push-in with identity highlight |
+| `telegram.png` | Link-in-bio slam; DM card icon |
+| `wallet-5.png` + 4 wallet SVGs | Dusty idle wallet, wallet→Stake path, multiple-wallets row |
+
+Character beats: point at list → shock (curiosity) → shrug at dusty wallet →
+think/point at Stake → point at scanner → thumbs-up wallets check →
+point-down bio → pleading hands (details) → phone-to-ear DM → cheer end frame.
