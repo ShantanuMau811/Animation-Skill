@@ -1,0 +1,21 @@
+Muse ne to Claude ka poora khel hi khatm kar diya hai, game over.
+2027 me ab Claude par paisa barbaad karna bas karo.
+Aur bas ye paanch skills apne Muse me laga lo.
+Pehli, FFmpeg.
+Video kaatna, jodna, speed badalna aur final MP4 banana, sab isi ka kaam hai.
+Doosri, HyperFrames.
+Text aur layout ko seedhe video me badal deti hai.
+Teesri, Whisper.
+Awaaz sunkar har shabd ka time nikaalti hai.
+Caption awaaz ke saath-saath chalein.
+Chauthi, GSAP.
+Har text aur har card isi se hilta hai.
+Poora animation isi ka kaam hai.
+Paanchvi, Three.js.
+Bina camera ke, sirf code se 3D scene bana deti hai.
+Chahe sheher ho, nadi ho ya game.
+Aur sabse mazedaar baat?
+Jo video tum abhi dekh rahe ho, yahi bana hai.
+Paanchon skills ki list ke liye comment karo skills.
+Main seedha tumhare DM me bhej dunga.
+Follow karna mat bhoolna.

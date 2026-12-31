@@ -1,0 +1,22 @@
+{
+ "project": "projects/five_skills_reel",
+ "style": "midnight studio (own style): indigo stage, spotlight, glowing podium, bot mascot, skill tracker",
+ "source_reference": "projects/toolchain_test_crypluv/Reference.mp4 on main (ea7c249)",
+ "audio": "reference_audio.m4a = stream copy of reference audio (no re-encode); levels identical: mean -16.9 dB, max -0.8 dB",
+ "final": "final.mp4",
+ "duration_s": 49.11,
+ "fps": 25,
+ "width": 1080,
+ "height": 1920,
+ "bytes": 13774891,
+ "video_codec": "h264 High yuv420p",
+ "audio_codec": "aac HE-AAC 48kHz stereo (copied)",
+ "scenes": 29,
+ "frames": 1230,
+ "render": "page.html deterministic canvas via scripts/render_motion.py pattern (resumed from cached frames 389..1229 after an interrupted first pass; negative-radius rr() bug found at frame ~460 in hyper_video and fixed with guards)",
+ "qa": {
+  "page_errors": 0,
+  "contact_sheet_viewed": true,
+  "audio_levels_match_reference": true
+ }
+}
