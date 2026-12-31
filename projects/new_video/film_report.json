@@ -2,14 +2,20 @@
   "project": "new_video — Crypluv Housebets On-Chain Claim Reel (v2 character-led rebuild)",
   "output": "projects/new_video/final.mp4",
   "spec": {
-    "resolution": "1080x1920", "fps": 30, "duration_s": 53.23,
-    "video_codec": "h264 High yuv420p CRF17", "audio_codec": "AAC LC 44.1kHz stereo 159kb/s",
-    "file_size_bytes": 33785775
+    "resolution": "1080x1920",
+    "fps": 30,
+    "duration_s": 53.23,
+    "video_codec": "h264 High yuv420p CRF17",
+    "audio_codec": "AAC LC 44.1kHz stereo 159kb/s",
+    "file_size_bytes": 35252628
   },
   "audio": {
     "source": "audio/new-audio.mp3 (user-supplied original, muxed unaltered as master timeline)",
     "mix": "VO stereo + subtle library SFX (typing/splash/water-drop) under narration, limiter on",
-    "levels_db": {"mean": -17.6, "max": -1.1},
+    "levels_db": {
+      "mean": -17.6,
+      "max": -1.1
+    },
     "clipping": "none"
   },
   "character": "Crypluv hero (red hoodie, procedural canvas rig: 10 poses, 6 moods, talk-mouth, blink, eye-follow) present and acting in all 13 scenes — rebuilds the rejected v1 which had no character",
@@ -38,7 +44,9 @@
     "No fake countdown/scarcity timers anywhere",
     "Caption sync: pause-aligned word timings from voice.json (estimates, no ASR available) — spot-checked highlight position in final frames",
     "Audio levels measured on final encode: mean -17.6 dB, max -1.1 dB",
-    "ffprobe (ffmpeg -i) verified: 53.23s, 1080x1920, 30fps, h264 + AAC stereo"
+    "ffprobe (ffmpeg -i) verified: 53.23s, 1080x1920, 30fps, h264 + AAC stereo",
+    "Background change previewed at 15 timestamps pre-render (errors []), then verified in final encode contact sheet"
   ],
-  "honesty_notes": "Timings are pause-based estimates (no speech recognizer in sandbox); event slams keyed to estimated spoken words (Stake 28.98s, submit 34.01s, DM 50.72s). SFX kept subtle under VO."
+  "honesty_notes": "Timings are pause-based estimates (no speech recognizer in sandbox); event slams keyed to estimated spoken words (Stake 28.98s, submit 34.01s, DM 50.72s). SFX kept subtle under VO.",
+  "background": "cinematic casino backdrop (buildBG v2): teal-black gradient + 3 spotlight beams from top, center neon halo, gold/cyan bokeh coins, casino skyline silhouette with lit windows along bottom, floor reflection glow, vignette — replaced flat gradient per user feedback"
 }
